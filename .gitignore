@@ -3,3 +3,6 @@ docs/.vitepress/cache/
 docs/.vitepress/dist/
 .DS_Store
 *.log
+.factory/outbox/
+.env
+.env.local
