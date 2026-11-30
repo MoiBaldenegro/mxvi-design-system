@@ -1,24 +1,17 @@
 # Handoff
 
-## Issue #2
+## Issue #3
 
-- Se agregó la traza de ejecución web con escala común, detalle accesible y variantes compacta y amplia. Reutiliza `.mx-card` y la anatomía de la fila de resultado.
-- Se agregó MXVI Terminal con especificaciones de CLI y TUI, TrueColor y fallbacks, patrones por celdas y el monitor de CPU y memoria. El monitor corre con Node y el ZIP incluye la implementación.
-- La curaduría, puntuaciones, fuentes y descartes quedaron en `docs/catalog/exploration.md`. Se regeneraron las páginas crudas, recursos para agentes, bundles CSS, capturas y descargas de Pages.
+- Se sustituyó el ejemplo de la traza del catálogo por cinco jobs reales de GitLab CI #3129833058. Cuatro se solapan y el dominio de la muestra dura 566.121 s. El ejemplo conserva los nombres originales y presenta los estados en texto.
+- El script `scripts/trace-ci-example.mjs` reproduce el HTML desde `tests/fixtures/gitlab-ci-jobs.json` y permite volver a descargar los registros públicos con `--refresh`.
+- El eje y las filas de escritorio comparten columnas de ancho independiente del texto de duración. En web compacta, cada barra queda debajo de su nombre y duración. Se regeneraron el bundle CSS, los Markdown, los recursos para agentes y los ZIP.
 
 ## Validación
 
-- `npm test`, `docs:check`, `typecheck`, `tokens:check`, `site:check` y `git diff --check` pasaron.
-- VitePress compiló con la base `/mxvi-design-system/`. Los permisos sobre carpetas antecesoras del clon en Windows impidieron la invocación directa de esbuild. Se usó una unidad temporal vía `subst` y la API de build de VitePress con `preserveSymlinks: true` durante la comprobación. La configuración de producción conserva el comando habitual.
-- Chromium verificó teclado, foco, variantes de ancho, colores forzados y distribución de los assets. ConPTY verificó selección, cambio de tamaño, pausa, muestreo y cierre con código 0. Se revisaron capturas amplias y compactas y se ejecutó la CLI desde el ZIP extraído. Queda pendiente la comprobación con lector de pantalla y emuladores nativos de macOS/Linux.
-
-Chromium de comprobación se instaló dentro del clon:
-
-```powershell
-$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD/node_modules/.playwright"
-npm.cmd --cache node_modules/.npm-cache exec --yes --package playwright -- playwright install chromium --only-shell
-```
+- Pasaron `npm test`, `npm run docs:check`, `npm run typecheck`, `npm run tokens:check`, `npm run site:check` y `git diff --check`.
+- `npm run test:trace:browser` pasó a 1440, 390 y 320 px con Chromium. Midió los intervalos y la alineación con el eje, comprobó los textos y abrió y cerró los detalles con teclado. También se probó la vista previa del catálogo compilado en esos tamaños.
+- El comando directo `npm run build` encontró el error de permisos de esbuild al acceder a una carpeta antecesora en Windows. La compilación con la base de Pages pasó mediante `subst` temporal y la API de VitePress, configurando `config.vite.resolve.preserveSymlinks = true` en `onAfterConfigResolve`. Se retiró el mapeo al terminar.
 
 ## Siguiente paso
 
-La fábrica publica estos cambios. Después, probar la traza con un registro real de CI para validar intervalos paralelos y legibilidad con nombres de pasos largos.
+La fábrica puede ejecutar la suite y publicar los cambios del issue #3.

@@ -1,6 +1,6 @@
 /* Catalog extension for transient execution data. */
 .mx-execution-trace {
-  --mx-trace-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(8ch, auto);
+  --mx-trace-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(8ch, 1fr);
   color: var(--color-text);
 }
 
@@ -36,7 +36,7 @@
 .mx-execution-trace__label { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: calc(var(--gap-card) / 2); overflow-wrap: anywhere; }
 .mx-execution-trace__label::before { content: ''; border: 4px solid transparent; border-inline-start-color: currentColor; }
 .mx-execution-trace details[open] .mx-execution-trace__label::before { transform: rotate(90deg); }
-.mx-execution-trace__duration { text-align: end; }
+.mx-execution-trace__duration { text-align: end; overflow-wrap: anywhere; }
 .mx-execution-trace__track {
   position: relative;
   display: block;
