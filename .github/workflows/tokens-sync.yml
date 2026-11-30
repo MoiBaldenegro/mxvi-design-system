@@ -16,6 +16,23 @@ permissions:
   contents: read
 
 jobs:
+  tokens-cli-test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test token comparison with local stylesheets
+        run: node --test tests/tokens-sync.test.mjs
+
   tokens-sync:
     runs-on: ubuntu-latest
     steps:
