@@ -1,13 +1,11 @@
-# Handoff del issue #13
+# Handoff del issue #14
 
-Se recuperaron las tres imágenes originales y los 15 símbolos de marca que usaban 11 páginas del catálogo web antes de #9. Se compararon las imágenes byte a byte y las definiciones SVG con la revisión histórica. Los originales se sirven desde `mxvi/assets/examples/`, con un sprite de marca para las demos. Los cinco ZIP conservan el sprite del paquete y excluyen los recursos de ejemplo. La guía enlaza el inventario histórico de procedencia.
+Se revisó `f85185b` contra `docs/vision.md` y se actualizaron la arquitectura y el backlog. El README cubre instalación, ejecución y pruebas. El foco de teclado figura como completado por #12, y la restauración visual de las demos por #13. El resultado de planificación queda en `.factory/outbox/result.json` con `status: done` y `productionReady: false`.
 
-Las demos reutilizan los botones, enlaces sociales, tarjetas, Hero Bento, perfil, artículo, promociones y pie de página del catálogo. Conservan los estilos adaptables y los tokens existentes, entre ellos `--color-surface`, `--color-border` y `--gap-card`. Los logotipos decorativos mantienen `aria-hidden` y el retrato conserva texto alternativo.
+Pasaron `npm ci` en una carpeta aislada con Node.js 22.23.5, las 24 pruebas de Node con 22.23.5 y 26.13.0, `docs:check`, `typecheck`, 11 pruebas de catálogo y 4 de traza en Chromium. Pasaron la sincronización de 67 tokens y 40 hojas, la CLI `status --json` y la comprobación del código 1 con una hoja de tokens ausente. Pages sirvió el contexto para agentes, las cuatro guías, las dos demos Terminal, los cinco ZIP y los recursos restaurados en #13. Chromium comprobó búsqueda, iframe con CSS y pestaña React en «Botones». Se inspeccionaron los avisos y las entradas obligatorias de los cinco ZIP publicados.
 
-Pasaron `npm test` (24 pruebas), `test:catalog:browser` (11), `test:trace:browser` (4), `docs:check` (40 documentos), `typecheck` y `git diff --check`. La nueva cobertura verifica las rutas con la base de Pages, las imágenes decodificadas, los logotipos renderizados y la exclusión de los recursos en los ZIP.
-
-`npm run build` completó la preparación y reprodujo el fallo conocido del ejecutor Windows con Node.js 26.13.0. VitePress con Node.js 22.23.5 y la base de Pages también falló con `Cannot read directory "../../../..": Acceso denegado` al cargar `docs/.vitepress/config.mts`.
+En el ejecutor Windows, `npm run build` regeneró artefactos y falló al cargar `docs/.vitepress/config.mts` con `Cannot read directory "../../../..": Acceso denegado`. Se reprodujo el fallo de VitePress con Node.js 22.23.5 y la base de Pages en build, dev y preview. Queda pendiente el contraste en Windows estándar y en una ejecución nueva de Ubuntu. El backlog conserva ese trabajo y las tres cadenas de dependencias planificadas en #7. La auditoría confirmó nueve hallazgos moderados y uno alto en desarrollo, y cero en dependencias de producción.
 
 ## Siguiente paso
 
-La fábrica puede publicar los cambios del issue #13 y la compilación prevista en el workflow de Pages validará el sitio completo en Ubuntu.
+Abrir desde `nextIssues` el issue p1 sobre los ejemplos reutilizables. El ZIP Web recién generado tiene doce páginas que referencian archivos de `mxvi/assets/examples/`, una carpeta que solo publica Pages. Dar a los ejemplos offline recursos resolubles desde el ZIP o instrucciones concretas de sustitución, mantener las demos de #13 y comprobar las rutas y los IDs del sprite mediante una prueba de distribución.

@@ -10,7 +10,7 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 | `docs/index.md`, `docs/catalog/` | Entrada del producto, ADN visual, instalación, catálogo y plantillas. El HTML con clases `mx-*` es el ejemplo canónico. |
 | `docs/brand/`, `docs/foundations/`, `docs/components/`, `docs/guidelines/` | Identidad, tokens documentados, contratos de componentes y reglas de composición. |
 | `docs/platforms/`, `docs/implementation/`, `docs/ai/` | Guías Web, Escritorio, Móvil y Terminal, integración y consumo de contexto. |
-| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.ts` transforma bloques `html preview` en ejemplos con pestañas de frameworks. `theme/MxPreview.vue` presenta el HTML en un iframe con la hoja MXVI. |
+| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.ts` transforma bloques `html preview` en un iframe y en pestañas HTML, React, Vue, Svelte, Angular y Astro. Ajusta las URL de la vista previa a la base del sitio. `theme/MxPreview.vue` carga la hoja MXVI en el iframe. El tema también aplica el foco visible al selector de lenguaje de VitePress. |
 | `mxvi/` | `tokens.css`, fuentes y activos, `base.css` y hojas de átomos, moléculas y organismos. `extensions/` contiene las hojas de la traza, el comparador de imágenes y el explorador de archivos. `mxvi.js` inicializa las interacciones del catálogo mediante `MXVI.init`. |
 | `terminal/` | `mxvi.mjs` expone `status` y `watch`. `monitor.mjs` toma métricas mediante `node:os` y compone las celdas. `theme.mjs` resuelve perfiles ANSI y `preview.mjs` genera la demostración HTML desde el renderizador del monitor. `tokens.mjs` ofrece listado y selección de tokens del CSS. `token-picker.mjs` comparte el filtro y las celdas con `picker.html`. `picker-session.mjs` gestiona la interacción y la restauración de la TTY. |
 | `scripts/`, `tests/` | Generación de artefactos y comprobaciones de documentación y sincronización. Las pruebas emplean `node:test` y Playwright con Chromium. |
@@ -26,6 +26,8 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catálogo guían los cambios visuales. La sincronización verifica los tokens y el manifiesto de las hojas del núcleo del sitio de referencia. Los archivos generados se actualizan desde sus fuentes, incluidos los cambios de Markdown en el directorio `docs/`.
 
 El generador copia el aviso MIT de la raíz a `mxvi/LICENSE` en el sitio y en los cinco ZIP. Cada paquete incluye `mxvi/fonts/LICENSE.txt` junto a las fuentes Geist y `mxvi/THIRD-PARTY-NOTICES.md` junto al sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) también documenta las imágenes de ejemplo y la fuente Inter del sitio.
+
+Las imágenes y el sprite de marca de `mxvi/assets/examples/` se publican con las demos de Pages. Los ZIP excluyen esa carpeta y distribuyen su propio `mxvi/assets/sprite.svg`. Las pestañas y el Markdown descargable conservan las referencias originales de los bloques de ejemplo. Las referencias a recursos exclusivos de Pages en el código reutilizable están registradas en el [backlog](./backlog.md#trabajo-pendiente-en-orden).
 
 ## Desarrollo y pruebas
 
@@ -46,7 +48,7 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 | `npm run test:catalog:install-browser` | Instala Chromium headless para las suites de navegador. `PLAYWRIGHT_BROWSERS_PATH` permite indicar un directorio de instalación y ejecución. |
 | `npm run docs:prepare` | Regenera los recursos públicos que usan las suites de navegador antes de ejecutarlas. |
 | `npm run test:trace:browser` | Comprueba escala, contenido y navegación de la traza en Chromium a 1440, 390 y 320 px. |
-| `npm run test:catalog:browser` | Comprueba el comparador, el explorador y la demo del selector con los recursos que se sirven bajo la base de Pages. |
+| `npm run test:catalog:browser` | Comprueba el foco de teclado y el cambio de panel en «Botones», las imágenes y los logotipos de las demos, el comparador, el explorador y el selector con la base de Pages. |
 | `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas del núcleo contra los archivos públicos del sitio de referencia. Ambos requieren red en su invocación por defecto. |
 | `npm run build` y `npm run preview` | Generación del sitio estático y servicio local de la compilación. |
 
