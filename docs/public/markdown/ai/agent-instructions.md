@@ -15,7 +15,7 @@ build must look **identical to moisesbaldenegro.com**, in any technology.
 2. [Component catalog](/catalog/) (`catalog/`) — every component with its
    exact visual spec and reference markup.
 3. The guide for the target platform: `platforms/web/`,
-   `platforms/desktop/` or `platforms/mobile/`.
+   `platforms/desktop/`, `platforms/mobile/` or `platforms/terminal/`.
 
 A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
 
@@ -68,6 +68,7 @@ Identify the target platform before designing or coding and follow its guide:
 - Web (browser sites and web apps): `platforms/web/` or `/llms-web.txt`.
 - Desktop (installed Windows, macOS or Linux apps): `platforms/desktop/` or `/llms-desktop.txt`.
 - Mobile (installed iOS or Android apps): `platforms/mobile/` or `/llms-mobile.txt`.
+- Terminal (CLI and interactive TUI): `platforms/terminal/` or `/llms-terminal.txt`. Use the terminal extension for palette profiles, cell layouts, glyph fallbacks and keyboard controls.
 
 The look is the same everywhere; layout, navigation, input, component sizing
 and OS conventions follow the platform guide. A website opened on a phone
@@ -76,7 +77,7 @@ follows the web guide.
 ## Output checklist
 
 Before finishing, report:
-- target platform (web, desktop or mobile);
+- target platform (web, desktop, mobile or terminal);
 - catalog components used;
 - tokens used;
 - responsive or adaptive behavior for that platform;

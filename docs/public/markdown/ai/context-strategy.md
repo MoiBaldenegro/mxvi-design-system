@@ -14,8 +14,8 @@ Make MXVI documentation retrievable by humans, agents, IDE assistants, and langu
 |---|---|
 | `/llms.txt` | Discovery index with links to important docs |
 | `/llms-full.txt` | Consolidated text context |
-| `/llms-web.txt`, `/llms-desktop.txt`, `/llms-mobile.txt` | Core rules plus one complete platform guide, in one file |
-| `/downloads/mxvi-{web,desktop,mobile}-markdown.zip` | Platform bundle for local projects, with its own `AGENTS.md` and the official logo SVGs |
+| `/llms-web.txt`, `/llms-desktop.txt`, `/llms-mobile.txt`, `/llms-terminal.txt` | Core rules plus one complete platform guide, in one file |
+| `/downloads/mxvi-{web,desktop,mobile,terminal}-markdown.zip` | Platform bundle for local projects, with its own `AGENTS.md` and the official logo SVGs |
 | `/markdown/...` | Individual raw Markdown files |
 | `/downloads/mxvi-design-system-markdown.zip` | Offline documentation bundle |
 | `/ai/agent-instructions.md` | Short implementation contract |
@@ -35,7 +35,7 @@ Make MXVI documentation retrievable by humans, agents, IDE assistants, and langu
 ## Two ways to consume the documentation
 
 **Online (fetch).** Give the agent a URL: the platform context
-(`/llms-web.txt`, `/llms-desktop.txt`, `/llms-mobile.txt`) for broad work, or
+(`/llms-web.txt`, `/llms-desktop.txt`, `/llms-mobile.txt`, `/llms-terminal.txt`) for broad work, or
 a single raw page under `/markdown/` for a narrow task. Every page on the site
 links to its raw Markdown.
 

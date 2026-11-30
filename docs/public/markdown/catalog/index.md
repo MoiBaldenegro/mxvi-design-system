@@ -73,6 +73,12 @@ Secciones completas, listas para usar tal cual.
 | [Perfil (whoami)](/catalog/organisms/profile) | `.mx-profile-hero`, `.mx-stats`, `.mx-timeline`, `.mx-card-grid` |
 | [Artículo](/catalog/organisms/article) | `.mx-post-hero`, `.mx-prose`, `.mx-article-list` |
 | [Promociones y banda de logo](/catalog/organisms/promo) | `.mx-promo-grid`, `.mx-promo-tile`, `.mx-logo-band` |
+| [Traza de ejecución](/catalog/organisms/execution-trace) | `.mx-card.mx-execution-trace` |
+
+## Extensiones
+
+- [MXVI Terminal](/platforms/terminal/) documenta componentes de CLI y TUI que se renderizan en celdas.
+- [Investigación de interfaces](/catalog/exploration) recoge referencias, adaptaciones y descartes.
 
 ### Plantillas
 
@@ -86,6 +92,7 @@ Páginas completas armadas con los organismos:
 | [`/mxvi/mxvi.css`](/mxvi/mxvi.css) | Todo en un archivo: fuentes, tokens, base y componentes. |
 | [`/mxvi/tokens.css`](/mxvi/tokens.css) | Solo los tokens (variables CSS). |
 | [`/mxvi/components.css`](/mxvi/components.css) | Solo los componentes. |
+| [`/mxvi/extensions/execution-trace.css`](/mxvi/extensions/execution-trace.css) | Traza de ejecución, incluida en el bundle general y disponible como hoja optativa para instalaciones desglosadas. |
 | [`/mxvi/base.css`](/mxvi/base.css) | Reset y estilos globales de página. |
 | [`/mxvi/mxvi.js`](/mxvi/mxvi.js) | Comportamientos opcionales: menú móvil, limpiar búsqueda, copiar código. |
 | `/mxvi/fonts/` | Geist, Geist Mono y Geist Pixel (licencia SIL OFL 1.1). |

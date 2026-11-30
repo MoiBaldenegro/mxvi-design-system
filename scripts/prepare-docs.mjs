@@ -3,6 +3,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import archiver from 'archiver'
 import { createWriteStream } from 'node:fs'
+import { monitorPreview } from '../terminal/preview.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsRoot = path.join(root, 'docs')
@@ -46,6 +47,7 @@ const PLATFORMS = [
   { id: 'web', label: 'Web', zip: 'mxvi-web-markdown.zip' },
   { id: 'desktop', label: 'Desktop', zip: 'mxvi-desktop-markdown.zip' },
   { id: 'mobile', label: 'Mobile', zip: 'mxvi-mobile-markdown.zip' },
+  { id: 'terminal', label: 'Terminal', zip: 'mxvi-terminal-markdown.zip', pages: ['index', 'foundations', 'components', 'monitor'] },
 ]
 
 // Component catalog: the concrete look, shared by every platform.
@@ -71,6 +73,8 @@ const CATALOG_DOCS = [
   'catalog/organisms/profile.md',
   'catalog/organisms/article.md',
   'catalog/organisms/promo.md',
+  'catalog/organisms/execution-trace.md',
+  'catalog/exploration.md',
   'catalog/templates.md',
 ]
 
@@ -108,7 +112,7 @@ function platformDocs(platform) {
   const paths = [
     'ai/agent-instructions.md',
     'catalog/visual-dna.md',
-    ...PLATFORM_PAGES.map(page => `platforms/${platform.id}/${page}.md`),
+    ...(platform.pages ?? PLATFORM_PAGES).map(page => `platforms/${platform.id}/${page}.md`),
     ...CORE_DOCS.filter(file => file !== 'ai/agent-instructions.md' && file !== 'catalog/visual-dna.md'),
   ]
   const missing = paths.filter(file => !docByPath.has(file))
@@ -128,7 +132,9 @@ function platformAgents(platform) {
     '1. `ai/agent-instructions.md` — behavioral contract for agents.',
     '2. `catalog/visual-dna.md` — the traits that make something look MXVI (identical to moisesbaldenegro.com).',
     `3. \`platforms/${platform.id}/index.md\` — platform summary and compact agent contract.`,
-    '4. `catalog/` — every component with its exact visual spec and reference HTML.',
+    platform.id === 'terminal'
+      ? '4. `platforms/terminal/components.md` — cell layouts, keyboard and states. Find the runnable example in `terminal/`.'
+      : '4. `catalog/` — every component with its exact visual spec and reference HTML.',
     `5. The rest of \`platforms/${platform.id}/\`, plus \`foundations/\`, \`brand/\` and \`guidelines/\` as needed.`,
     '',
     'A ready-to-paste prompt is in `catalog/master-prompt.md`.',
@@ -164,7 +170,7 @@ const indexLines = [
   '',
   '## Core instructions',
   '- [Agent instructions](./ai/agent-instructions.md)',
-  '- [Platforms: choose web, desktop or mobile](./markdown/platforms/index.md)',
+  '- [Platforms: choose web, desktop, mobile or terminal](./markdown/platforms/index.md)',
   '- [Brand identity](./markdown/brand/identity.md)',
   '- [Foundations: colors](./markdown/foundations/colors.md)',
   '- [Foundations: typography](./markdown/foundations/typography.md)',
@@ -194,7 +200,7 @@ const indexLines = [
   '',
   '## Agent usage',
   '1. Read `ai/agent-instructions.md` and `catalog/visual-dna.md`.',
-  '2. Identify the target platform (web, desktop or mobile) and read its guide or `llms-<platform>.txt`.',
+  '2. Identify the target platform and read its guide or `llms-<platform>.txt`.',
   '3. Read only the other documents relevant to the current task.',
   '4. Reuse documented tokens and patterns.',
   '5. Report the platform, deviations and proposed additions.',
@@ -225,7 +231,7 @@ const mxviSource = path.join(root, 'mxvi')
 const mxviPublic = path.join(publicRoot, 'mxvi')
 await fs.rm(mxviPublic, { recursive: true, force: true })
 await fs.cp(mxviSource, mxviPublic, { recursive: true })
-const mxviParts = ['fonts.css', 'tokens.css', 'base.css', 'components.css']
+const mxviParts = ['fonts.css', 'tokens.css', 'base.css', 'components.css', 'extensions/execution-trace.css']
 
 // components.css is an index of @import rules: inline them so mxvi.css is a
 // single request (relative font URLs in fonts.css stay valid next to it).
@@ -255,6 +261,16 @@ async function walkFiles(dir, prefix = '') {
   return result
 }
 const mxviFiles = (await walkFiles(mxviPublic)).filter(entry => !entry.name.startsWith('mxvi/assets/examples/'))
+const terminalPublic = path.join(publicRoot, 'terminal')
+await fs.mkdir(terminalPublic, { recursive: true })
+const terminalPreview = path.join(terminalPublic, 'monitor.html')
+await fs.writeFile(terminalPreview, monitorPreview())
+const terminalFiles = [
+  ...['mxvi.mjs', 'monitor.mjs', 'theme.mjs'].map(file => ({
+    name: `terminal/${file}`, file: path.join(root, 'terminal', file),
+  })),
+  { name: 'terminal/monitor.html', file: terminalPreview },
+]
 
 const logoAssets = (await fs.readdir(path.join(publicRoot, 'brand')))
   .filter(name => name.startsWith('mxvi-logo') && name.endsWith('.svg'))
@@ -295,6 +311,7 @@ for (const platform of PLATFORMS) {
     ...selected.map(doc => ({ name: doc.relative, file: path.join(markdownOutput, doc.relative) })),
     ...logoAssets.map(name => ({ name: `brand/assets/${name}`, file: path.join(publicRoot, 'brand', name) })),
     ...mxviFiles,
+    ...(platform.id === 'terminal' ? terminalFiles : []),
   ])
   console.log(`Generated ${contextName} and downloads/${platform.zip} (${selected.length} documents)`)
 }
@@ -317,7 +334,7 @@ await new Promise((resolve, reject) => {
   for (const name of logoAssets) {
     archive.file(path.join(publicRoot, 'brand', name), { name: `mxvi-design-system/brand/assets/${name}` })
   }
-  for (const entry of mxviFiles) {
+  for (const entry of [...mxviFiles, ...terminalFiles]) {
     archive.file(entry.file, { name: `mxvi-design-system/${entry.name}` })
   }
   archive.file(path.join(root, 'AGENTS.md'), { name: 'mxvi-design-system/AGENTS.md' })

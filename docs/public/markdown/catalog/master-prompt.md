@@ -74,8 +74,9 @@ Cambia la primera URL por el contexto de la plataforma:
 | Web | `/llms-web.txt` |
 | Escritorio | `/llms-desktop.txt` |
 | Móvil | `/llms-mobile.txt` |
+| Terminal | `/llms-terminal.txt` |
 
-El look es el mismo en las tres; la guía de cada plataforma explica cómo
+La guía de cada plataforma aplica la identidad MXVI al medio y explica cómo
 adaptar navegación, tamaños táctiles y convenciones del sistema operativo.
 
 ## Proyecto local

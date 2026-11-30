@@ -48,7 +48,9 @@ async function main() {
   const problems = []
 
   for (const file of await systemFiles()) {
-    const hash = createHash('sha256').update(await fs.readFile(path.join(root, 'mxvi', file))).digest('hex')
+    const css = await fs.readFile(path.join(root, 'mxvi', file), 'utf8')
+    // The reference manifest is generated from Git files with LF line endings.
+    const hash = createHash('sha256').update(css.replaceAll('\r\n', '\n')).digest('hex')
     if (!(file in site)) problems.push(`missing on the website: ${file}`)
     else if (site[file] !== hash) problems.push(`outdated on the website: ${file}`)
   }

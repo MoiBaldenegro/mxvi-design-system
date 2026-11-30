@@ -20,6 +20,9 @@ const required = [
   'catalog/master-prompt.md',
   'catalog/install.md',
   'catalog/templates.md',
+  'catalog/exploration.md',
+  'catalog/organisms/execution-trace.md',
+  ...['index', 'foundations', 'components', 'monitor'].map(page => `platforms/terminal/${page}.md`),
   ...['web', 'desktop', 'mobile'].flatMap(platform =>
     ['index', 'layout', 'navigation', 'components', 'interaction', 'checklist']
       .map(page => `platforms/${platform}/${page}.md`)),

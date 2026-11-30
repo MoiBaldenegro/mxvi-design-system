@@ -26,7 +26,7 @@ build must look **identical to moisesbaldenegro.com**, in any technology.
 2. [Component catalog](/catalog/) (`catalog/`) — every component with its
    exact visual spec and reference markup.
 3. The guide for the target platform: `platforms/web/`,
-   `platforms/desktop/` or `platforms/mobile/`.
+   `platforms/desktop/`, `platforms/mobile/` or `platforms/terminal/`.
 
 A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
 
@@ -79,6 +79,7 @@ Identify the target platform before designing or coding and follow its guide:
 - Web (browser sites and web apps): `platforms/web/` or `/llms-web.txt`.
 - Desktop (installed Windows, macOS or Linux apps): `platforms/desktop/` or `/llms-desktop.txt`.
 - Mobile (installed iOS or Android apps): `platforms/mobile/` or `/llms-mobile.txt`.
+- Terminal (CLI and interactive TUI): `platforms/terminal/` or `/llms-terminal.txt`. Use the terminal extension for palette profiles, cell layouts, glyph fallbacks and keyboard controls.
 
 The look is the same everywhere; layout, navigation, input, component sizing
 and OS conventions follow the platform guide. A website opened on a phone
@@ -87,7 +88,7 @@ follows the web guide.
 ## Output checklist
 
 Before finishing, report:
-- target platform (web, desktop or mobile);
+- target platform (web, desktop, mobile or terminal);
 - catalog components used;
 - tokens used;
 - responsive or adaptive behavior for that platform;
@@ -662,8 +663,9 @@ Cambia la primera URL por el contexto de la plataforma:
 | Web | `/llms-web.txt` |
 | Escritorio | `/llms-desktop.txt` |
 | Móvil | `/llms-mobile.txt` |
+| Terminal | `/llms-terminal.txt` |
 
-El look es el mismo en las tres; la guía de cada plataforma explica cómo
+La guía de cada plataforma aplica la identidad MXVI al medio y explica cómo
 adaptar navegación, tamaños táctiles y convenciones del sistema operativo.
 
 ## Proyecto local
@@ -757,6 +759,12 @@ Secciones completas, listas para usar tal cual.
 | [Perfil (whoami)](/catalog/organisms/profile) | `.mx-profile-hero`, `.mx-stats`, `.mx-timeline`, `.mx-card-grid` |
 | [Artículo](/catalog/organisms/article) | `.mx-post-hero`, `.mx-prose`, `.mx-article-list` |
 | [Promociones y banda de logo](/catalog/organisms/promo) | `.mx-promo-grid`, `.mx-promo-tile`, `.mx-logo-band` |
+| [Traza de ejecución](/catalog/organisms/execution-trace) | `.mx-card.mx-execution-trace` |
+
+## Extensiones
+
+- [MXVI Terminal](/platforms/terminal/) documenta componentes de CLI y TUI que se renderizan en celdas.
+- [Investigación de interfaces](/catalog/exploration) recoge referencias, adaptaciones y descartes.
 
 ### Plantillas
 
@@ -770,6 +778,7 @@ Páginas completas armadas con los organismos:
 | [`/mxvi/mxvi.css`](/mxvi/mxvi.css) | Todo en un archivo: fuentes, tokens, base y componentes. |
 | [`/mxvi/tokens.css`](/mxvi/tokens.css) | Solo los tokens (variables CSS). |
 | [`/mxvi/components.css`](/mxvi/components.css) | Solo los componentes. |
+| [`/mxvi/extensions/execution-trace.css`](/mxvi/extensions/execution-trace.css) | Traza de ejecución, incluida en el bundle general y disponible como hoja optativa para instalaciones desglosadas. |
 | [`/mxvi/base.css`](/mxvi/base.css) | Reset y estilos globales de página. |
 | [`/mxvi/mxvi.js`](/mxvi/mxvi.js) | Comportamientos opcionales: menú móvil, limpiar búsqueda, copiar código. |
 | `/mxvi/fonts/` | Geist, Geist Mono y Geist Pixel (licencia SIL OFL 1.1). |
@@ -795,6 +804,8 @@ MXVI es un **lenguaje visual**. En web se implementa con una hoja de estilos
 sin dependencias; en cualquier otra tecnología se reproduce con los mismos
 valores. No requiere ningún framework.
 
+En CLI y TUI aplica la [extensión MXVI Terminal](/platforms/terminal/) con paleta ANSI y composición por celdas.
+
 ## Web: una sola hoja de estilos
 
 ```html
@@ -819,6 +830,7 @@ mxvi/
 │   ├── atoms/        ← buttons, typography, tags, inputs, media
 │   ├── molecules/    ← cards, search, navigation, brand-tile...
 │   └── organisms/    ← navbar, footer, hero, post, prose, promo...
+├── extensions/       ← hojas optativas incluidas en mxvi.css
 ├── fonts.css         ← @font-face de Geist
 ├── mxvi.js           ← comportamientos opcionales
 ├── fonts/            ← Geist, Geist Mono, Geist Pixel (OFL 1.1)
@@ -2794,6 +2806,161 @@ translúcido sobre la atmósfera morada.
 
 ---
 
+<!-- SOURCE: catalog/organisms/execution-trace.md -->
+
+---
+title: Traza de ejecución
+---
+
+# Traza de ejecución
+
+Organismo para comparar la duración y el solapamiento de pasos de una ejecución. Cada paso abre su intervalo exacto y el resultado sin salir de la escala común.
+
+```html preview
+<section class="mx-card mx-execution-trace" aria-labelledby="trace-title">
+  <header class="mx-execution-trace__header">
+    <h2 id="trace-title">Compilación de documentación</h2>
+    <p class="mx-execution-trace__meta">4 pasos · 6.0 s</p>
+  </header>
+  <div class="mx-execution-trace__axis" aria-hidden="true">
+    <div class="mx-execution-trace__scale"><span>0 s</span><span>3 s</span><span>6 s</span></div>
+  </div>
+  <details name="build-trace">
+    <summary>
+      <span class="mx-execution-trace__label">Preparar entorno</span>
+      <span class="mx-execution-trace__track" style="--mx-trace-start: 0%; --mx-trace-length: 20%" aria-hidden="true"></span>
+      <span class="mx-execution-trace__duration">1.2 s</span>
+    </summary>
+    <dl class="mx-execution-trace__detail">
+      <dt>Intervalo</dt><dd>De 0.0 s a 1.2 s</dd>
+      <dt>Estado</dt><dd>Completado. Se resolvió el entorno de compilación.</dd>
+    </dl>
+  </details>
+  <details name="build-trace" open>
+    <summary>
+      <span class="mx-execution-trace__label">Compilar documentación</span>
+      <span class="mx-execution-trace__track" style="--mx-trace-start: 15%; --mx-trace-length: 68.333%" aria-hidden="true"></span>
+      <span class="mx-execution-trace__duration">4.1 s</span>
+    </summary>
+    <dl class="mx-execution-trace__detail">
+      <dt>Intervalo</dt><dd>De 0.9 s a 5.0 s</dd>
+      <dt>Estado</dt><dd>Completado. Se generaron las páginas estáticas.</dd>
+    </dl>
+  </details>
+  <details name="build-trace">
+    <summary>
+      <span class="mx-execution-trace__label">Validar navegación</span>
+      <span class="mx-execution-trace__track" style="--mx-trace-start: 36.667%; --mx-trace-length: 36.667%" aria-hidden="true"></span>
+      <span class="mx-execution-trace__duration">2.2 s</span>
+    </summary>
+    <dl class="mx-execution-trace__detail">
+      <dt>Intervalo</dt><dd>De 2.2 s a 4.4 s</dd>
+      <dt>Estado</dt><dd>Completado. Se verificaron las rutas del catálogo.</dd>
+    </dl>
+  </details>
+  <details name="build-trace">
+    <summary>
+      <span class="mx-execution-trace__label">Publicar vista previa</span>
+      <span class="mx-execution-trace__track" style="--mx-trace-start: 90%; --mx-trace-length: 10%" aria-hidden="true"></span>
+      <span class="mx-execution-trace__duration">0.6 s</span>
+    </summary>
+    <dl class="mx-execution-trace__detail">
+      <dt>Intervalo</dt><dd>De 5.4 s a 6.0 s</dd>
+      <dt>Estado</dt><dd>Delegado. El paso comprobó el entorno y dejó la publicación a integración continua.</dd>
+    </dl>
+  </details>
+</section>
+```
+
+| Parte | Contrato |
+| --- | --- |
+| Contenedor | `.mx-card` aporta la [superficie, el borde y la sombra](/catalog/molecules/cards). La traza ajusta el padding a una unidad para concentrar la lectura. |
+| Cabecera | Título en Geist Pixel; totales y escala en Geist Mono. |
+| Resumen | Reutiliza la composición de la [fila de resultado](/catalog/molecules/result-row): título, metadatos y separador horizontal. |
+| Intervalo | Un mismo origen y fin para todos los pasos; ciruela en el borde de la barra activa. |
+| Detalle | Intervalo y estado en texto. Usa una frase corta para explicar fallos, omisiones o bloqueos. |
+
+## Estados y composición
+
+- Para cada paso, calcula `--mx-trace-start` y `--mx-trace-length` como porcentajes del dominio total. Usa valores finitos entre 0 y 100 %, con suma de inicio y longitud de hasta 100 %. Conserva la unidad en las etiquetas. Un paso instantáneo puede tener longitud cero.
+- Ordena por inicio. Usa `name` exclusivo por instancia para que solo se abra un paso, u omítelo para comparar varios detalles. El estado cerrado deja visible duración y posición. Usa `open` si un paso requiere atención inicial.
+- Puedes agrupar unas pocas fases bajo la cabecera de un job de CI, una importación, o una solicitud con operaciones en paralelo. Para series extensas, filtra o agrupa por fase antes de renderizar. Si aún no hay datos, muestra un estado textual en lugar de una escala vacía.
+- En web compacta la banda baja bajo la etiqueta y la duración. Tab lleva a cada control, Enter o Espacio lo abre, y el foco se mantiene sobre el resumen. Las barras son decorativas para lectores de pantalla, que reciben duración e intervalo en texto. La interacción es instantánea y funciona en colores forzados.
+- Para agentes y otras plataformas, conserva la escala, el orden y el detalle bajo demanda. Esta implementación es HTML/CSS para web y vistas embebidas; la adaptación nativa debe usar controles de expansión de su plataforma.
+
+**Tokens:** `--color-background`, `--color-surface`, `--color-text`, `--color-text-secondary`, `--color-border`, `--color-border-strong`, `--color-accent`, `--gap-card`, `--radius-square`, `--shadow-card-rest`, `--font-display`, `--font-mono`. Las propiedades de intervalo representan datos por paso.
+
+Con una instalación desglosada, carga la hoja de tarjetas y `mxvi/extensions/execution-trace.css` además de fonts, tokens y base. El bundle `mxvi.css` ya incluye las dos hojas.
+
+La regla compartida de tiempo proviene de las vistas de [Chrome DevTools](https://developer.chrome.com/docs/devtools/performance/reference) y la inspección puntual de [Vercel Runtime Logs](https://vercel.com/docs/logs/runtime). La [investigación](/catalog/exploration) documenta la adaptación.
+
+
+
+---
+
+<!-- SOURCE: catalog/exploration.md -->
+
+---
+title: Investigación de interfaces
+---
+
+# Investigación de interfaces
+
+## Auditoría MXVI
+
+La versión de referencia prioriza tarjetas estáticas, cronologías editoriales, búsqueda de contenido y composiciones Bento. El contraste viene de la noche índigo, los separadores finos, títulos Geist Pixel y ciruela en dosis pequeñas. Se revisaron las foundations, el catálogo, hojas CSS y tokens, las guías de web, escritorio y móvil y la distribución de Markdown para agentes. El corte de la exploración fue noviembre de 2026.
+
+La preparación de VitePress genera ejemplos, paquetes y contexto de IA para GitHub Pages. El índice CSS del sitio de marca y su manifiesto corresponden a componentes que el sitio usa; la traza para productos se publica en el bundle de catálogo y como hoja de extensión. En escritorio la guía contempla paleta de comandos; añadir una segunda especificación general duplicaría ese patrón. En terminal faltaban reglas de celdas, color por capacidades y restauración del estado del emulador.
+
+Hay dos ritmos en la documentación base: la guía de plataformas enumera la escala amplia de espaciado y el ADN visual fija 14 px para el catálogo concreto. La traza sigue `--gap-card` según el catálogo. En terminal se usa la métrica de celdas, documentada en su propia extensión.
+
+## Descubrimientos
+
+| Referencias directas | Observación aplicable |
+| --- | --- |
+| [Chrome DevTools Performance](https://developer.chrome.com/docs/devtools/performance/reference), [Vercel Runtime Logs](https://vercel.com/docs/logs/runtime), [Stripe Workbench](https://docs.stripe.com/workbench) | La escala compartida revela paralelismo. Separar el índice del detalle conserva el contexto al investigar un evento. Workbench vincula las solicitudes con las herramientas del contexto de desarrollo. |
+| [Observable Plot](https://observablehq.github.io/plot/), [React Flow](https://reactflow.dev/), [FigJam](https://www.figma.com/figjam/) | Marcas mínimas y escalas explícitas permiten comparar. Un grafo o lienzo abre navegación por relaciones y requiere un modelo adicional de foco y lectura lineal. |
+| [Quicklinks de Raycast](https://manual.raycast.com/quicklinks), [Linear](https://linear.app/changelog), [Cursor](https://cursor.com/docs/agent/overview), [Arc](https://arc.net/) | Inventarios de comandos y acciones cercanas al objeto reducen navegación. La búsqueda del catálogo y la paleta de escritorio ya cubren la base; Arc se tomó como antecedente de organización lateral, con su retirada anunciada en su sitio. |
+| [Awwwards](https://www.awwwards.com/), [Siteinspire](https://www.siteinspire.com/), [Lapa Ninja](https://www.lapa.ninja/), [Holographik](https://holographik.co/), [Framer Scroll Transforms](https://www.framer.com/academy/lessons/scroll-transforms) | La tipografía de gran escala y la composición editorial son expresivas; los efectos ligados a scroll pierden valor en vistas densas donde los datos deben quedar estables. |
+| [Mobbin](https://mobbin.com/), [Refero](https://refero.design/), [Dribbble](https://dribbble.com/) | Índices útiles para encontrar listas, detalles y exploración editorial. Las capturas aisladas dan poca evidencia del comportamiento por teclado. |
+| [21st](https://21st.dev/), [Magic UI Bento Grid](https://magicui.design/docs/components/bento-grid), [Aceternity](https://ui.aceternity.com/), [Kokonut](https://kokonutui.com/), [Animate UI](https://animate-ui.com/), [Origin → coss](https://coss.com/ui), [ReUI](https://reui.io/) | Los registros reúnen contenedores Bento, efectos y primitives. Las cuadrículas Bento ya tienen un equivalente MXVI. La animación de presencia aporta poco al detalle técnico que se abre bajo demanda. |
+| [Charm](https://charm.land/), [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Lip Gloss](https://github.com/charmbracelet/lipgloss), [Bubbles](https://github.com/charmbracelet/bubbles), [Gum](https://github.com/charmbracelet/gum), [Huh?](https://github.com/charmbracelet/huh) | Loop de eventos, perfil de color y widgets como capas independientes. Gum muestra el valor de una herramienta pequeña componible. Huh? estructura decisiones como formularios, una necesidad futura si una aplicación pasa de lectura a edición. |
+| [Ink](https://github.com/vadimdemedes/ink), [OpenTUI](https://opentui.com/), [Textual](https://textual.textualize.io/), [Rich](https://rich.readthedocs.io/en/stable/console.html), [Ratatui](https://ratatui.rs/) | Ink y OpenTUI encajan con interfaces declarativas; Textual con widgets y pruebas de interacción; Rich distingue perfiles de color y salida; Ratatui compone por regiones de celdas. Node estándar basta para el tamaño de este ejemplo y permite reutilizar su renderizador en las docs. |
+| [btop](https://github.com/aristocratos/btop), [Yazi](https://yazi-rs.github.io/), [Lazygit](https://github.com/jesseduffield/lazygit) | btop comprime métricas continuas; Yazi protege el contexto al previsualizar; Lazygit acompaña el trabajo principal con atajos. El monitor adapta esos principios con dos recursos, una selección marcada y un inspector que se mantiene al apilar la vista. |
+| [Claude Code interactivo](https://code.claude.com/docs/en/interactive-mode), [Codex CLI](https://developers.openai.com/codex/cli), [OpenCode TUI](https://opencode.ai/docs/cli/tui/), [GitHub CLI](https://cli.github.com/manual/gh_help_environment) | La terminal interactiva distingue navegación y acciones de ejecución; los modos estructurados hacen reutilizable el mismo flujo desde scripts. Las preferencias de color y teclado pertenecen al contrato. |
+
+El visor de investigación devolvió acceso denegado o contenido sin recuperar para Godly, Behance, Land-book, Cult UI y Motion Primitives Dock. Se usaron el sitio de Holographik y el changelog de Linear tras fallar los enlaces iniciales. El despliegue MXVI devolvió HTTP 200 desde Node. La auditoría de los contratos usó los archivos canónicos locales. Las referencias se usaron para el análisis; el código y las muestras se desarrollaron en el repositorio.
+
+## Curaduría
+
+Ponderación de 30 % visual, 25 % afinidad, 20 % innovación, 15 % utilidad, 10 % relevancia. Se retienen solo candidatos con total ≥ 8.5 y afinidad ≥ 8. Las notas son una evaluación de los candidatos en MXVI y de sus condiciones de uso.
+
+| Candidato | Visual | Afinidad | Innovación | Utilidad | Relevancia | Total | Evaluación |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Traza de ejecución | 9 | 9.5 | 8 | 9 | 9 | **8.93** | Añade una escala común al historial, combina lectura de solapamiento con una sola expansión nativa y conserva los separadores de las filas MXVI. |
+| Monitor de recursos con inspector | 8.5 | 9 | 8 | 9.5 | 9 | **8.73** | El foco sobrevive al cambio de tamaño y la lectura sigue disponible en CLI. Combina monitor e historial pequeño con el inspector de selección. |
+| Bento animado | 8 | 8 | 6 | 5 | 8 | 7.15 | La asimetría ya existe. Transformar tarjetas con scroll añade una dependencia de movimiento a la misma composición. |
+| Dock contextual deformable | 9 | 6 | 8 | 7 | 7 | 7.55 | La acción cercana al objeto tiene valor, pero la ampliación por puntero altera el objetivo y la geometría. |
+| Tipografía cinética al desplazarse | 9 | 6 | 7 | 5 | 8 | 7.15 | La personalidad editorial es fuerte. El desplazamiento continuo compite con el papel semántico de los títulos Geist Pixel. |
+| Paleta global de acciones | 8 | 9 | 6 | 8 | 9 | 7.95 | Los atajos y resultados son útiles; la guía de escritorio ya define este patrón. |
+| Editor nodal espacial | 8.5 | 7 | 9 | 7 | 9 | 8.05 | Permite editar dependencias con valor real en flujos. Requiere una alternativa lineal de teclado y semántica de aristas. |
+| Panel de agentes y aprobaciones | 8 | 8.5 | 8 | 7 | 9 | 8.08 | La actividad concurrente merece inspección. La representación de riesgo, el foco estable y la revocación dependen de un motor y casos reales de uso. |
+
+## Adaptaciones seleccionadas
+
+- **Traza web.** La vista de rendimiento aporta regla, pasos alineados e inspección. Se conserva la comparación temporal y se sustituye el zoom de perfiles por un inspector inline que reutiliza la anatomía de tarjeta y fila MXVI. La duración y los resultados se leen en texto. Hay variantes de vista amplia y compacta, apertura exclusiva y múltiple. [Demo funcional y contrato](/catalog/organisms/execution-trace).
+- **Monitor Terminal.** Los paneles densos de btop y la previsualización de Yazi se convierten en medición local con bandas por celda e inspector para el foco activo. El modo compacto coloca los detalles debajo; el modo sin color conserva selección y valores. La salida JSON expone los mismos datos para scripts. [Demo, captura y comandos](/platforms/terminal/monitor).
+
+## Paradigmas para explorar después
+
+- **IDE y notebooks.** La traza puede vincular resultados a una celda o tarea, con navegación por encabezados y acceso a la salida lineal. Validar el contraste con el tema anfitrión y el contexto que se conserva al colapsar.
+- **Interfaces conversacionales.** Una cronología plegable puede hacer visibles la procedencia y el estado de llamadas. Antes de diseñar aprobaciones, definir permisos y cómo se cancela una acción en curso.
+- **Señalización y tableros operativos.** El monitor sugiere una variante de solo lectura con unidades grandes, actualización acotada y una señal textual de datos caducados. Evaluar distancia y legibilidad antes de proponer una plataforma nueva.
+
+
+
+---
+
 <!-- SOURCE: catalog/templates.md -->
 
 ---
@@ -2946,13 +3113,16 @@ sola guía sin tener que reconstruir el contexto desde otras páginas.
 | **Web** | Sitios, landing pages, documentación y aplicaciones que corren en un navegador. | [Web](/platforms/web/) | [`/llms-web.txt`](/llms-web.txt) | [Descargar Markdown (.zip)](/downloads/mxvi-web-markdown.zip) |
 | **Escritorio** | Aplicaciones instaladas en Windows, macOS o Linux (nativas, Electron, Tauri u otras). | [Escritorio](/platforms/desktop/) | [`/llms-desktop.txt`](/llms-desktop.txt) | [Descargar Markdown (.zip)](/downloads/mxvi-desktop-markdown.zip) |
 | **Móvil** | Aplicaciones para teléfonos y tabletas iOS o Android (nativas o multiplataforma). | [Móvil](/platforms/mobile/) | [`/llms-mobile.txt`](/llms-mobile.txt) | [Descargar Markdown (.zip)](/downloads/mxvi-mobile-markdown.zip) |
+| **Terminal** | Comandos CLI e interfaces TUI en un emulador de terminal. | [Terminal](/platforms/terminal/) | [`/llms-terminal.txt`](/llms-terminal.txt) | [Descargar Markdown y el monitor (.zip)](/downloads/mxvi-terminal-markdown.zip) |
 
 Si un producto existe en varias plataformas, aplica la guía de cada una a su
 versión correspondiente. Una aplicación web abierta en el navegador de un
 teléfono sigue la guía **Web** (con su layout compacto); la guía **Móvil** es
 para aplicaciones instaladas.
 
-## Qué se comparte siempre
+## Fundamentos compartidos
+
+Terminal aplica la jerarquía y el lenguaje de marca con su [paleta ANSI y geometría por celdas](/platforms/terminal/foundations). En las plataformas gráficas se comparten estas especificaciones.
 
 - Paleta de marca, colores semánticos y proporciones de uso ([Color](/foundations/colors)).
 - Tipografías Geist Sans, Geist Mono y Geist Pixel, y la escala tipográfica ([Typography](/foundations/typography)).
@@ -2977,15 +3147,17 @@ para aplicaciones instaladas.
 | Hover | Mejora opcional, nunca requisito | Disponible, nunca única vía | No existe |
 | Convenciones a respetar | Navegador y estándares web | Sistema operativo (ventanas, menús, atajos) | Guías de iOS y Android |
 
+En [Terminal](/platforms/terminal/) la CLI navega por comandos y la TUI por teclado. La densidad y el layout se miden en columnas y filas del emulador.
+
 ## Cómo se usa con agentes de IA
 
 Toda la documentación se puede leer aquí y consumir de dos formas.
 
 ### 1. En línea: el agente lee la documentación por fetch
 
-1. Identifica la plataforma del trabajo (web, escritorio o móvil).
+1. Identifica la plataforma del trabajo (web, escritorio, móvil o terminal).
 2. Pide al agente que lea el contexto de esa plataforma:
-   `/llms-web.txt`, `/llms-desktop.txt` o `/llms-mobile.txt`. Cada archivo
+   `/llms-web.txt`, `/llms-desktop.txt`, `/llms-mobile.txt` o `/llms-terminal.txt`. Cada archivo
    incluye las instrucciones para agentes, los fundamentos, los componentes y
    la guía completa de la plataforma en un solo documento.
 3. Para trabajos pequeños, basta con el Markdown de la página **Resumen** de la

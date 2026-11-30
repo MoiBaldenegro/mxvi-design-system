@@ -10,6 +10,7 @@ any product that follows it should look identical to that site.
 - `docs/catalog/` — atoms, molecules, organisms and templates, each with an exact
   visual spec, a live preview and reference code for HTML, React, Vue, Svelte,
   Angular and Astro.
+- `terminal/` — framework-independent terminal palette and a working CLI/TUI resource monitor. See [MXVI Terminal](docs/platforms/terminal/index.md).
 
 It is designed for three audiences:
 
@@ -44,6 +45,7 @@ Open the local URL printed by VitePress.
 
 ```bash
 npm run docs:check
+npm test
 npm run build
 npm run preview
 ```

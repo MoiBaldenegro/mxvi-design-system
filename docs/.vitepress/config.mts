@@ -13,6 +13,7 @@ export default defineConfig({
   title: 'MXVI Design System',
   description: 'Sistema de diseño para el ecosistema MXVI: fundamentos, componentes, patrones y documentación para humanos y agentes de IA.',
   base,
+  srcExclude: ['public/**'],
   cleanUrls: true,
   markdown: {
     config(md) {
@@ -67,6 +68,7 @@ export default defineConfig({
           { text: 'Web', link: '/platforms/web/' },
           { text: 'Escritorio', link: '/platforms/desktop/' },
           { text: 'Móvil', link: '/platforms/mobile/' },
+          { text: 'Terminal', link: '/platforms/terminal/' },
         ],
       },
       { text: 'Fundamentos', link: '/foundations/colors' },
@@ -80,6 +82,7 @@ export default defineConfig({
           { text: 'llms-web.txt', link: '/llms-web.txt' },
           { text: 'llms-desktop.txt', link: '/llms-desktop.txt' },
           { text: 'llms-mobile.txt', link: '/llms-mobile.txt' },
+          { text: 'llms-terminal.txt', link: '/llms-terminal.txt' },
           { text: 'Agent instructions', link: '/ai/agent-instructions.md' },
           { text: 'Descargar Markdown', link: '/downloads/mxvi-design-system-markdown.zip' },
         ],
@@ -92,6 +95,7 @@ export default defineConfig({
           { text: 'ADN visual', link: '/catalog/visual-dna' },
           { text: 'Prompt maestro', link: '/catalog/master-prompt' },
           { text: 'Usar en cualquier tecnología', link: '/catalog/install' },
+          { text: 'Investigación de interfaces', link: '/catalog/exploration' },
         ] },
         { text: 'Átomos', collapsed: false, items: [
           { text: 'Botones', link: '/catalog/atoms/buttons' },
@@ -115,6 +119,7 @@ export default defineConfig({
           { text: 'Perfil (About)', link: '/catalog/organisms/profile' },
           { text: 'Artículo', link: '/catalog/organisms/article' },
           { text: 'Promociones y banda de logo', link: '/catalog/organisms/promo' },
+          { text: 'Traza de ejecución', link: '/catalog/organisms/execution-trace' },
         ] },
         { text: 'Plantillas', collapsed: false, items: [
           { text: 'Plantillas de página', link: '/catalog/templates' },
@@ -147,6 +152,12 @@ export default defineConfig({
           { text: 'Componentes', link: '/platforms/mobile/components' },
           { text: 'Interacción y accesibilidad', link: '/platforms/mobile/interaction' },
           { text: 'Checklist', link: '/platforms/mobile/checklist' },
+        ] },
+        { text: 'Terminal', items: [
+          { text: 'Resumen CLI y TUI', link: '/platforms/terminal/' },
+          { text: 'Foundations', link: '/platforms/terminal/foundations' },
+          { text: 'Componentes', link: '/platforms/terminal/components' },
+          { text: 'Monitor local', link: '/platforms/terminal/monitor' },
         ] },
       ],
       '/brand/': [

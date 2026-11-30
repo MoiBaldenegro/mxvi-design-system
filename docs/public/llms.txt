@@ -7,7 +7,7 @@ Start with the agent instructions, then retrieve the relevant foundation, compon
 
 ## Core instructions
 - [Agent instructions](./ai/agent-instructions.md)
-- [Platforms: choose web, desktop or mobile](./markdown/platforms/index.md)
+- [Platforms: choose web, desktop, mobile or terminal](./markdown/platforms/index.md)
 - [Brand identity](./markdown/brand/identity.md)
 - [Foundations: colors](./markdown/foundations/colors.md)
 - [Foundations: typography](./markdown/foundations/typography.md)
@@ -28,6 +28,7 @@ foundations, components and the complete platform guide in one file.
 - Web: [guide](./markdown/platforms/web/index.md) · [context: llms-web.txt](./llms-web.txt) · [download: mxvi-web-markdown.zip](./downloads/mxvi-web-markdown.zip)
 - Desktop: [guide](./markdown/platforms/desktop/index.md) · [context: llms-desktop.txt](./llms-desktop.txt) · [download: mxvi-desktop-markdown.zip](./downloads/mxvi-desktop-markdown.zip)
 - Mobile: [guide](./markdown/platforms/mobile/index.md) · [context: llms-mobile.txt](./llms-mobile.txt) · [download: mxvi-mobile-markdown.zip](./downloads/mxvi-mobile-markdown.zip)
+- Terminal: [guide](./markdown/platforms/terminal/index.md) · [context: llms-terminal.txt](./llms-terminal.txt) · [download: mxvi-terminal-markdown.zip](./downloads/mxvi-terminal-markdown.zip)
 
 ## Complete documentation
 - [MXVI instructions for AI agents](./markdown/ai/agent-instructions.md)
@@ -42,6 +43,7 @@ foundations, components and the complete platform guide in one file.
 - [Logo, imágenes y divisor](./markdown/catalog/atoms/media.md)
 - [Tags, chips y badges](./markdown/catalog/atoms/tags.md)
 - [Tipografía y enlaces](./markdown/catalog/atoms/typography.md)
+- [Investigación de interfaces](./markdown/catalog/exploration.md)
 - [Catálogo de componentes](./markdown/catalog/index.md)
 - [Usar en cualquier tecnología](./markdown/catalog/install.md)
 - [Prompt maestro](./markdown/catalog/master-prompt.md)
@@ -52,6 +54,7 @@ foundations, components and the complete platform guide in one file.
 - [Fila de resultado](./markdown/catalog/molecules/result-row.md)
 - [Barra de búsqueda](./markdown/catalog/molecules/search.md)
 - [Artículo](./markdown/catalog/organisms/article.md)
+- [Traza de ejecución](./markdown/catalog/organisms/execution-trace.md)
 - [Footer](./markdown/catalog/organisms/footer.md)
 - [Hero Bento](./markdown/catalog/organisms/hero-bento.md)
 - [Navbar](./markdown/catalog/organisms/navbar.md)
@@ -94,6 +97,10 @@ foundations, components and the complete platform guide in one file.
 - [Móvil: interacción y accesibilidad](./markdown/platforms/mobile/interaction.md)
 - [Móvil: layout y pantallas](./markdown/platforms/mobile/layout.md)
 - [Móvil: navegación](./markdown/platforms/mobile/navigation.md)
+- [Componentes de terminal](./markdown/platforms/terminal/components.md)
+- [Foundations de terminal](./markdown/platforms/terminal/foundations.md)
+- [MXVI Terminal](./markdown/platforms/terminal/index.md)
+- [Monitor local](./markdown/platforms/terminal/monitor.md)
 - [Web: checklist de revisión](./markdown/platforms/web/checklist.md)
 - [Web: componentes](./markdown/platforms/web/components.md)
 - [Web](./markdown/platforms/web/index.md)
@@ -106,7 +113,7 @@ foundations, components and the complete platform guide in one file.
 
 ## Agent usage
 1. Read `ai/agent-instructions.md` and `catalog/visual-dna.md`.
-2. Identify the target platform (web, desktop or mobile) and read its guide or `llms-<platform>.txt`.
+2. Identify the target platform and read its guide or `llms-<platform>.txt`.
 3. Read only the other documents relevant to the current task.
 4. Reuse documented tokens and patterns.
 5. Report the platform, deviations and proposed additions.

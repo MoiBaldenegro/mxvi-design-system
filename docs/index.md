@@ -28,7 +28,7 @@ features:
     link: /catalog/
     linkText: Ver componentes
   - title: Plataformas
-    details: Guías específicas para web, escritorio y móvil, con contexto listo para agentes de IA.
+    details: Guías para web, escritorio, móvil y terminal, con contexto listo para agentes de IA.
     link: /platforms/
     linkText: Elegir plataforma
   - title: Foundations
@@ -89,6 +89,7 @@ para tu proyecto:
 | Web | [Guía web](/platforms/web/) | [llms-web.txt](/llms-web.txt) | [mxvi-web-markdown.zip](/downloads/mxvi-web-markdown.zip) |
 | Escritorio | [Guía de escritorio](/platforms/desktop/) | [llms-desktop.txt](/llms-desktop.txt) | [mxvi-desktop-markdown.zip](/downloads/mxvi-desktop-markdown.zip) |
 | Móvil | [Guía móvil](/platforms/mobile/) | [llms-mobile.txt](/llms-mobile.txt) | [mxvi-mobile-markdown.zip](/downloads/mxvi-mobile-markdown.zip) |
+| Terminal | [Guía CLI y TUI](/platforms/terminal/) | [llms-terminal.txt](/llms-terminal.txt) | [mxvi-terminal-markdown.zip](/downloads/mxvi-terminal-markdown.zip) |
 
 **Todo el sistema:**
 

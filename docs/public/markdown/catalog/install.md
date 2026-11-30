@@ -8,6 +8,8 @@ MXVI es un **lenguaje visual**. En web se implementa con una hoja de estilos
 sin dependencias; en cualquier otra tecnología se reproduce con los mismos
 valores. No requiere ningún framework.
 
+En CLI y TUI aplica la [extensión MXVI Terminal](/platforms/terminal/) con paleta ANSI y composición por celdas.
+
 ## Web: una sola hoja de estilos
 
 ```html
@@ -32,6 +34,7 @@ mxvi/
 │   ├── atoms/        ← buttons, typography, tags, inputs, media
 │   ├── molecules/    ← cards, search, navigation, brand-tile...
 │   └── organisms/    ← navbar, footer, hero, post, prose, promo...
+├── extensions/       ← hojas optativas incluidas en mxvi.css
 ├── fonts.css         ← @font-face de Geist
 ├── mxvi.js           ← comportamientos opcionales
 ├── fonts/            ← Geist, Geist Mono, Geist Pixel (OFL 1.1)
