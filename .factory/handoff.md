@@ -1,10 +1,11 @@
-# Handoff del issue #11
+# Handoff del issue #12
 
-- Revisé `docs/vision.md` contra el código y Pages sobre `25cbef6`. Actualicé `docs/architecture.md` con el flujo de distribución, los componentes de #10 y las suites. `docs/backlog.md` registra el checklist y el orden de los pendientes.
-- Pasaron `npm ci`, las 24 pruebas de Node con Node.js 22.23.5 y 26.13.0, las 13 pruebas de Chromium, `docs:check`, `typecheck` y la sincronización de 67 tokens y 40 hojas. Pages sirvió las guías, demos y cinco ZIP. Los avisos publicados coinciden con sus fuentes.
-- `productionReady` quedó en `false`. Se reprodujo el error de carga de configuración de VitePress en el ejecutor Windows con Node.js 22.23.5 y la base de Pages. El contraste con Windows estándar y una compilación nueva en Ubuntu sigue pendiente. La auditoría de desarrollo conservó 1 hallazgo alto y 9 moderados.
-- El outbox propone el bug nuevo de foco visible en las pestañas de código. El fallo de VitePress y las tres cadenas de dependencias conservan el plan de #7. Se verificó `status --json` y se conservaron las pruebas previas de `watch` en TTY. El selector se probó con flujos simulados y la demo en Chromium.
+El selector de lenguajes de las vistas previas del catálogo web muestra un contorno interior de 2 px con `--color-accent` en la etiqueta del radio con `:focus-visible`. El desplazamiento de −4 px reutiliza el patrón de foco de MXVI para contenedores con recorte y deja el subrayado de selección separado del contorno.
+
+La regresión de Botones se ejecuta en Chromium con el renderizador y el cliente de grupos de VitePress, los estilos locales y un marcador para la vista previa. Verifica Tab, el traslado del foco a React y su panel con `export function Example`, la salida con Tab y el retorno a HTML con clic. Antes del cambio de CSS, la prueba falló al comprobar el contorno.
+
+Terminaron con código 0 `npm run test:catalog:browser` (10 pruebas), `npm run test:trace:browser` (4), `npm run docs:check` (40 documentos), `npm test` (24) y `npm run typecheck`. Para Chromium se usó `PLAYWRIGHT_BROWSERS_PATH=0` con el instalador existente. La regresión usa una página aislada del catálogo.
 
 ## Siguiente paso
 
-Ejecutar el issue constructor del foco visible. En el ejemplo de Botones, entrar al selector con Tab, pasar de HTML a React con flecha derecha y verificar que el indicador de foco se distingue de la selección. Agregar la comprobación de regresión en Chromium.
+La fábrica puede publicar los cambios del issue #12. El contraste de compilación de VitePress en Windows estándar y Ubuntu sigue en el plan de #7.

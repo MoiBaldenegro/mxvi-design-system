@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import ts from 'typescript'
+import { createMarkdownRenderer } from 'vitepress'
 
 const base = '/mxvi-design-system/'
 const origin = 'http://catalog.test'
@@ -53,6 +54,94 @@ async function checkCatalog(t, name, check) {
     await browser.close()
   }
 }
+
+test('el selector de lenguaje de Botones muestra el foco y cambia de panel', { timeout: 30_000 }, async () => {
+  const docs = new URL('../docs/', import.meta.url)
+  const markdown = await readFile(new URL('catalog/atoms/buttons.md', docs), 'utf8')
+  const renderer = await createMarkdownRenderer(fileURLToPath(docs), {}, base)
+  const catalog = renderer.render(transformPreviews(markdown, base))
+    .replace(/<MxPreview\b[^>]*\/>/g, '<div class="mx-demo"></div>')
+  const vitepress = new URL('dist/client/', import.meta.resolve('vitepress/package.json'))
+  const [variables, defaultCss, tokens, themeCss, codeGroups] = await Promise.all([
+    readFile(new URL('theme-default/styles/vars.css', vitepress), 'utf8'),
+    readFile(new URL('theme-default/styles/components/vp-code-group.css', vitepress), 'utf8'),
+    readFile(new URL('../mxvi/tokens.css', import.meta.url), 'utf8'),
+    readFile(new URL('.vitepress/theme/custom.css', docs), 'utf8'),
+    readFile(new URL('app/composables/codeGroups.js', vitepress), 'utf8'),
+  ])
+
+  const browser = await chromium.launch({ timeout: 10_000 })
+  try {
+    const page = await browser.newPage()
+    page.setDefaultTimeout(3000)
+    // Run the real code-group client with the production Vite environment.
+    await page.route(origin + '/code-groups.js', route => route.fulfill({
+      contentType: 'text/javascript',
+      body: `import.meta.env = { DEV: false }; ${codeGroups}\nuseCodeGroups();`,
+    }))
+    await page.route(origin + '/vitepress.js', route => route.fulfill({
+      contentType: 'text/javascript',
+      body: 'export const inBrowser = true; export const onContentUpdated = () => {};',
+    }))
+    const url = origin + base + 'catalog/atoms/buttons'
+    await page.route(url, route => route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      body: `<!doctype html><html lang="es" class="dark"><meta charset="utf-8">
+        <style>${variables}\n${defaultCss}\n${tokens}\n${themeCss}</style>
+        <script type="importmap">{"imports":{"vitepress":"/vitepress.js"}}</script>
+        <script type="module" src="/code-groups.js"></script>
+        <body><main class="vp-doc">${catalog}</main></body></html>`,
+    }))
+    await page.goto(url)
+
+    const group = page.locator('.vp-code-group').first()
+    const html = group.getByRole('radio', { name: 'HTML', exact: true })
+    const react = group.getByRole('radio', { name: 'React', exact: true })
+    const htmlLabel = group.locator('label[data-title="HTML"]')
+    const reactLabel = group.locator('label[data-title="React"]')
+    const panel = group.locator('.blocks > div:visible code')
+    const readOutline = label => label.evaluate(element => {
+      const style = getComputedStyle(element)
+      return [style.outlineWidth, style.outlineStyle, style.outlineColor]
+    })
+    const accent = await page.evaluate(() => {
+      const probe = document.createElement('span')
+      probe.style.color = 'var(--color-accent)'
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    })
+    const focusOutline = ['2px', 'solid', accent]
+
+    assert.ok(await html.isChecked())
+    assert.equal((await readOutline(htmlLabel))[1], 'none')
+    assert.match(await panel.innerText(), /<div class="mx-row">/)
+
+    await page.locator('table').first().focus()
+    await page.keyboard.press('Tab')
+    assert.ok(await html.evaluate(input => input.matches(':focus-visible')))
+    assert.deepEqual(await readOutline(htmlLabel), focusOutline)
+
+    await page.keyboard.press('ArrowRight')
+    assert.ok(await react.isChecked())
+    assert.ok(await react.evaluate(input => input.matches(':focus-visible')))
+    assert.equal((await readOutline(htmlLabel))[1], 'none')
+    assert.deepEqual(await readOutline(reactLabel), focusOutline)
+    assert.match(await panel.innerText(), /export function Example/)
+
+    await page.keyboard.press('Tab')
+    assert.ok(await group.evaluate(element => !element.querySelector('.tabs').contains(document.activeElement)))
+    assert.ok(await react.isChecked())
+    assert.equal((await readOutline(reactLabel))[1], 'none')
+
+    await htmlLabel.click()
+    assert.ok(await html.isChecked())
+    assert.match(await panel.innerText(), /<div class="mx-row">/)
+  } finally {
+    await browser.close()
+  }
+})
 
 test('comparador de imágenes: teclado, toque y lectura estática', { timeout: 30_000 }, t =>
   checkCatalog(t, 'molecules/image-compare', async (page, width, enabled) => {

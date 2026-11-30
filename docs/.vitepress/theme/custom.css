@@ -189,6 +189,11 @@ body { background: var(--color-background); }
 /* The code group sits flush under its preview. */
 .mx-demo + .vp-code-group { margin-top: 0 !important; }
 .mx-demo + .vp-code-group .tabs { border: 1px solid var(--color-border-strong); border-bottom: 0; }
+/* The radios are invisible and the tab strip clips outward outlines. */
+.mx-demo + .vp-code-group .tabs input:focus-visible + label {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -4px;
+}
 
 /* --- Spec tables ---------------------------------------------------------- */
 .mx-spec td:first-child { white-space: nowrap; color: var(--vp-c-text-2); }
