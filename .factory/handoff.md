@@ -1,10 +1,11 @@
-# Handoff del issue #9
+# Handoff del issue #10
 
-- Retiré 27 variantes de terceros sin autorización comprobada. El inventario enlaza al registro de #8 y documenta la migración de los IDs usados por el catálogo. Los ejemplos usan 14 símbolos genéricos originales bajo MIT. El ID `verified` usa Check Circle de Heroicons 1.0.6. Verifiqué el trazado y el aviso MIT contra los archivos de esa versión.
-- Sustituí las tres imágenes sin procedencia comprobable por SVG originales bajo MIT para portada de artículo, perfil y promoción. La guía enlaza sus versiones de Pages. Se conservó la distribución de los ejemplos solo en el sitio y se regeneraron los cinco ZIP, los avisos y el Markdown público.
-- `npm test` pasó 18 pruebas. La prueba de distribución comprueba los IDs, los enlaces de catálogo bajo la base de Pages, los CRC y el contenido del sprite y los avisos en cada ZIP. `docs:check`, `typecheck` y la comprobación independiente de los ZIP generados también pasaron. Chromium cargó 21 ejemplos aislados del catálogo a 1440 px y 390 px y verificó la decodificación de las imágenes y el trazado de los SVG visibles.
-- La compilación completa con la base de Pages reprodujo el fallo previo del ejecutor Windows al cargar `docs/.vitepress/config.mts` (`Cannot read directory "../../../..": Acceso denegado`). La publicación queda a cargo de la fábrica.
+- Añadí el comparador de imágenes y el explorador de archivos al catálogo web. Sus hojas viven en `mxvi/extensions/` y se incluyen en `mxvi.css`. Ambos se inicializan desde `MXVI.init` y conservan una lectura estática sin JavaScript.
+- Añadí una fila CLI y un selector TUI filtrable que consultan `mxvi/tokens.css`. El ejemplo ejecutable vive en `terminal/tokens.mjs`. La demo web usa el mismo motor de filtro y celdas. El ZIP Terminal y el completo incluyen los módulos y la demo.
+- Regeneré los cinco paquetes y el contexto Markdown. Pasaron las 24 pruebas con Node 22 y 26, 9 pruebas del catálogo y 4 de la traza en Chromium, `docs:check`, `typecheck` y `git diff --check`. La suite ejecutó la CLI desde el ZIP extraído y comprobó la restauración TUI con flujos Node simulados.
+- Chromium se descargó en `node_modules/.playwright`. Para reproducir, define `PLAYWRIGHT_BROWSERS_PATH` con esa ruta absoluta y ejecuta `npm run test:catalog:install-browser`, `npm run docs:prepare` y `npm run test:catalog:browser`.
+- La compilación estándar con la base de Pages volvió a fallar en el ejecutor Windows con Node 22 y 26 al resolver `docs/.vitepress/config.mts` con `Cannot read directory "../../../..": Acceso denegado`. La preparación de recursos terminó correctamente.
 
 ## Siguiente paso
 
-Tras el despliegue de la fábrica, abrir la guía de instalación en Pages, verificar las tres ilustraciones y descargar los cinco ZIP para comparar sus avisos y sprite con los artefactos locales.
+Cuando la fábrica ejecute el workflow de Pages, abrir las tres demos bajo `/mxvi-design-system/` y ejecutar `node terminal/tokens.mjs pick accent` desde el ZIP Terminal en una TTY real para confirmar selección y restauración.

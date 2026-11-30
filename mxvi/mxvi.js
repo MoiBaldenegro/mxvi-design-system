@@ -10,6 +10,8 @@
      empties the input and focuses it.
    - [data-mx-copy] inside .mx-code: copies the text of the <pre> and shows
      "Copiado" for 2 s.
+   - .mx-image-compare: synchronizes a native range with the image divider.
+   - .mx-file-reader: activates one file panel per reader.
 
    Usage: <script src="/mxvi/mxvi.js" defer></script>, or call
    window.MXVI.init(root) after rendering new markup.
@@ -92,11 +94,72 @@
     });
   }
 
+  function initImageCompare(root) {
+    root.querySelectorAll('.mx-image-compare').forEach(function (comparison) {
+      var range = comparison.querySelector('.mx-image-compare__range');
+      var control = comparison.querySelector('.mx-image-compare__control');
+      if (!range || !control || comparison.dataset.mxReady) return;
+
+      function sync() {
+        comparison.style.setProperty('--mx-compare-position', range.value + '%');
+        range.setAttribute('aria-valuetext', range.value + '%');
+      }
+
+      range.addEventListener('input', sync);
+      sync();
+      comparison.dataset.mxReady = 'true';
+      control.hidden = false;
+    });
+  }
+
+  function initFileReader(root) {
+    root.querySelectorAll('.mx-file-reader').forEach(function (reader) {
+      if (reader.dataset.mxReady) return;
+      var tree = reader.querySelector('.mx-file-reader__tree');
+      var status = reader.querySelector('.mx-file-reader__status');
+      if (!tree || !status) return;
+
+      var buttons = Array.from(tree.querySelectorAll('.mx-file-reader__file'));
+      var panels = Array.from(reader.querySelectorAll('.mx-file-reader__panel'));
+      var entries = buttons.map(function (button) {
+        return {
+          button: button,
+          panel: panels.find(function (panel) {
+            return panel.id && panel.id === button.getAttribute('aria-controls');
+          }),
+        };
+      });
+      if (!panels.length || buttons.length !== panels.length ||
+          entries.some(function (entry) { return !entry.panel; }) ||
+          new Set(entries.map(function (entry) { return entry.panel; })).size !== panels.length) return;
+
+      function select(active, announce) {
+        entries.forEach(function (entry) {
+          var selected = entry === active;
+          entry.button.setAttribute('aria-pressed', String(selected));
+          entry.panel.hidden = !selected;
+        });
+        if (announce) status.textContent = active.panel.querySelector('.mx-file-reader__path').textContent;
+      }
+
+      if (panels.some(function (panel) { return !panel.querySelector('.mx-file-reader__path'); })) return;
+      entries.forEach(function (entry) {
+        entry.button.addEventListener('click', function () { select(entry, true); });
+      });
+      var initial = entries.find(function (entry) { return entry.button.getAttribute('aria-pressed') === 'true'; });
+      select(initial || entries[0], false);
+      tree.hidden = false;
+      reader.dataset.mxReady = 'true';
+    });
+  }
+
   function init(root) {
     root = root || document;
     initMenu(root);
     initSearch(root);
     initCopy(root);
+    initImageCompare(root);
+    initFileReader(root);
   }
 
   window.MXVI = { init: init };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { cp, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { buffer } from 'node:stream/consumers'
 import { test } from 'node:test'
@@ -51,10 +51,17 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
 
   const publicRoot = path.join(fixture, 'docs', 'public')
   const expected = new Map()
-  for (const [published, source] of Object.entries(legalFiles)) {
+  const extensions = ['image-compare', 'file-reader'].map(name => `mxvi/extensions/${name}.css`)
+  for (const [published, source] of [...Object.entries(legalFiles), ...extensions.map(file => [file, file])]) {
     const bytes = await readFile(path.join(root, source))
     assert.deepEqual(await readFile(path.join(publicRoot, published)), bytes, published)
     expected.set(published, bytes)
+  }
+  const bundle = await readFile(path.join(publicRoot, 'mxvi/mxvi.css'), 'utf8')
+  for (const extension of extensions) assert.ok(bundle.includes(expected.get(extension).toString()))
+  for (const file of ['picker.html', 'token-picker.mjs', 'theme.mjs']) {
+    const relative = `terminal/${file}`
+    assert.deepEqual(await readFile(path.join(publicRoot, relative)), await readFile(path.join(root, relative)))
   }
 
   const spriteBytes = await readFile(path.join(root, spritePath))
@@ -120,6 +127,9 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
     const name = `mxvi${platform || '-design-system'}-markdown.zip`
     await t.test(name, async () => {
       const zip = await yauzl.openPromise(path.join(publicRoot, 'downloads', name), { autoClose: false })
+      const executable = platform === '-terminal'
+        ? new Set(['terminal/tokens.mjs', 'terminal/token-picker.mjs', 'terminal/picker-session.mjs', 'terminal/theme.mjs', 'mxvi/tokens.css'])
+        : new Set()
       try {
         const remaining = new Map(expected)
         const names = new Set()
@@ -131,14 +141,26 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
           assert.equal(crc32.buf(content) >>> 0, entry.crc32, entry.fileName)
           const relative = entry.fileName.slice(folder.length + 1)
           assert.ok(!relative.startsWith(`${examplesPath}/`), entry.fileName)
+          if (executable.delete(relative)) {
+            const destination = path.join(fixture, 'extracted', relative)
+            await mkdir(path.dirname(destination), { recursive: true })
+            await writeFile(destination, content)
+          }
           if (remaining.has(relative)) {
             assert.deepEqual(content, remaining.get(relative), entry.fileName)
             remaining.delete(relative)
           }
         }
-        assert.deepEqual([...remaining.keys()], [], 'Missing sprite or notices')
+        assert.deepEqual([...remaining.keys()], [], 'Missing package files')
+        assert.deepEqual([...executable], [], 'Missing picker runtime')
       } finally {
         zip.close()
+      }
+      if (platform === '-terminal') {
+        const { stdout } = await exec(process.execPath, ['terminal/tokens.mjs', 'list', '#b37ac2', '--json'], {
+          cwd: path.join(fixture, 'extracted'), timeout: 3000,
+        })
+        assert.deepEqual(JSON.parse(stdout), [{ name: '--color-accent', value: '#B37AC2' }])
       }
     })
   }

@@ -60,6 +60,7 @@ Combinaciones pequeñas de átomos con un propósito.
 | [Tarjeta de marca y perfil](/catalog/molecules/brand-tile) | `.mx-brand-tile`, `.mx-profile-card` |
 | [Bloques de contenido](/catalog/molecules/content) | `.mx-callout`, `.mx-quote`, `.mx-notice`, `.mx-alert`, `.mx-status`, `.mx-table`, `.mx-code`, `.mx-timeline-item` |
 | [Fila de resultado](/catalog/molecules/result-row) | `.mx-result-row`, `.mx-result-list` |
+| [Comparador de imágenes](/catalog/molecules/image-compare) | `.mx-image-compare` |
 
 ### Organismos
 
@@ -74,10 +75,12 @@ Secciones completas, listas para usar tal cual.
 | [Artículo](/catalog/organisms/article) | `.mx-post-hero`, `.mx-prose`, `.mx-article-list` |
 | [Promociones y banda de logo](/catalog/organisms/promo) | `.mx-promo-grid`, `.mx-promo-tile`, `.mx-logo-band` |
 | [Traza de ejecución](/catalog/organisms/execution-trace) | `.mx-card.mx-execution-trace` |
+| [Explorador de archivos](/catalog/organisms/file-reader) | `.mx-card.mx-file-reader` |
 
 ## Extensiones
 
 - [MXVI Terminal](/platforms/terminal/) documenta componentes de CLI y TUI que se renderizan en celdas.
+- [Fila de valor y selector filtrable](/platforms/terminal/token-picker) se componen para consultar los tokens MXVI desde una CLI o una TUI.
 - [Investigación de interfaces](/catalog/exploration) recoge referencias, adaptaciones y descartes.
 
 ### Plantillas

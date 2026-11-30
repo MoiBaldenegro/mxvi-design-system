@@ -47,7 +47,7 @@ const PLATFORMS = [
   { id: 'web', label: 'Web', zip: 'mxvi-web-markdown.zip' },
   { id: 'desktop', label: 'Desktop', zip: 'mxvi-desktop-markdown.zip' },
   { id: 'mobile', label: 'Mobile', zip: 'mxvi-mobile-markdown.zip' },
-  { id: 'terminal', label: 'Terminal', zip: 'mxvi-terminal-markdown.zip', pages: ['index', 'foundations', 'components', 'monitor'] },
+  { id: 'terminal', label: 'Terminal', zip: 'mxvi-terminal-markdown.zip', pages: ['index', 'foundations', 'components', 'monitor', 'token-picker'] },
 ]
 
 // Component catalog: the concrete look, shared by every platform.
@@ -67,6 +67,7 @@ const CATALOG_DOCS = [
   'catalog/molecules/brand-tile.md',
   'catalog/molecules/content.md',
   'catalog/molecules/result-row.md',
+  'catalog/molecules/image-compare.md',
   'catalog/organisms/navbar.md',
   'catalog/organisms/footer.md',
   'catalog/organisms/hero-bento.md',
@@ -74,6 +75,7 @@ const CATALOG_DOCS = [
   'catalog/organisms/article.md',
   'catalog/organisms/promo.md',
   'catalog/organisms/execution-trace.md',
+  'catalog/organisms/file-reader.md',
   'catalog/exploration.md',
   'catalog/templates.md',
 ]
@@ -232,7 +234,10 @@ const mxviPublic = path.join(publicRoot, 'mxvi')
 await fs.rm(mxviPublic, { recursive: true, force: true })
 await fs.cp(mxviSource, mxviPublic, { recursive: true })
 await fs.copyFile(path.join(root, 'LICENSE'), path.join(mxviPublic, 'LICENSE'))
-const mxviParts = ['fonts.css', 'tokens.css', 'base.css', 'components.css', 'extensions/execution-trace.css']
+const mxviParts = [
+  'fonts.css', 'tokens.css', 'base.css', 'components.css',
+  'extensions/execution-trace.css', 'extensions/image-compare.css', 'extensions/file-reader.css',
+]
 
 // components.css is an index of @import rules: inline them so mxvi.css is a
 // single request (relative font URLs in fonts.css stay valid next to it).
@@ -266,8 +271,10 @@ const terminalPublic = path.join(publicRoot, 'terminal')
 await fs.mkdir(terminalPublic, { recursive: true })
 const terminalPreview = path.join(terminalPublic, 'monitor.html')
 await fs.writeFile(terminalPreview, monitorPreview())
+await Promise.all(['picker.html', 'token-picker.mjs', 'theme.mjs'].map(file =>
+  fs.copyFile(path.join(root, 'terminal', file), path.join(terminalPublic, file))))
 const terminalFiles = [
-  ...['mxvi.mjs', 'monitor.mjs', 'theme.mjs'].map(file => ({
+  ...['mxvi.mjs', 'monitor.mjs', 'theme.mjs', 'tokens.mjs', 'picker-session.mjs', 'token-picker.mjs', 'picker.html'].map(file => ({
     name: `terminal/${file}`, file: path.join(root, 'terminal', file),
   })),
   { name: 'terminal/monitor.html', file: terminalPreview },

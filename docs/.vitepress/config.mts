@@ -111,6 +111,7 @@ export default defineConfig({
           { text: 'Tarjeta de marca y perfil', link: '/catalog/molecules/brand-tile' },
           { text: 'Bloques de contenido', link: '/catalog/molecules/content' },
           { text: 'Fila de resultado', link: '/catalog/molecules/result-row' },
+          { text: 'Comparador de imágenes', link: '/catalog/molecules/image-compare' },
         ] },
         { text: 'Organismos', collapsed: false, items: [
           { text: 'Navbar', link: '/catalog/organisms/navbar' },
@@ -120,6 +121,7 @@ export default defineConfig({
           { text: 'Artículo', link: '/catalog/organisms/article' },
           { text: 'Promociones y banda de logo', link: '/catalog/organisms/promo' },
           { text: 'Traza de ejecución', link: '/catalog/organisms/execution-trace' },
+          { text: 'Explorador de archivos', link: '/catalog/organisms/file-reader' },
         ] },
         { text: 'Plantillas', collapsed: false, items: [
           { text: 'Plantillas de página', link: '/catalog/templates' },
@@ -158,6 +160,7 @@ export default defineConfig({
           { text: 'Foundations', link: '/platforms/terminal/foundations' },
           { text: 'Componentes', link: '/platforms/terminal/components' },
           { text: 'Monitor local', link: '/platforms/terminal/monitor' },
+          { text: 'Selector de tokens', link: '/platforms/terminal/token-picker' },
         ] },
       ],
       '/brand/': [

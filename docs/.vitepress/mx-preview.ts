@@ -49,6 +49,7 @@ export function toJsx(html: string): string {
   let jsx = html
     .replace(/<!--([\s\S]*?)-->/g, (_, text: string) => `{/*${text}*/}`)
     .replace(/\sstyle="([^"]*)"/g, (_, style: string) => ` style=${styleToObject(style)}`)
+    .replace(/(<input\b[^>]*\btype="range"[^>]*?)\svalue="([^"]*)"/g, '$1 defaultValue="$2"')
     .replace(/\s([a-zA-Z-]+)=/g, (match, name: string) => {
       const mapped = REACT_ATTRIBUTES[name.toLowerCase()]
       return mapped ? ` ${mapped}=` : match

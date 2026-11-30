@@ -214,6 +214,7 @@ La CLI ejecuta comandos con argumentos y devuelve salidas que pueden automatizar
 | [Foundations](/platforms/terminal/foundations) | Perfiles ANSI, celdas, glifos, interacción y degradación. |
 | [Componentes](/platforms/terminal/components) | Medidor, selector, inspector y barra de teclas. |
 | [Monitor local](/platforms/terminal/monitor) | Demo CLI y TUI con datos del equipo. |
+| [Selector de tokens](/platforms/terminal/token-picker) | Fila CLI y selector TUI con los tokens reales del paquete. |
 
 Para un agente, lee esta guía, las [foundations](/platforms/terminal/foundations) y los [componentes](/platforms/terminal/components) antes de elegir un framework. Separa datos, comandos, selección y representación. Declara el contrato de salida, teclado y degradación. Valida la geometría con terminal ancha, compacta y mínima, y revisa una salida redirigida. Reporta perfiles usados, variantes, glifos, y pruebas de teclado y restauración.
 
@@ -343,6 +344,86 @@ node terminal/mxvi.mjs watch --ascii --color none --static
 El modo ancho requiere 70 columnas de contenido y el compacto 32. Se reserva una columna física. Ambas variantes piden 14 filas. En pantallas más pequeñas se indica cómo recuperar la vista. La selección sobrevive al redimensionado. La CPU se calcula por diferencia entre muestras y queda como `N/D` en texto o `null` en JSON hasta obtener un intervalo aprovechable. La memoria es total del sistema menos libre según Node y puede diferir de la cifra de memoria disponible que presenta el SO. La CLI emite por stdout y reporta errores de uso con código 2 por stderr.
 
 Node coincide con las herramientas de publicación del repositorio y permite una demo descargable sin paquetes externos. El tema y la representación de celdas están separados de la lectura del sistema y la sesión de entrada. Si integras estos patrones con otro runtime, sigue las [foundations](/platforms/terminal/foundations) y el [contrato de componentes](/platforms/terminal/components).
+
+
+
+---
+
+<!-- SOURCE: platforms/terminal/token-picker.md -->
+
+---
+title: Selector de tokens
+---
+
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
+# Fila de valor y selector filtrable
+
+**Nivel** · Fila CLI y organismo TUI · `terminal/token-picker.mjs`
+
+Encuentra un token por su nombre o valor. La demo usa las declaraciones
+reales de `mxvi/tokens.css` y el renderizador de celdas de la terminal.
+Escribe una búsqueda, mueve la selección y pulsa Elegir para ver la salida.
+
+<iframe :src="withBase('/terminal/picker.html')" title="Demo interactiva del selector de tokens MXVI" class="token-picker-demo" loading="lazy"></iframe>
+
+<style scoped>
+.token-picker-demo {
+  border: 1px solid var(--color-border-strong);
+  display: block;
+  width: 100%;
+  min-height: 510px;
+}
+</style>
+
+## Ejecutar en la terminal
+
+Usa Node.js 20 o superior en la raíz del repositorio o del
+[paquete Terminal](/downloads/mxvi-terminal-markdown.zip).
+
+```bash
+node terminal/tokens.mjs list accent
+node terminal/tokens.mjs list "border rgba" --json
+node terminal/tokens.mjs list -- --color-accent
+node terminal/tokens.mjs pick accent
+node terminal/tokens.mjs pick --ascii --color none --json
+```
+
+La **fila CLI** alinea nombres antes de mostrar el valor. `list` devuelve
+un array JSON de objetos `{name, value}` con `--json`. Una consulta sin
+resultados devuelve `[]` en JSON y salida vacía en texto. Las palabras de
+la consulta se buscan en cualquier orden y sin distinguir mayúsculas. Usa
+`--` antes de una consulta que empiece con guiones.
+
+El **selector TUI** requiere entrada y salida TTY. Mientras se escribe,
+muestra el total y el valor del token enfocado. Usa el marcador `>` para
+señalar selección incluso sin color y desplaza la lista para mantener
+visible esa fila. Conserva el filtro y la selección al redimensionar.
+
+| Entrada | Acción |
+| --- | --- |
+| Texto y Retroceso | Editar el filtro. Una edición enfoca la primera coincidencia. |
+| Flechas arriba/abajo | Mover el foco entre coincidencias. |
+| Ctrl+U | Vaciar el filtro. |
+| Enter | Restaurar la terminal y emitir solo la fila elegida o su objeto JSON. |
+| Esc o Ctrl+C | Restaurar la terminal y cancelar la selección. |
+
+A partir de 72 columnas de contenido, el valor aparece junto a la lista.
+Desde 32 columnas aparece debajo. Con menos de 32 columnas o de 11 filas
+se muestra cómo salir y recuperar la vista. Se reserva una columna física.
+Los nombres y valores de MXVI se representan en ASCII imprimible. La
+opción `--ascii` sustituye los bordes Unicode por `-` y `|`.
+
+La CLI usa stdout para los resultados y stderr para errores de uso
+(código 2). Esc finaliza con código 1 y Ctrl+C con 130. Por defecto, las
+tuberías, `NO_COLOR` y `TERM=dumb` usan texto plano para `list`.
+El JSON se emite sin códigos de color. El tema reutiliza los roles
+`background`, `border`, `text`, `secondary` y `accent` del
+[contrato Terminal](/platforms/terminal/foundations).
+
+Referencias de interacción · [Charm Gum](https://github.com/charmbracelet/gum) · [OpenTUI](https://opentui.com/) · [Claude Code interactivo](https://code.claude.com/docs/en/interactive-mode) · [OpenCode TUI](https://opencode.ai/docs/tui/).
 
 
 
@@ -509,6 +590,7 @@ Combinaciones pequeñas de átomos con un propósito.
 | [Tarjeta de marca y perfil](/catalog/molecules/brand-tile) | `.mx-brand-tile`, `.mx-profile-card` |
 | [Bloques de contenido](/catalog/molecules/content) | `.mx-callout`, `.mx-quote`, `.mx-notice`, `.mx-alert`, `.mx-status`, `.mx-table`, `.mx-code`, `.mx-timeline-item` |
 | [Fila de resultado](/catalog/molecules/result-row) | `.mx-result-row`, `.mx-result-list` |
+| [Comparador de imágenes](/catalog/molecules/image-compare) | `.mx-image-compare` |
 
 ### Organismos
 
@@ -523,10 +605,12 @@ Secciones completas, listas para usar tal cual.
 | [Artículo](/catalog/organisms/article) | `.mx-post-hero`, `.mx-prose`, `.mx-article-list` |
 | [Promociones y banda de logo](/catalog/organisms/promo) | `.mx-promo-grid`, `.mx-promo-tile`, `.mx-logo-band` |
 | [Traza de ejecución](/catalog/organisms/execution-trace) | `.mx-card.mx-execution-trace` |
+| [Explorador de archivos](/catalog/organisms/file-reader) | `.mx-card.mx-file-reader` |
 
 ## Extensiones
 
 - [MXVI Terminal](/platforms/terminal/) documenta componentes de CLI y TUI que se renderizan en celdas.
+- [Fila de valor y selector filtrable](/platforms/terminal/token-picker) se componen para consultar los tokens MXVI desde una CLI o una TUI.
 - [Investigación de interfaces](/catalog/exploration) recoge referencias, adaptaciones y descartes.
 
 ### Plantillas
@@ -1936,6 +2020,60 @@ descripción y tags. Las filas se separan con líneas finas, sin cajas.
 
 ---
 
+<!-- SOURCE: catalog/molecules/image-compare.md -->
+
+---
+title: Comparador de imágenes
+---
+
+# Comparador de imágenes
+
+**Nivel** · Molécula web · `.mx-image-compare`
+
+Desplaza la línea para comparar dos imágenes alineadas. En esta muestra se revela
+la versión monocroma de la misma ilustración de portada.
+
+```html preview
+<figure class="mx-image-compare">
+  <figcaption class="mx-image-compare__caption">
+    <span class="mx-label">Monocromo</span>
+    <span class="mx-label">Ciruela</span>
+  </figcaption>
+  <div class="mx-image-compare__stage">
+    <img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="Paneles de código en monocromo" width="1280" height="720" style="filter: grayscale(1)">
+    <img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="Paneles de código con fondo índigo y barra ciruela" width="1280" height="720">
+  </div>
+  <div class="mx-image-compare__control" hidden>
+    <label for="cover-reveal">Proporción en monocromo</label>
+    <input class="mx-image-compare__range" id="cover-reveal" type="range" min="0" max="100" value="50">
+  </div>
+</figure>
+```
+
+## Integración
+
+- Carga `mxvi.css` y `mxvi.js`. Una instalación desglosada añade
+  `extensions/image-compare.css` a la base y los componentes. Tras insertar
+  el marcado dinámicamente, llama a `window.MXVI.init(contenedor)`.
+- Usa imágenes con el mismo encuadre y relación 16:9 de `.mx-media`. El
+  porcentaje de 0 a 100 indica cuánto se revela de la primera imagen desde
+  la izquierda. Usa un ID único para el campo de cada instancia. Para
+  reproducir el ejemplo desde el ZIP, sustituye la imagen de Pages por una
+  captura local.
+- Sin JavaScript, las imágenes aparecen juntas. Con JavaScript, el control
+  nativo permite tocar o pulsar el carril y usar flechas, Inicio y Fin. El
+  ajuste es inmediato y ambas imágenes mantienen su texto alternativo.
+- Reutiliza `.mx-media`, `.mx-label` y el foco de la base. La línea usa
+  `--color-accent`, sobre `--color-surface` con `--color-border`,
+  `--color-border-strong`, `--radius-square` y `--gap-card`. El carril usa
+  `--color-text-secondary` para conservar contraste.
+
+Referencias de interacción · [Aceternity Compare](https://ui.aceternity.com/components/compare) · [21st Compare Slider](https://docs.21st.dev/%40diceui/components/compare-slider).
+
+
+
+---
+
 <!-- SOURCE: catalog/organisms/navbar.md -->
 
 ---
@@ -2716,6 +2854,90 @@ define `PLAYWRIGHT_BROWSERS_PATH=0` en tu shell. Instala el navegador con
 Con una instalación desglosada, carga la hoja de tarjetas y `mxvi/extensions/execution-trace.css` además de fonts, tokens y base. El bundle `mxvi.css` ya incluye las dos hojas.
 
 La regla compartida de tiempo proviene de las vistas de [Chrome DevTools](https://developer.chrome.com/docs/devtools/performance/reference) y la inspección puntual de [Vercel Runtime Logs](https://vercel.com/docs/logs/runtime). La [investigación](/catalog/exploration) documenta la adaptación.
+
+
+
+---
+
+<!-- SOURCE: catalog/organisms/file-reader.md -->
+
+---
+title: Explorador de archivos
+---
+
+# Explorador de archivos
+
+**Nivel** · Organismo web · `.mx-card.mx-file-reader`
+
+Explora los archivos de un kit de instalación y lee su contenido en el mismo
+panel. La ruta completa distingue archivos con nombres repetidos.
+
+```html preview
+<section class="mx-card mx-file-reader" aria-labelledby="kit-title">
+  <h2 class="mx-card__title mx-file-reader__title" id="kit-title">Kit de instalación</h2>
+  <div class="mx-file-reader__body">
+    <div class="mx-file-reader__tree" role="group" aria-label="Archivos del kit" hidden>
+      <details class="mx-file-reader__folder" open>
+        <summary>mxvi/</summary>
+        <div class="mx-file-reader__branch">
+          <button class="mx-button mx-button--sm mx-file-reader__file" type="button" aria-pressed="true" aria-controls="kit-install">install.sh</button>
+          <details class="mx-file-reader__folder">
+            <summary>config/</summary>
+            <div class="mx-file-reader__branch">
+              <button class="mx-button mx-button--sm mx-file-reader__file" type="button" aria-pressed="false" aria-controls="kit-colors">terminal.env</button>
+              <button class="mx-button mx-button--sm mx-file-reader__file" type="button" aria-pressed="false" aria-controls="kit-readme">README.md</button>
+            </div>
+          </details>
+        </div>
+      </details>
+    </div>
+    <div class="mx-file-reader__content">
+      <p class="mx-file-reader__status mx-visually-hidden" role="status"></p>
+      <article class="mx-file-reader__panel" id="kit-install" aria-labelledby="kit-install-path">
+        <h3 class="mx-meta mx-file-reader__path" id="kit-install-path">mxvi/install.sh</h3>
+        <div class="mx-code">
+          <pre tabindex="0" aria-labelledby="kit-install-path"><code>#!/bin/sh
+set -eu
+mkdir -p "$HOME/.config/mxvi"
+cp config/terminal.env "$HOME/.config/mxvi/terminal.env"</code></pre>
+        </div>
+      </article>
+      <article class="mx-file-reader__panel" id="kit-colors" aria-labelledby="kit-colors-path">
+        <h3 class="mx-meta mx-file-reader__path" id="kit-colors-path">mxvi/config/terminal.env</h3>
+        <div class="mx-code">
+          <pre tabindex="0" aria-labelledby="kit-colors-path"><code># Salida para archivos de registro y tuberías
+NO_COLOR=1</code></pre>
+        </div>
+      </article>
+      <article class="mx-file-reader__panel" id="kit-readme" aria-labelledby="kit-readme-path">
+        <h3 class="mx-meta mx-file-reader__path" id="kit-readme-path">mxvi/config/README.md</h3>
+        <p class="mx-text">Carga terminal.env al generar registros de texto que se leerán fuera de un emulador.</p>
+      </article>
+    </div>
+  </div>
+</section>
+```
+
+## Integración
+
+- Carga `mxvi.css` y `mxvi.js`. Una instalación desglosada añade
+  `extensions/file-reader.css` a la base y los componentes.
+- Cada botón apunta con `aria-controls` a un único panel. Usa IDs únicos en
+  la página, una ruta visible por panel y `aria-pressed="true"` en el archivo
+  inicial. Deja abierta su carpeta. Para marcado insertado después de cargar,
+  llama a `window.MXVI.init(contenedor)`.
+- Las carpetas usan `details`. Tab recorre los controles visibles y Enter o
+  Espacio abren una carpeta o seleccionan un archivo. Al seleccionar, el
+  foco permanece en el botón y una región de estado anuncia la ruta.
+- A partir de 600 px de ancho disponible, el árbol y el lector ocupan dos
+  columnas. En menos espacio, el lector aparece debajo. Sin JavaScript
+  aparecen los archivos en orden de lectura.
+- Reutiliza `.mx-card`, `.mx-card__title`, `.mx-button--sm`, `.mx-meta`,
+  `.mx-code` y el foco de la base. El árbol usa `--color-background`,
+  `--color-border`, `--color-border-strong`, `--color-accent`,
+  `--font-mono` y `--gap-card`.
+
+Referencias · [Magic UI File Tree](https://magicui.design/docs/components/file-tree) · [Motion Primitives Disclosure](https://motion-primitives.com/docs/disclosure) · [Cult UI File Icons](https://www.cult-ui.com/docs/components/file-icons).
 
 
 

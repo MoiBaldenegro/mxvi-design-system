@@ -746,6 +746,7 @@ Combinaciones pequeñas de átomos con un propósito.
 | [Tarjeta de marca y perfil](/catalog/molecules/brand-tile) | `.mx-brand-tile`, `.mx-profile-card` |
 | [Bloques de contenido](/catalog/molecules/content) | `.mx-callout`, `.mx-quote`, `.mx-notice`, `.mx-alert`, `.mx-status`, `.mx-table`, `.mx-code`, `.mx-timeline-item` |
 | [Fila de resultado](/catalog/molecules/result-row) | `.mx-result-row`, `.mx-result-list` |
+| [Comparador de imágenes](/catalog/molecules/image-compare) | `.mx-image-compare` |
 
 ### Organismos
 
@@ -760,10 +761,12 @@ Secciones completas, listas para usar tal cual.
 | [Artículo](/catalog/organisms/article) | `.mx-post-hero`, `.mx-prose`, `.mx-article-list` |
 | [Promociones y banda de logo](/catalog/organisms/promo) | `.mx-promo-grid`, `.mx-promo-tile`, `.mx-logo-band` |
 | [Traza de ejecución](/catalog/organisms/execution-trace) | `.mx-card.mx-execution-trace` |
+| [Explorador de archivos](/catalog/organisms/file-reader) | `.mx-card.mx-file-reader` |
 
 ## Extensiones
 
 - [MXVI Terminal](/platforms/terminal/) documenta componentes de CLI y TUI que se renderizan en celdas.
+- [Fila de valor y selector filtrable](/platforms/terminal/token-picker) se componen para consultar los tokens MXVI desde una CLI o una TUI.
 - [Investigación de interfaces](/catalog/exploration) recoge referencias, adaptaciones y descartes.
 
 ### Plantillas
@@ -2173,6 +2176,60 @@ descripción y tags. Las filas se separan con líneas finas, sin cajas.
 
 ---
 
+<!-- SOURCE: catalog/molecules/image-compare.md -->
+
+---
+title: Comparador de imágenes
+---
+
+# Comparador de imágenes
+
+**Nivel** · Molécula web · `.mx-image-compare`
+
+Desplaza la línea para comparar dos imágenes alineadas. En esta muestra se revela
+la versión monocroma de la misma ilustración de portada.
+
+```html preview
+<figure class="mx-image-compare">
+  <figcaption class="mx-image-compare__caption">
+    <span class="mx-label">Monocromo</span>
+    <span class="mx-label">Ciruela</span>
+  </figcaption>
+  <div class="mx-image-compare__stage">
+    <img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="Paneles de código en monocromo" width="1280" height="720" style="filter: grayscale(1)">
+    <img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="Paneles de código con fondo índigo y barra ciruela" width="1280" height="720">
+  </div>
+  <div class="mx-image-compare__control" hidden>
+    <label for="cover-reveal">Proporción en monocromo</label>
+    <input class="mx-image-compare__range" id="cover-reveal" type="range" min="0" max="100" value="50">
+  </div>
+</figure>
+```
+
+## Integración
+
+- Carga `mxvi.css` y `mxvi.js`. Una instalación desglosada añade
+  `extensions/image-compare.css` a la base y los componentes. Tras insertar
+  el marcado dinámicamente, llama a `window.MXVI.init(contenedor)`.
+- Usa imágenes con el mismo encuadre y relación 16:9 de `.mx-media`. El
+  porcentaje de 0 a 100 indica cuánto se revela de la primera imagen desde
+  la izquierda. Usa un ID único para el campo de cada instancia. Para
+  reproducir el ejemplo desde el ZIP, sustituye la imagen de Pages por una
+  captura local.
+- Sin JavaScript, las imágenes aparecen juntas. Con JavaScript, el control
+  nativo permite tocar o pulsar el carril y usar flechas, Inicio y Fin. El
+  ajuste es inmediato y ambas imágenes mantienen su texto alternativo.
+- Reutiliza `.mx-media`, `.mx-label` y el foco de la base. La línea usa
+  `--color-accent`, sobre `--color-surface` con `--color-border`,
+  `--color-border-strong`, `--radius-square` y `--gap-card`. El carril usa
+  `--color-text-secondary` para conservar contraste.
+
+Referencias de interacción · [Aceternity Compare](https://ui.aceternity.com/components/compare) · [21st Compare Slider](https://docs.21st.dev/%40diceui/components/compare-slider).
+
+
+
+---
+
 <!-- SOURCE: catalog/organisms/navbar.md -->
 
 ---
@@ -2953,6 +3010,90 @@ define `PLAYWRIGHT_BROWSERS_PATH=0` en tu shell. Instala el navegador con
 Con una instalación desglosada, carga la hoja de tarjetas y `mxvi/extensions/execution-trace.css` además de fonts, tokens y base. El bundle `mxvi.css` ya incluye las dos hojas.
 
 La regla compartida de tiempo proviene de las vistas de [Chrome DevTools](https://developer.chrome.com/docs/devtools/performance/reference) y la inspección puntual de [Vercel Runtime Logs](https://vercel.com/docs/logs/runtime). La [investigación](/catalog/exploration) documenta la adaptación.
+
+
+
+---
+
+<!-- SOURCE: catalog/organisms/file-reader.md -->
+
+---
+title: Explorador de archivos
+---
+
+# Explorador de archivos
+
+**Nivel** · Organismo web · `.mx-card.mx-file-reader`
+
+Explora los archivos de un kit de instalación y lee su contenido en el mismo
+panel. La ruta completa distingue archivos con nombres repetidos.
+
+```html preview
+<section class="mx-card mx-file-reader" aria-labelledby="kit-title">
+  <h2 class="mx-card__title mx-file-reader__title" id="kit-title">Kit de instalación</h2>
+  <div class="mx-file-reader__body">
+    <div class="mx-file-reader__tree" role="group" aria-label="Archivos del kit" hidden>
+      <details class="mx-file-reader__folder" open>
+        <summary>mxvi/</summary>
+        <div class="mx-file-reader__branch">
+          <button class="mx-button mx-button--sm mx-file-reader__file" type="button" aria-pressed="true" aria-controls="kit-install">install.sh</button>
+          <details class="mx-file-reader__folder">
+            <summary>config/</summary>
+            <div class="mx-file-reader__branch">
+              <button class="mx-button mx-button--sm mx-file-reader__file" type="button" aria-pressed="false" aria-controls="kit-colors">terminal.env</button>
+              <button class="mx-button mx-button--sm mx-file-reader__file" type="button" aria-pressed="false" aria-controls="kit-readme">README.md</button>
+            </div>
+          </details>
+        </div>
+      </details>
+    </div>
+    <div class="mx-file-reader__content">
+      <p class="mx-file-reader__status mx-visually-hidden" role="status"></p>
+      <article class="mx-file-reader__panel" id="kit-install" aria-labelledby="kit-install-path">
+        <h3 class="mx-meta mx-file-reader__path" id="kit-install-path">mxvi/install.sh</h3>
+        <div class="mx-code">
+          <pre tabindex="0" aria-labelledby="kit-install-path"><code>#!/bin/sh
+set -eu
+mkdir -p "$HOME/.config/mxvi"
+cp config/terminal.env "$HOME/.config/mxvi/terminal.env"</code></pre>
+        </div>
+      </article>
+      <article class="mx-file-reader__panel" id="kit-colors" aria-labelledby="kit-colors-path">
+        <h3 class="mx-meta mx-file-reader__path" id="kit-colors-path">mxvi/config/terminal.env</h3>
+        <div class="mx-code">
+          <pre tabindex="0" aria-labelledby="kit-colors-path"><code># Salida para archivos de registro y tuberías
+NO_COLOR=1</code></pre>
+        </div>
+      </article>
+      <article class="mx-file-reader__panel" id="kit-readme" aria-labelledby="kit-readme-path">
+        <h3 class="mx-meta mx-file-reader__path" id="kit-readme-path">mxvi/config/README.md</h3>
+        <p class="mx-text">Carga terminal.env al generar registros de texto que se leerán fuera de un emulador.</p>
+      </article>
+    </div>
+  </div>
+</section>
+```
+
+## Integración
+
+- Carga `mxvi.css` y `mxvi.js`. Una instalación desglosada añade
+  `extensions/file-reader.css` a la base y los componentes.
+- Cada botón apunta con `aria-controls` a un único panel. Usa IDs únicos en
+  la página, una ruta visible por panel y `aria-pressed="true"` en el archivo
+  inicial. Deja abierta su carpeta. Para marcado insertado después de cargar,
+  llama a `window.MXVI.init(contenedor)`.
+- Las carpetas usan `details`. Tab recorre los controles visibles y Enter o
+  Espacio abren una carpeta o seleccionan un archivo. Al seleccionar, el
+  foco permanece en el botón y una región de estado anuncia la ruta.
+- A partir de 600 px de ancho disponible, el árbol y el lector ocupan dos
+  columnas. En menos espacio, el lector aparece debajo. Sin JavaScript
+  aparecen los archivos en orden de lectura.
+- Reutiliza `.mx-card`, `.mx-card__title`, `.mx-button--sm`, `.mx-meta`,
+  `.mx-code` y el foco de la base. El árbol usa `--color-background`,
+  `--color-border`, `--color-border-strong`, `--color-accent`,
+  `--font-mono` y `--gap-card`.
+
+Referencias · [Magic UI File Tree](https://magicui.design/docs/components/file-tree) · [Motion Primitives Disclosure](https://motion-primitives.com/docs/disclosure) · [Cult UI File Icons](https://www.cult-ui.com/docs/components/file-icons).
 
 
 

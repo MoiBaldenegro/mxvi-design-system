@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo del selector de tokens MXVI</title>
+<link rel="stylesheet" href="../mxvi/mxvi.css">
+<style>
+  html { scrollbar-gutter: auto; }
+  body { height: auto; min-height: 0; padding: var(--gap-card); }
+  .picker-controls, .picker-output { display: grid; gap: calc(var(--gap-card) / 2); }
+  .picker-actions { display: flex; flex-wrap: wrap; gap: calc(var(--gap-card) / 2); }
+  .picker-actions button { min-height: 44px; }
+  .picker-screen {
+    min-width: 0;
+    overflow: auto;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-background);
+    padding: var(--gap-card);
+    font: .875rem/1.45 var(--font-mono);
+  }
+  .picker-output { overflow-wrap: anywhere; }
+  @media (forced-colors: active) { .picker-accent { color: Highlight; } }
+</style>
+<body>
+  <div class="picker-controls">
+    <label class="mx-label" for="query">Filtrar tokens</label>
+    <input class="mx-input" id="query" value="accent" maxlength="120" autocomplete="off" disabled>
+    <div class="picker-actions" aria-label="Acciones del selector" role="group">
+      <button class="mx-button mx-button--sm" id="previous" type="button" disabled>Anterior</button>
+      <button class="mx-button mx-button--sm" id="next" type="button" disabled>Siguiente</button>
+      <button class="mx-button mx-button--sm" id="choose" type="button" disabled>Elegir</button>
+    </div>
+  </div>
+  <pre class="picker-screen" aria-hidden="true"></pre>
+  <div class="picker-output">
+    <span id="current">Cargando tokens…</span>
+    <output class="mx-meta" id="result" role="status"></output>
+  </div>
+  <script type="module">
+    import { filterTokens, pickerFrame, readTokens, tokenRow, updatePicker } from './token-picker.mjs'
+    import { palette } from './theme.mjs'
+
+    const input = document.querySelector('#query')
+    const previous = document.querySelector('#previous')
+    const next = document.querySelector('#next')
+    const choose = document.querySelector('#choose')
+    const current = document.querySelector('#current')
+    const result = document.querySelector('#result')
+    const screen = document.querySelector('.picker-screen')
+    const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    const theme = {
+      paint: (role, value) => `<span class="picker-${role}" style="color:#${palette[role][0]}">${escape(value)}</span>`,
+    }
+    let tokens
+    let state = { query: input.value, selected: 0 }
+
+    function render() {
+      const matches = filterTokens(tokens, state.query)
+      const selected = matches[state.selected]
+      const width = screen.clientWidth >= 640 ? 72 : 32
+      screen.innerHTML = pickerFrame({ ...state, tokens, width, height: 12, theme, ascii: true }).join('\n')
+      current.textContent = selected ? `${state.selected + 1}/${matches.length} · ${tokenRow(selected)}` : 'Sin coincidencias'
+      previous.setAttribute('aria-disabled', String(state.selected <= 0))
+      next.setAttribute('aria-disabled', String(state.selected >= matches.length - 1))
+      choose.setAttribute('aria-disabled', String(!selected))
+    }
+
+    function move(name) {
+      state = updatePicker(state, '', { name }, tokens)
+      render()
+    }
+
+    function select() {
+      const selected = filterTokens(tokens, state.query)[state.selected]
+      if (selected) result.textContent = 'Elegido · ' + tokenRow(selected)
+    }
+
+    try {
+      const response = await fetch('../mxvi/tokens.css')
+      if (!response.ok) throw new Error('No se pudo cargar la hoja de tokens.')
+      tokens = readTokens(await response.text())
+      for (const element of [input, previous, next, choose]) element.disabled = false
+      input.addEventListener('input', () => {
+        state = { query: input.value.replace(/[^ -~]/g, ''), selected: 0 }
+        render()
+      })
+      input.addEventListener('keydown', event => {
+        if (['ArrowUp', 'ArrowDown', 'Enter'].includes(event.key)) {
+          event.preventDefault()
+          if (event.key === 'Enter') select()
+          else move(event.key === 'ArrowUp' ? 'up' : 'down')
+        }
+      })
+      previous.addEventListener('click', () => move('up'))
+      next.addEventListener('click', () => move('down'))
+      choose.addEventListener('click', select)
+      render()
+      new ResizeObserver(render).observe(document.body)
+    } catch {
+      current.textContent = 'No se pudieron cargar los tokens. Ejecuta el ejemplo en la terminal.'
+    }
+  </script>
+</body>
+</html>

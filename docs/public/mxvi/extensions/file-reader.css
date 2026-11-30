@@ -1,0 +1,72 @@
+.mx-file-reader {
+  container-type: inline-size;
+  padding: var(--gap-card);
+}
+
+.mx-file-reader__title {
+  margin: 0 0 var(--gap-card);
+}
+
+.mx-file-reader__body {
+  display: grid;
+  gap: var(--gap-card);
+}
+
+.mx-file-reader__tree,
+.mx-file-reader__content {
+  min-width: 0;
+}
+
+.mx-file-reader__folder > summary {
+  min-height: 44px;
+  padding: var(--gap-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.mx-file-reader__folder > summary::marker {
+  color: var(--color-accent);
+}
+
+.mx-file-reader__branch {
+  display: grid;
+  gap: calc(var(--gap-card) / 2);
+  margin: calc(var(--gap-card) / 2) 0 0 calc(var(--gap-card) / 2);
+  padding-inline-start: calc(var(--gap-card) / 2);
+  border-inline-start: 1px solid var(--color-border-strong);
+}
+
+.mx-file-reader__file {
+  min-height: 44px;
+  width: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.mx-file-reader__file[aria-pressed="true"] {
+  border-inline-start-color: var(--color-accent);
+  font-weight: 700;
+}
+
+.mx-file-reader__panel {
+  border-block-start: 1px solid var(--color-border-strong);
+  padding-block-start: var(--gap-card);
+}
+
+.mx-file-reader__path {
+  display: block;
+  margin: 0 0 calc(var(--gap-card) / 2);
+  overflow-wrap: anywhere;
+}
+
+.mx-file-reader__panel .mx-code { margin: 0 0 var(--gap-card); }
+.mx-file-reader__panel .mx-code pre { background: var(--color-background); }
+
+@container (min-width: 600px) {
+  .mx-file-reader[data-mx-ready] .mx-file-reader__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
