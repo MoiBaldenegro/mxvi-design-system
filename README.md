@@ -35,7 +35,7 @@ It is designed for three audiences:
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -111,9 +111,9 @@ Edit files under `docs/`. Do not edit generated files under `docs/public/markdow
 
 ## Current status and design decisions
 
-This repository contains the initial MXVI Design System v1.0 proposal based on the supplied website reference and the agreed direction: **balanced, futuristic, minimal, modular, expressive**.
+The documentation describes **MXVI Design System v1.1**, extracted from the living reference at moisesbaldenegro.com. The private documentation package has its own version in `package.json`. Platform rules marked **Propuesta** still require validation in real products. See the [versioning policy](docs/implementation/versioning.md).
 
-Color values, typefaces, spacing, radii, and component rules are initial design decisions. Validate them against the actual logo, production interfaces, accessibility requirements, and real content before declaring them stable.
+The [MVP scope and release checklist](docs/vision.md) lists the deliverables, how to verify them, and the decisions still open. [MCP and RAG](docs/ai/mcp-rag.md) remain future options.
 
 ## License
 

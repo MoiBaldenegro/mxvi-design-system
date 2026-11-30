@@ -6,6 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsRoot = path.join(root, 'docs')
 const required = [
   'index.md',
+  'vision.md',
   'brand/identity.md',
   'foundations/colors.md',
   'foundations/typography.md',

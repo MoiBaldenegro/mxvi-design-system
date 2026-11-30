@@ -233,6 +233,100 @@ Public design documentation can be indexed publicly. Never add secrets, private 
 
 ---
 
+<!-- SOURCE: architecture.md -->
+
+# Arquitectura de MXVI Design System
+
+MXVI distribuye un catálogo visual estático, una implementación web reutilizable y recursos de referencia para personas y agentes. El sitio se genera en VitePress con Vue 3 y TypeScript. La publicación y el monitor Terminal usan módulos de Node.js. Las páginas y los recursos publicados se sirven como archivos estáticos.
+
+## Componentes y estructura
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| `docs/index.md`, `docs/catalog/` | Entrada del producto, ADN visual, instalación, catálogo y plantillas. El HTML con clases `mx-*` es el ejemplo canónico. |
+| `docs/brand/`, `docs/foundations/`, `docs/components/`, `docs/guidelines/` | Identidad, tokens documentados, contratos de componentes y reglas de composición. |
+| `docs/platforms/`, `docs/implementation/`, `docs/ai/` | Guías Web, Escritorio, Móvil y Terminal, integración y consumo de contexto. |
+| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.ts` transforma bloques `html preview` en ejemplos con pestañas de frameworks. `theme/MxPreview.vue` presenta el HTML en un iframe con la hoja MXVI. |
+| `mxvi/` | `tokens.css`, fuentes y activos, `base.css`, hojas de átomos, moléculas y organismos, extensiones como la traza, y `mxvi.js` para interacciones opcionales. |
+| `terminal/` | `mxvi.mjs` expone `status` y `watch`. `monitor.mjs` toma métricas mediante `node:os` y compone las celdas. `theme.mjs` resuelve perfiles ANSI y `preview.mjs` genera la demostración HTML a partir del mismo renderizador. |
+| `scripts/`, `tests/` | Generación de artefactos, comprobaciones de documentación y sincronización, pruebas de Terminal y de la traza de ejecución. |
+| `docs/public/`, `docs/.vitepress/dist/` | Recursos estáticos de entrada y salida de producción, respectivamente. Los SVG de marca de `docs/public/brand/` alimentan los paquetes descargables. |
+| `.github/workflows/` | Publicación a GitHub Pages desde `main` y comprobación independiente de sincronización con el sitio de referencia. Ambos workflows usan Node.js 22. |
+
+## Generación y publicación
+
+1. `npm run docs:prepare` toma Markdown de `docs/`, copia el paquete `mxvi/` y prepara `docs/public/markdown/`, `llms*.txt`, las instrucciones para agentes, los cinco ZIP y la vista previa Terminal. Combina las declaraciones de fuentes, tokens, base, componentes y la traza en `/mxvi/mxvi.css`.
+2. `npm run dev` y `npm run build` ejecutan esa preparación antes de arrancar VitePress. `docs/public/` se copia como recursos estáticos. Las páginas restantes se compilan a HTML con el tema MXVI.
+3. El workflow de Pages valida los documentos requeridos, ejecuta `npm test`, compila y publica `docs/.vitepress/dist`. La configuración de VitePress toma `GITHUB_REPOSITORY` en GitHub Actions para servir el sitio con la base `/mxvi-design-system/`.
+
+Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catálogo guían los cambios visuales. La sincronización verifica los tokens y el manifiesto de las hojas del núcleo del sitio de referencia. Los archivos generados se actualizan desde sus fuentes, incluidos los cambios de Markdown en el directorio `docs/`.
+
+## Desarrollo y pruebas
+
+Desde la raíz del repositorio se requiere Git, Node.js 20 o posterior y npm 10 o posterior. PowerShell con ejecución de scripts deshabilitada permite usar `npm.cmd`.
+
+```bash
+npm ci
+npm run dev
+```
+
+Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta `node terminal/mxvi.mjs status --json`. El modo interactivo se abre con `node terminal/mxvi.mjs watch` y sale con `q`.
+
+| Comando | Qué comprueba o genera |
+| --- | --- |
+| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI y cálculos de la traza. |
+| `npm run docs:check` | Presencia y contenido de los documentos obligatorios. |
+| `npm run typecheck` | Tipado del sitio con `vue-tsc`. |
+| `npx playwright install chromium` | Instala Chromium para la suite de navegador si falta. |
+| `npm run test:trace:browser` | Usa el CSS publicado en `docs/public/mxvi/` y mide la traza en Chromium a 1440, 390 y 320 px. También comprueba contenido e interacción. Si cambió el CSS fuente, ejecuta `npm run docs:prepare` primero. |
+| `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas contra los archivos públicos del sitio de referencia. Consulta el [backlog](./backlog.md) para la incidencia del primer comando en Windows. |
+| `npm run build` y `npm run preview` | Generación del sitio estático y servicio local de la compilación. |
+
+El [README](https://github.com/MoiBaldenegro/mxvi-design-system#readme) reúne requisitos, instalación, arranque, pruebas y publicación.
+
+
+
+---
+
+<!-- SOURCE: backlog.md -->
+
+# Backlog de MXVI Design System
+
+Revisión del issue #4 del 29 de noviembre de 2026. El README y el índice público describen el alcance comprobable durante esta revisión. `docs/vision.md` aún no existe y la información del issue declara el backlog abierto vacío.
+
+| Área | Estado observado |
+| --- | --- |
+| Sitio y catálogo | VitePress tiene navegación, búsqueda local y ejemplos interactivos. El README explica cómo instalar, correr y probar. |
+| Implementación y plataformas | El repositorio contiene CSS, JavaScript, fuentes y activos reutilizables. Hay guías de Web, Escritorio, Móvil y Terminal, y un monitor Terminal ejecutable. |
+| Recursos para agentes | Hay endpoints Markdown, archivos `llms*.txt`, instrucciones y ZIP por plataforma. MCP y RAG figuran como opciones futuras en la documentación. |
+| Pruebas | Pasaron `npm test` (7 pruebas), `docs:check`, `typecheck`, `site:check` y la suite de traza en Chromium. La comparación directa de las funciones del módulo encontró los 67 tokens del sitio sin diferencias. |
+| Compilación | En el ejecutor Windows de la revisión, el paso `vitepress build docs` abortó con `Cannot read directory "../../../..": Acceso denegado` y no pudo resolver `docs/.vitepress/config.mts`. La verificación de compilación estándar quedó pendiente en este entorno. |
+| Distribución | El README señala que falta definir la licencia del repositorio y sus activos. Las fuentes Geist incluyen SIL OFL 1.1. Elegir la licencia general requiere una decisión del titular. |
+
+**Estado de producción:** pendiente. El alcance formal del MVP queda por documentar y existe un falso positivo reproducible de verificación en Windows. La revisión no identificó issues p0. El esqueleto ejecutable y sus pruebas ya existen.
+
+## Trabajo propuesto en orden
+
+### 1. Corregir el falso positivo de `tokens:check` en Windows
+
+**Prioridad p1 · bug · constructor.** En Windows, la comparación entre `import.meta.url` y la ruta de `process.argv[1]` impide que arranque la validación. `npm.cmd run tokens:check -- .factory/__missing-site-tokens__.css` terminó con código 0 y sin diagnóstico. Referencia: issue #4.
+
+- Al invocar la CLI con una hoja local compatible, imprime el resultado de la comparación y sale con código 0.
+- Una hoja ausente o con tokens incompatibles produce código distinto de 0 y un diagnóstico. Cubre esos casos con una prueba de subproceso sin red.
+- La prueba se ejecuta en Windows y Linux. Importar las funciones del módulo sigue sin ejecutar la CLI.
+
+### 2. Documentar el alcance verificable del MVP y su checklist de salida
+
+**Prioridad p1 · docs · constructor.** Los compromisos están repartidos entre el README, la portada y las guías. Referencia: issue #4.
+
+- Crear `docs/vision.md` con las audiencias, los entregables y los límites deducibles de las fuentes existentes. Identificar como abiertas las decisiones que las fuentes dejen pendientes.
+- Para cada entregable, incluir al menos una comprobación reproducible. Cubrir instalación, ejecución, pruebas, compilación, artefactos publicados y revisión de errores conocidos.
+- Enlazar la visión desde el README y reconciliar su descripción de versión con la documentación vigente. Mantener MCP y RAG como opciones futuras según la guía existente.
+
+
+
+---
+
 <!-- SOURCE: brand/identity.md -->
 
 ---
@@ -6020,4 +6114,55 @@ convenciones del navegador.
 - El logo en la barra superior enlaza al inicio.
 - Usa el SVG oficial con sus colores originales; respeta la zona libre de
   [Logo](/brand/logo).
+
+
+
+---
+
+<!-- SOURCE: vision.md -->
+
+---
+title: Alcance del MVP y checklist de salida
+---
+
+# Alcance del MVP y checklist de salida
+
+El MVP convierte el lenguaje visual de moisesbaldenegro.com en una referencia consultable y reutilizable. La [portada](./index.md) y la [política de versiones](./implementation/versioning.md) identifican el sistema de diseño como **v1.1**. `package.json` versiona por separado el proyecto privado que genera la documentación.
+
+## Audiencias
+
+- **Personas que consultan el sistema.** Encuentran fundamentos, reglas y ejemplos visuales con navegación y búsqueda local.
+- **Desarrolladores que lo implementan.** Reutilizan el CSS, los tokens, las fuentes y los activos en web, y aplican los patrones de la guía de su plataforma.
+- **Agentes de IA y modelos de lenguaje.** Recuperan Markdown, instrucciones y contexto por plataforma desde el sitio, o usan los paquetes descargables dentro de un proyecto.
+
+## Entregables y comprobación de salida
+
+Ejecuta los comandos desde la raíz con Git, Node.js 20 o superior y npm 10 o superior. GitHub Actions usa Node.js 22. En PowerShell puedes usar `npm.cmd` si la política de ejecución impide invocar `npm`. Completa cada comprobación y registra el resultado, el entorno y el error exacto si falla.
+
+| Entregable | Procedimiento | Resultado esperado |
+| --- | --- | --- |
+| [Sitio y catálogo](./catalog/index.md) con fundamentos, componentes, plantillas, vistas previas y código de referencia | Ejecuta `npm ci` y `npm run dev`. Abre la URL impresa por VitePress, busca «Botones», abre el resultado del catálogo y cambia de HTML a React en un ejemplo. | La instalación termina con código 0, VitePress imprime una URL local, la búsqueda encuentra el componente y la página muestra su vista previa y código. |
+| [Implementación web](./catalog/install.md) con tokens, CSS, fuentes, activos y JavaScript opcional | En el catálogo, abre la vista previa de un botón. En las herramientas del navegador confirma que el iframe carga `mxvi/mxvi.css` y que el botón usa `.mx-button`. Ejecuta `npm run tokens:check` y `npm run site:check` con acceso al sitio de referencia. | El ejemplo recibe sus estilos de la hoja MXVI, los tokens coinciden y las hojas del núcleo pasan la comparación con el manifiesto de referencia. |
+| [Guías por plataforma](./platforms/index.md) para Web, Escritorio, Móvil y Terminal | Desde la portada, abre cada guía. Consulta el resumen y sus reglas de interacción o, en Terminal, el contrato de componentes. | Las cuatro guías están disponibles y cada una explica cómo aplicar las reglas de MXVI en su entorno. |
+| [Monitor CLI/TUI de Terminal](./platforms/terminal/monitor.md) y vista previa | Ejecuta `node terminal/mxvi.mjs status --json`. En una terminal interactiva de al menos 71 columnas por 14 filas, ejecuta `node terminal/mxvi.mjs watch`, cambia la selección con las flechas y sal con `q`. Abre también la vista previa de la guía. | La CLI devuelve JSON con CPU, memoria y tiempo activo, la TUI responde al teclado y restaura el terminal al salir, y la guía muestra la vista previa. |
+| [Contexto para agentes y descarga offline](./ai/context-strategy.md) | En la compilación o el sitio, abre `/llms.txt`, `/llms-full.txt`, `/ai/agent-instructions.md`, `/markdown/vision.md` y los cuatro `llms-<plataforma>.txt` enlazados desde la portada. Descarga el ZIP completo y los cuatro ZIP de plataforma. Abre cada ZIP con un gestor de archivos o lista su contenido con `python -m zipfile -l <archivo.zip>` si tienes Python. | El índice enlaza al Markdown crudo, el consolidado contiene la visión y cada contexto de plataforma incluye su guía. El ZIP completo incluye `vision.md`. Cada ZIP de plataforma incluye su guía, `AGENTS.md`, su `llms-<plataforma>.txt` y `mxvi/mxvi.css`. El ZIP Terminal incluye `terminal/mxvi.mjs`, que ejecuta `status --json` desde la carpeta extraída con Node.js. |
+| [Sitio estático para GitHub Pages](./architecture.md) | Ejecuta `npm run build` y luego `npm run preview`. Abre la portada, `/vision` y los recursos de la tabla en la URL impresa. Tras un despliegue autorizado, repite la comprobación en la URL de Pages, anteponiendo `/mxvi-design-system` a las rutas. | La compilación sale con código 0 y genera `docs/.vitepress/dist`. La vista previa y el sitio desplegado sirven las páginas y los artefactos bajo su ruta base, con HTTP 200 y el contenido esperado. |
+
+Detén `dev` y `preview` con `Ctrl+C` al terminar cada comprobación. Con `preview`, contrasta también que `/mxvi/mxvi.js`, `/mxvi/tokens.css`, `/mxvi/fonts/Geist-Variable.woff2` y `/terminal/monitor.html` se sirven correctamente. Esta revisión local precede a la comprobación del despliegue real.
+
+## Pruebas y revisión de errores conocidos
+
+- [ ] Ejecuta `npm run docs:check`, `npm test` y `npm run typecheck`. Cada comando debe salir con código 0. La suite de Node cubre Terminal, la traza y la CLI de sincronización de tokens.
+- [ ] Ejecuta `npx playwright install chromium` si falta Chromium, luego `npm run docs:prepare` y `npm run test:trace:browser`. Deben pasar las comprobaciones de interacción y escala de la traza a 1440, 390 y 320 px.
+- [ ] Revisa el [registro del issue #4](./backlog.md). Para el falso positivo de `tokens:check` corregido en #5, ejecuta `npm run tokens:check -- .factory/__missing-site-tokens__.css` con esa ruta ausente. Debe imprimir un diagnóstico y salir con código distinto de 0. La suite comprueba también hojas locales compatibles e incompatibles.
+- [ ] Repite la compilación estándar. El issue #4 registró en Windows `Cannot read directory "../../../..": Acceso denegado` al resolver `docs/.vitepress/config.mts`. Si reaparece, registra el entorno y el diagnóstico. Contrasta el resultado con la compilación estándar de Pages en Ubuntu con Node.js 22.
+- [ ] Registra los resultados de la tabla y los errores pendientes con pasos de reproducción e impacto. Comprueba los artefactos en la URL publicada cuando el workflow de Pages haya terminado.
+
+## Límites y decisiones pendientes
+
+- La distribución actual se basa en archivos estáticos y descarga directa. [MCP y RAG](./ai/mcp-rag.md) son opciones futuras. El MVP funciona sin base de datos, API propia ni almacén vectorial alojado.
+- El entregable web es CSS reutilizable con JavaScript opcional y ejemplos de integración. Escritorio y Móvil entregan guías para trasladar el sistema a sus tecnologías. Terminal añade una implementación de referencia en Node.js. La distribución de bibliotecas nativas y paquetes por framework queda fuera de este alcance.
+- Las reglas marcadas **Propuesta** siguen pendientes de validación en productos reales. La portada y las [guías de plataforma](./platforms/index.md) conservan ese estado.
+- El titular aún debe decidir la licencia general del repositorio y sus activos según el README. Las fuentes Geist incluyen su licencia SIL OFL 1.1.
+- La declaración de preparación para producción queda pendiente de revisar los resultados del checklist, las incidencias y las decisiones abiertas.
 

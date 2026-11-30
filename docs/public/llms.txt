@@ -35,6 +35,8 @@ foundations, components and the complete platform guide in one file.
 - [AI context strategy](./markdown/ai/context-strategy.md)
 - [AI resources](./markdown/ai/index.md)
 - [MCP and RAG integration](./markdown/ai/mcp-rag.md)
+- [Arquitectura de MXVI Design System](./markdown/architecture.md)
+- [Backlog de MXVI Design System](./markdown/backlog.md)
 - [Brand identity](./markdown/brand/identity.md)
 - [Logo](./markdown/brand/logo.md)
 - [Visual language](./markdown/brand/visual-language.md)
@@ -107,6 +109,7 @@ foundations, components and the complete platform guide in one file.
 - [Web: interacción y accesibilidad](./markdown/platforms/web/interaction.md)
 - [Web: layout y responsive](./markdown/platforms/web/layout.md)
 - [Web: navegación](./markdown/platforms/web/navigation.md)
+- [Alcance del MVP y checklist de salida](./markdown/vision.md)
 
 ## Download
 - [Complete Markdown bundle](./downloads/mxvi-design-system-markdown.zip)
