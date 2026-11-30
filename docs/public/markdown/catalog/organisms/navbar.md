@@ -18,7 +18,7 @@ los enlaces y la búsqueda a lo ancho.
 <a class="mx-skip-link" href="#contenido">Saltar al contenido</a>
 <header class="mx-navbar">
   <nav class="mx-navbar__inner" aria-label="Principal">
-    <a class="mx-logo" href="#" aria-current="page"><img src="/mxvi/assets/logo.svg" alt="Inicio" width="72" height="25"></a>
+    <a class="mx-logo" href="#" aria-current="page"><img src="./mxvi/assets/logo.svg" alt="Inicio" width="72" height="25"></a>
     <button class="mx-icon-button mx-navbar__toggle" type="button" data-mx-menu-toggle aria-controls="mx-menu" aria-expanded="false" aria-label="Abrir menú"></button>
     <div class="mx-navbar__menu" id="mx-menu">
       <a class="mx-nav-link" href="#" aria-current="page">whoami</a>

@@ -33,9 +33,8 @@ la versión monocroma de la misma ilustración de portada.
   el marcado dinámicamente, llama a `window.MXVI.init(contenedor)`.
 - Usa imágenes con el mismo encuadre y relación 16:9 de `.mx-media`. El
   porcentaje de 0 a 100 indica cuánto se revela de la primera imagen desde
-  la izquierda. Usa un ID único para el campo de cada instancia. Para
-  reproducir el ejemplo desde el ZIP, sustituye la imagen de Pages por una
-  captura local.
+  la izquierda. Usa un ID único para el campo de cada instancia. El ejemplo
+  descargable usa la portada incluida en `mxvi/assets/illustrations/`.
 - Sin JavaScript, las imágenes aparecen juntas. Con JavaScript, el control
   nativo permite tocar o pulsar el carril y usar flechas, Inicio y Fin. El
   ajuste es inmediato y ambas imágenes mantienen su texto alternativo.

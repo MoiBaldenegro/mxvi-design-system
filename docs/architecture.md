@@ -10,7 +10,7 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 | `docs/index.md`, `docs/catalog/` | Entrada del producto, ADN visual, instalación, catálogo y plantillas. El HTML con clases `mx-*` es el ejemplo canónico. |
 | `docs/brand/`, `docs/foundations/`, `docs/components/`, `docs/guidelines/` | Identidad, tokens documentados, contratos de componentes y reglas de composición. |
 | `docs/platforms/`, `docs/implementation/`, `docs/ai/` | Guías Web, Escritorio, Móvil y Terminal, integración y consumo de contexto. |
-| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.ts` transforma bloques `html preview` en un iframe y en pestañas HTML, React, Vue, Svelte, Angular y Astro. Ajusta las URL de la vista previa a la base del sitio. `theme/MxPreview.vue` carga la hoja MXVI en el iframe. El tema también aplica el foco visible al selector de lenguaje de VitePress. |
+| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.mjs` transforma bloques `html preview` en un iframe y en pestañas HTML, React, Vue, Svelte, Angular y Astro. Ajusta las URL de la vista previa a la base del sitio. `theme/MxPreview.vue` carga la hoja MXVI en el iframe. El tema también aplica el foco visible al selector de lenguaje de VitePress. |
 | `mxvi/` | `tokens.css`, fuentes y activos, `base.css` y hojas de átomos, moléculas y organismos. `extensions/` contiene las hojas de la traza, el comparador de imágenes y el explorador de archivos. `mxvi.js` inicializa las interacciones del catálogo mediante `MXVI.init`. |
 | `terminal/` | `mxvi.mjs` expone `status` y `watch`. `monitor.mjs` toma métricas mediante `node:os` y compone las celdas. `theme.mjs` resuelve perfiles ANSI y `preview.mjs` genera la demostración HTML desde el renderizador del monitor. `tokens.mjs` ofrece listado y selección de tokens del CSS. `token-picker.mjs` comparte el filtro y las celdas con `picker.html`. `picker-session.mjs` gestiona la interacción y la restauración de la TTY. |
 | `scripts/`, `tests/` | Generación de artefactos y comprobaciones de documentación y sincronización. Las pruebas emplean `node:test` y Playwright con Chromium. |
@@ -27,7 +27,7 @@ Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catál
 
 El generador copia el aviso MIT de la raíz a `mxvi/LICENSE` en el sitio y en los cinco ZIP. Cada paquete incluye `mxvi/fonts/LICENSE.txt` junto a las fuentes Geist y `mxvi/THIRD-PARTY-NOTICES.md` junto al sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) también documenta las imágenes de ejemplo y la fuente Inter del sitio.
 
-Las imágenes y el sprite de marca de `mxvi/assets/examples/` se publican con las demos de Pages. Los ZIP excluyen esa carpeta y distribuyen su propio `mxvi/assets/sprite.svg`. Las pestañas y el Markdown descargable conservan las referencias originales de los bloques de ejemplo. Las referencias a recursos exclusivos de Pages en el código reutilizable están registradas en el [backlog](./backlog.md#trabajo-pendiente-en-orden).
+Las imágenes y el sprite de marca de `mxvi/assets/examples/` se publican con las demos de Pages. Los ZIP excluyen esa carpeta. `scripts/catalog-examples.mjs` adapta los bloques reutilizables para las pestañas de código, el Markdown descargable y los contextos de agentes. Esos bloques usan rutas relativas al documento HTML, el sprite del paquete y las ilustraciones MIT que `docs:prepare` publica en `mxvi/assets/illustrations/`.
 
 ## Desarrollo y pruebas
 

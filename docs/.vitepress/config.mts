@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { transformPreviews } from './mx-preview'
+import { transformPreviews } from './mx-preview.mjs'
 
 const repository = process.env.GITHUB_REPOSITORY ?? ''
 const [owner, repo] = repository.split('/')
@@ -17,7 +17,7 @@ export default defineConfig({
   cleanUrls: true,
   markdown: {
     config(md) {
-      // ```html preview blocks → live preview + framework tabs (see mx-preview.ts).
+      // ```html preview blocks → live preview + framework tabs.
       md.core.ruler.before('normalize', 'mx-preview', state => {
         state.src = transformPreviews(state.src, base)
       })

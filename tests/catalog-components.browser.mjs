@@ -3,16 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import ts from 'typescript'
 import { createMarkdownRenderer } from 'vitepress'
+import { transformPreviews } from '../docs/.vitepress/mx-preview.mjs'
 
 const base = '/mxvi-design-system/'
 const origin = 'http://catalog.test'
-const source = await readFile(new URL('../docs/.vitepress/mx-preview.ts', import.meta.url), 'utf8')
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-})
-const { transformPreviews } = await import('data:text/javascript;base64,' + Buffer.from(outputText).toString('base64'))
 
 function servePublishedFiles(page, pattern) {
   return page.route(origin + base + pattern, route => {
@@ -178,6 +173,52 @@ test('las imágenes y los logotipos originales se renderizan en las demos', { ti
         return width === 0 || height === 0
       }).map(use => use.getAttribute('href')))
     assert.deepEqual(emptyLogos, [])
+  } finally {
+    await browser.close()
+  }
+})
+
+test('los ejemplos reutilizables cargan imágenes y símbolos desde una carpeta local', { timeout: 30_000 }, async () => {
+  const docs = new URL('../docs/', import.meta.url)
+  const renderer = await createMarkdownRenderer(fileURLToPath(docs), {}, base)
+  const examples = ['atoms/buttons', 'organisms/profile', 'organisms/promo', 'molecules/image-compare']
+  const snippets = await Promise.all(examples.map(async name => {
+    const markdown = await readFile(new URL(`public/markdown/catalog/${name}.md`, docs), 'utf8')
+    return renderer.parse(markdown, {})
+      .filter(token => token.type === 'fence' && token.info.startsWith('html preview'))
+      .map(token => token.content).join('\n')
+  }))
+  const browser = await chromium.launch({ timeout: 10_000 })
+  try {
+    const page = await browser.newPage()
+    const requestsOutsidePackage = []
+    const rejectRequest = route => {
+      requestsOutsidePackage.push(route.request().url())
+      return route.abort()
+    }
+    await page.route('**/*', rejectRequest)
+    await servePublishedFiles(page, 'mxvi/**')
+    await page.route(origin + base + 'mxvi/assets/examples/**', rejectRequest)
+    await page.route(origin + base + 'example.html', route => route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      body: `<!doctype html><link rel="stylesheet" href="./mxvi/mxvi.css"><body>${snippets.join('\n')}`,
+    }))
+    await page.goto(origin + base + 'example.html', { timeout: 10_000 })
+    const photos = await page.locator('img').evaluateAll(async images => {
+      await Promise.all(images.map(img => {
+        img.loading = 'eager'
+        return img.decode()
+      }))
+      return images.map(img => new URL(img.src).pathname.split('/').pop())
+    })
+    assert.deepEqual([...new Set(photos)].sort(), ['article-cover.svg', 'profile-illustration.svg', 'promo-illustration.svg'])
+    const symbols = await page.locator('use').evaluateAll(uses => uses.map(use => {
+      const { width, height } = use.getBBox()
+      return { href: use.getAttribute('href'), visible: width > 0 && height > 0 }
+    }))
+    assert.ok(symbols.some(symbol => symbol.href.endsWith('#icon-repository')))
+    for (const symbol of symbols) assert.ok(symbol.visible, symbol.href)
+    assert.deepEqual(requestsOutsidePackage, [])
   } finally {
     await browser.close()
   }

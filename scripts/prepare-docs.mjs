@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import archiver from 'archiver'
 import { createWriteStream } from 'node:fs'
 import { monitorPreview } from '../terminal/preview.mjs'
+import { portableCatalog, portableIllustrations } from './catalog-examples.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const docsRoot = path.join(root, 'docs')
@@ -34,7 +35,8 @@ const sourceFiles = (await walk(docsRoot))
 const docs = []
 for (const source of sourceFiles) {
   const relative = path.relative(docsRoot, source).replaceAll(path.sep, '/')
-  const content = await fs.readFile(source, 'utf8')
+  const markdown = await fs.readFile(source, 'utf8')
+  const content = relative.startsWith('catalog/') ? portableCatalog(markdown) : markdown
   const destination = path.join(markdownOutput, relative)
   await fs.mkdir(path.dirname(destination), { recursive: true })
   await fs.writeFile(destination, content)
@@ -233,6 +235,10 @@ const mxviSource = path.join(root, 'mxvi')
 const mxviPublic = path.join(publicRoot, 'mxvi')
 await fs.rm(mxviPublic, { recursive: true, force: true })
 await fs.cp(mxviSource, mxviPublic, { recursive: true })
+const illustrationsDir = path.join(mxviPublic, 'assets', 'illustrations')
+await fs.mkdir(illustrationsDir, { recursive: true })
+await Promise.all(portableIllustrations.map(file =>
+  fs.copyFile(path.join(mxviSource, 'assets', 'examples', file), path.join(illustrationsDir, file))))
 await fs.copyFile(path.join(root, 'LICENSE'), path.join(mxviPublic, 'LICENSE'))
 const mxviParts = [
   'fonts.css', 'tokens.css', 'base.css', 'components.css',

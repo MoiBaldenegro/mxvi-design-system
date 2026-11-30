@@ -40,8 +40,31 @@ mxvi/
 ├── LICENSE           ← aviso MIT de MXVI
 ├── THIRD-PARTY-NOTICES.md
 ├── fonts/            ← Geist, Geist Mono, Geist Pixel (OFL 1.1)
-└── assets/           ← logo.svg, sprite.svg
+└── assets/           ← logo.svg, sprite.svg e illustrations/
 ```
+
+### Ejecutar ejemplos sin conexión
+
+Extrae el ZIP completo o el de Web y crea `index.html` junto a la carpeta
+`mxvi/`. Copia el bloque del catálogo en el cuerpo del documento y añade estas
+rutas locales a la cabecera. Incluye el script si el ejemplo usa interacciones.
+
+```html
+<link rel="stylesheet" href="./mxvi/mxvi.css">
+<script src="./mxvi/mxvi.js" defer></script>
+```
+
+Sirve la carpeta extraída por HTTP local. Si tienes Python 3, ejecuta
+`python -m http.server 8000 --bind 127.0.0.1` desde esa carpeta y abre tu
+archivo en `http://127.0.0.1:8000/`. Los navegadores pueden bloquear el sprite
+SVG externo al abrir el archivo por `file://`.
+
+Las pestañas y los bloques descargables usan ilustraciones MIT de
+`mxvi/assets/illustrations/` y los íconos del sprite incluido. Para usar recursos
+propios, guarda la imagen o el sprite en tu proyecto y actualiza el `src` y su
+texto alternativo, o el `href` del `<use>` con el ID del símbolo local. En un
+framework, publica `mxvi/` como recursos estáticos y ajusta esas rutas si la
+página se sirve desde otra ubicación.
 
 ### Por framework
 
@@ -157,4 +180,6 @@ Los recursos siguientes se sirven en Pages:
 | [promo-illustration.svg](/mxvi/assets/examples/promo-illustration.svg) | Ilustración cuadrada para las tarjetas promocionales. Arte original de MXVI bajo MIT. |
 | `assets/inter-*.woff2` | Subconjuntos de [Inter](https://github.com/rsms/inter) que distribuye el [tema predeterminado de VitePress](https://vitepress.dev/guide/extending-default-theme#using-different-fonts), bajo [SIL OFL 1.1](https://moibaldenegro.github.io/mxvi-design-system/licenses/Inter-OFL.txt). |
 
-Los recursos de `mxvi/assets/examples/` e Inter se distribuyen únicamente con el sitio de documentación.
+La carpeta `mxvi/assets/examples/` e Inter se distribuyen con el sitio de
+documentación. Las tres ilustraciones originales de MXVI también se incluyen
+bajo MIT en `mxvi/assets/illustrations/` en los ZIP.

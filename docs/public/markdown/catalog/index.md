@@ -104,5 +104,7 @@ Páginas completas armadas con los organismos:
 | [`/mxvi/assets/logo.svg`](/mxvi/assets/logo.svg) | Logo oficial MXVI. |
 
 Los paquetes descargables de cada plataforma incluyen `mxvi/` con los
-recursos del sistema. Los archivos de `mxvi/assets/examples/` se sirven en
-el sitio de documentación.
+recursos del sistema. Las vistas previas del sitio usan los archivos de
+`mxvi/assets/examples/`. Las pestañas de código y el Markdown descargable
+usan el sprite y las ilustraciones del paquete. Consulta cómo
+[ejecutar los ejemplos sin conexión](/catalog/install#ejecutar-ejemplos-sin-conexion).

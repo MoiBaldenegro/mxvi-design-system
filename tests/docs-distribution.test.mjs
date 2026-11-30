@@ -7,9 +7,9 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import crc32 from 'crc-32'
-import ts from 'typescript'
 import { createMarkdownRenderer } from 'vitepress'
 import yauzl from 'yauzl'
+import { transformPreviews } from '../docs/.vitepress/mx-preview.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const exec = promisify(execFile)
@@ -33,6 +33,22 @@ function tableIds(markdown) {
     .flatMap(line => [...line.split('|')[1].matchAll(/`([^`]+)`/g)].map(match => match[1]))
 }
 
+function assetUrls(html) {
+  const urls = []
+  for (const [, tag, attributes] of html.matchAll(/<(img|image|source|use|script|link)\b([^>]*)>/g)) {
+    for (const [, name, value] of attributes.matchAll(/\s(src|srcset|href|xlink:href)=["']([^"']+)["']/g)) {
+      if (name === 'srcset') urls.push(...value.split(',').map(candidate => candidate.trim().split(/\s+/)[0]))
+      else if (name === 'src' || ['image', 'use', 'link'].includes(tag)) urls.push(value)
+    }
+  }
+  for (const [, url] of html.matchAll(/\burl\(\s*["']?([^"')\s]+)["']?\s*\)/g)) urls.push(url)
+  return urls
+}
+
+function fences(renderer, markdown, type) {
+  return renderer.parse(markdown, {}).filter(token => token.type === 'fence' && type.test(token.info.trim()))
+}
+
 test('docs:prepare distributes intact ZIPs and publishes the applicable notices', async t => {
   // Generate from source in an isolated copy so tracked ZIPs and public files
   // cannot hide missing output or be modified by npm test.
@@ -40,7 +56,7 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
   t.after(() => rm(fixture, { recursive: true, force: true }))
   const docsSource = path.join(root, 'docs')
   await Promise.all([
-    ...['LICENSE', 'AGENTS.md', 'mxvi', 'terminal', 'scripts/prepare-docs.mjs'].map(file =>
+    ...['LICENSE', 'AGENTS.md', 'mxvi', 'terminal', 'scripts/prepare-docs.mjs', 'scripts/catalog-examples.mjs'].map(file =>
       cp(path.join(root, file), path.join(fixture, file), { recursive: true })),
     cp(docsSource, path.join(fixture, 'docs'), {
       recursive: true,
@@ -56,7 +72,9 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
   const publicRoot = path.join(fixture, 'docs', 'public')
   const expected = new Map()
   const extensions = ['image-compare', 'file-reader'].map(name => `mxvi/extensions/${name}.css`)
-  for (const [published, source] of [...Object.entries(legalFiles), ...extensions.map(file => [file, file])]) {
+  const illustrations = ['article-cover.svg', 'profile-illustration.svg', 'promo-illustration.svg']
+    .map(file => [`mxvi/assets/illustrations/${file}`, `${examplesPath}/${file}`])
+  for (const [published, source] of [...Object.entries(legalFiles), ...extensions.map(file => [file, file]), ...illustrations]) {
     const bytes = await readFile(path.join(root, source))
     assert.deepEqual(await readFile(path.join(publicRoot, published)), bytes, published)
     expected.set(published, bytes)
@@ -87,6 +105,9 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
   assert.ok(html.includes(`href="https://moibaldenegro.github.io${base}mxvi/LICENSE"`))
   assert.ok(html.includes(`href="https://moibaldenegro.github.io${base}mxvi/THIRD-PARTY-NOTICES.md"`))
 
+  const catalog = path.join(docsSource, 'catalog')
+  const snippets = new Map()
+  const historicalPages = []
   await t.test('catalog links and previews resolve under the Pages base', async () => {
     const index = await readFile(path.join(publicRoot, 'markdown/catalog/index.md'), 'utf8')
     assert.ok(renderer.render(index).includes(`href="${base}${spritePath}"`))
@@ -104,19 +125,24 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
       'typescript', 'x', 'youtube',
     ])
 
-    const previewSource = await readFile(path.join(docsSource, '.vitepress/mx-preview.ts'), 'utf8')
-    const { outputText } = ts.transpileModule(previewSource, {
-      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
-    })
-    const { transformPreviews } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
-    const catalog = path.join(publicRoot, 'markdown/catalog')
     const previewImages = new Set()
     const previewSymbols = new Set()
     for (const file of await readdir(catalog, { recursive: true })) {
       if (!file.endsWith('.md')) continue
       const source = await readFile(path.join(catalog, file), 'utf8')
-      for (const [, code] of transformPreviews(source, base).matchAll(/<MxPreview code="([^"]+)"/g)) {
+      const transformed = transformPreviews(source, base)
+      const blocks = fences(renderer, source, /^html preview\b/)
+      const previews = [...transformed.matchAll(/<MxPreview code="([^"]+)"/g)]
+      assert.equal(previews.length, blocks.length, file)
+      if (blocks.some(block => block.content.includes(`/${examplesPath}/`))) historicalPages.push(file)
+      if (blocks.length) {
+        const tabs = fences(renderer, transformed, /\[(HTML|React|Vue|Svelte|Angular|Astro)\]$/)
+        assert.equal(tabs.length, blocks.length * 6, file)
+        snippets.set(`catalog/${file.split(path.sep).join('/')}`, tabs)
+      }
+      for (const [index, [, code]] of previews.entries()) {
         const preview = Buffer.from(code, 'base64').toString('utf8')
+        assert.deepEqual(assetUrls(preview), assetUrls(blocks[index].content).map(url => url.replace(/^\//, base)), file)
         for (const [, url] of preview.matchAll(/(?:href|src)="([^"]*\/mxvi\/assets\/[^"]+)"/g)) {
           assert.ok(url.startsWith(base), `${file}: ${url}`)
           const [asset, id] = url.slice(base.length).split('#')
@@ -132,6 +158,7 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
         }
       }
     }
+    assert.equal(historicalPages.length, 12)
     assert.deepEqual([...previewSymbols].sort(), demoSymbols)
     assert.deepEqual([...previewImages].sort(), ['article-cover.svg', 'entry-01.webp', 'moises-hero.jpg', 'pic01.webp'])
   })
@@ -144,6 +171,8 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
       const executable = platform === '-terminal'
         ? new Set(['terminal/tokens.mjs', 'terminal/token-picker.mjs', 'terminal/picker-session.mjs', 'terminal/theme.mjs', 'mxvi/tokens.css'])
         : new Set()
+      const checkCatalog = platform === '' || platform === '-web'
+      const files = new Map()
       try {
         const remaining = new Map(expected)
         const names = new Set()
@@ -155,6 +184,7 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
           assert.equal(crc32.buf(content) >>> 0, entry.crc32, entry.fileName)
           const relative = entry.fileName.slice(folder.length + 1)
           assert.ok(!relative.startsWith(`${examplesPath}/`), entry.fileName)
+          if (checkCatalog) files.set(relative, content)
           if (executable.delete(relative)) {
             const destination = path.join(fixture, 'extracted', relative)
             await mkdir(path.dirname(destination), { recursive: true })
@@ -169,6 +199,33 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
         assert.deepEqual([...executable], [], 'Missing picker runtime')
       } finally {
         zip.close()
+      }
+      if (checkCatalog) {
+        const checkAsset = (url, file) => {
+          assert.match(url, /^\.\/mxvi\//, `${file}: ${url}`)
+          const [asset, id] = url.slice(2).split('#')
+          const bytes = files.get(asset)
+          assert.ok(bytes, `${file}: missing ${url}`)
+          if (id) {
+            const ids = [...bytes.toString().matchAll(/<symbol\s+id="([^"]+)"/g)].map(match => match[1])
+            assert.ok(ids.includes(id), `${file}: missing SVG symbol ${url}`)
+          }
+        }
+        for (const [file, tabs] of snippets) {
+          const bytes = files.get(file)
+          assert.ok(bytes, `Missing ${file}`)
+          const blocks = fences(renderer, bytes.toString(), /^html preview\b/)
+          assert.equal(blocks.length * 6, tabs.length, file)
+          for (const [index, block] of blocks.entries()) {
+            const urls = assetUrls(block.content)
+            for (const url of urls) checkAsset(url, file)
+            for (const tab of tabs.slice(index * 6, (index + 1) * 6)) {
+              const tabUrls = assetUrls(tab.content)
+              for (const url of tabUrls) checkAsset(url, file)
+              assert.deepEqual(tabUrls.filter(url => url !== './mxvi/mxvi.css'), urls, `${file}: ${tab.info}`)
+            }
+          }
+        }
       }
       if (platform === '-terminal') {
         const { stdout } = await exec(process.execPath, ['terminal/tokens.mjs', 'list', '#b37ac2', '--json'], {

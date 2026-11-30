@@ -57,18 +57,18 @@ Lista con ícono de marca (del sprite) y nombre. Dos formas: lista vertical
 
 ```html preview
 <ul class="mx-link-list" style="max-width:260px">
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#x"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-message"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
 </ul>
 ```
 
 ```html preview
 <ul class="mx-social-list--inline">
-  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub</a></li>
-  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn</a></li>
-  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube</a></li>
+  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub</a></li>
+  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn</a></li>
+  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube</a></li>
 </ul>
 ```
 

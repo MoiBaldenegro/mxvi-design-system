@@ -790,8 +790,10 @@ Páginas completas armadas con los organismos:
 | [`/mxvi/assets/logo.svg`](/mxvi/assets/logo.svg) | Logo oficial MXVI. |
 
 Los paquetes descargables de cada plataforma incluyen `mxvi/` con los
-recursos del sistema. Los archivos de `mxvi/assets/examples/` se sirven en
-el sitio de documentación.
+recursos del sistema. Las vistas previas del sitio usan los archivos de
+`mxvi/assets/examples/`. Las pestañas de código y el Markdown descargable
+usan el sprite y las ilustraciones del paquete. Consulta cómo
+[ejecutar los ejemplos sin conexión](/catalog/install#ejecutar-ejemplos-sin-conexion).
 
 
 
@@ -841,8 +843,31 @@ mxvi/
 ├── LICENSE           ← aviso MIT de MXVI
 ├── THIRD-PARTY-NOTICES.md
 ├── fonts/            ← Geist, Geist Mono, Geist Pixel (OFL 1.1)
-└── assets/           ← logo.svg, sprite.svg
+└── assets/           ← logo.svg, sprite.svg e illustrations/
 ```
+
+### Ejecutar ejemplos sin conexión
+
+Extrae el ZIP completo o el de Web y crea `index.html` junto a la carpeta
+`mxvi/`. Copia el bloque del catálogo en el cuerpo del documento y añade estas
+rutas locales a la cabecera. Incluye el script si el ejemplo usa interacciones.
+
+```html
+<link rel="stylesheet" href="./mxvi/mxvi.css">
+<script src="./mxvi/mxvi.js" defer></script>
+```
+
+Sirve la carpeta extraída por HTTP local. Si tienes Python 3, ejecuta
+`python -m http.server 8000 --bind 127.0.0.1` desde esa carpeta y abre tu
+archivo en `http://127.0.0.1:8000/`. Los navegadores pueden bloquear el sprite
+SVG externo al abrir el archivo por `file://`.
+
+Las pestañas y los bloques descargables usan ilustraciones MIT de
+`mxvi/assets/illustrations/` y los íconos del sprite incluido. Para usar recursos
+propios, guarda la imagen o el sprite en tu proyecto y actualiza el `src` y su
+texto alternativo, o el `href` del `<use>` con el ID del símbolo local. En un
+framework, publica `mxvi/` como recursos estáticos y ajusta esas rutas si la
+página se sirve desde otra ubicación.
 
 ### Por framework
 
@@ -958,7 +983,9 @@ Los recursos siguientes se sirven en Pages:
 | [promo-illustration.svg](/mxvi/assets/examples/promo-illustration.svg) | Ilustración cuadrada para las tarjetas promocionales. Arte original de MXVI bajo MIT. |
 | `assets/inter-*.woff2` | Subconjuntos de [Inter](https://github.com/rsms/inter) que distribuye el [tema predeterminado de VitePress](https://vitepress.dev/guide/extending-default-theme#using-different-fonts), bajo [SIL OFL 1.1](https://moibaldenegro.github.io/mxvi-design-system/licenses/Inter-OFL.txt). |
 
-Los recursos de `mxvi/assets/examples/` e Inter se distribuyen únicamente con el sitio de documentación.
+La carpeta `mxvi/assets/examples/` e Inter se distribuyen con el sitio de
+documentación. Las tres ilustraciones originales de MXVI también se incluyen
+bajo MIT en `mxvi/assets/illustrations/` en los ZIP.
 
 
 
@@ -993,7 +1020,7 @@ CTA azul de las secciones promocionales.
 ```html preview
 <div class="mx-row">
   <a class="mx-button" href="#">
-    <svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>
+    <svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>
     GitHub
   </a>
   <a class="mx-button mx-button--accent" href="#">Descargar CV <span aria-hidden="true">↓</span></a>
@@ -1306,8 +1333,8 @@ title: Logo, imágenes y divisor
 
 ```html preview
 <div class="mx-row">
-  <a class="mx-logo" href="#"><img src="/mxvi/assets/logo.svg" alt="Inicio" width="72" height="25"></a>
-  <a class="mx-logo mx-logo--lg" href="#"><img src="/mxvi/assets/logo.svg" alt="Inicio" width="96" height="34"></a>
+  <a class="mx-logo" href="#"><img src="./mxvi/assets/logo.svg" alt="Inicio" width="72" height="25"></a>
+  <a class="mx-logo mx-logo--lg" href="#"><img src="./mxvi/assets/logo.svg" alt="Inicio" width="96" height="34"></a>
 </div>
 ```
 
@@ -1318,7 +1345,7 @@ title: Logo, imágenes y divisor
 ## Imagen 16:9 y 4:3
 
 ```html preview
-<img class="mx-media" src="/mxvi/assets/examples/entry-01.webp" alt="" width="1376" height="768" style="max-width:520px">
+<img class="mx-media" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="1280" height="720" style="max-width:520px">
 ```
 
 <div class="mx-spec">
@@ -1334,7 +1361,7 @@ title: Logo, imágenes y divisor
 ## Miniatura
 
 ```html preview
-<img class="mx-thumb" src="/mxvi/assets/examples/entry-01.webp" alt="" width="112" height="63">
+<img class="mx-thumb" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="112" height="63">
 ```
 
 ## Foto enmarcada
@@ -1343,7 +1370,7 @@ Foto cuadrada con un marco de acento separado de la imagen y resplandor.
 
 ```html preview
 <div style="width:220px;padding:14px;box-shadow:0 0 70px var(--color-glow)">
-  <img class="mx-photo" src="/mxvi/assets/examples/moises-hero.jpg" alt="Retrato de Moisés Baldenegro" width="952" height="960">
+  <img class="mx-photo" src="./mxvi/assets/illustrations/profile-illustration.svg" alt="Ilustración de perfil" width="960" height="960">
 </div>
 ```
 
@@ -1506,18 +1533,18 @@ Lista con ícono de marca (del sprite) y nombre. Dos formas: lista vertical
 
 ```html preview
 <ul class="mx-link-list" style="max-width:260px">
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#x"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+  <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-message"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
 </ul>
 ```
 
 ```html preview
 <ul class="mx-social-list--inline">
-  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub</a></li>
-  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn</a></li>
-  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube</a></li>
+  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub</a></li>
+  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn</a></li>
+  <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube</a></li>
 </ul>
 ```
 
@@ -1623,7 +1650,7 @@ tags. La imagen y el título forman un solo enlace.
 ```html preview
 <article class="mx-article-card" style="max-width:680px">
   <a class="mx-article-card__link" href="#">
-    <img class="mx-media mx-article-card__image" src="/mxvi/assets/examples/entry-01.webp" alt="" width="1376" height="768" loading="lazy">
+    <img class="mx-media mx-article-card__image" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="1280" height="720" loading="lazy">
     <h3 class="mx-article-card__title">Autenticación de APIs: Estrategias, Tokens y Buenas Prácticas</h3>
   </a>
   <p class="mx-meta">Por Moisés Baldenegro Melendez • 6 min de lectura</p>
@@ -1811,16 +1838,16 @@ toda la tarjeta es clicable y aparece una flecha ↗ al pasar el mouse.
 <div class="mx-card-grid">
   <article class="mx-brand-tile" data-brand="rust">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Rust</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 224 224"><use href="/mxvi/assets/sprite.svg#rust"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 224 224"><use href="./mxvi/assets/sprite.svg#rust"/></svg></div>
     <a class="mx-brand-tile__link" href="#"><span class="mx-visually-hidden">Rust</span><span class="mx-brand-tile__arrow" aria-hidden="true">↗</span></a>
   </article>
   <article class="mx-brand-tile" data-brand="react">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">React</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="/mxvi/assets/examples/brand-sprite.svg#react"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="./mxvi/assets/sprite.svg#icon-code"/></svg></div>
   </article>
   <article class="mx-brand-tile" data-brand="typescript">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">TypeScript</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="/mxvi/assets/examples/brand-sprite.svg#typescript"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="./mxvi/assets/sprite.svg#icon-file"/></svg></div>
   </article>
 </div>
 ```
@@ -1834,7 +1861,7 @@ Contenido en lugar de logo (por ejemplo, estadísticas): clase
 ```html preview
 <article class="mx-brand-tile mx-brand-tile--rich" data-brand="htb" style="max-width:520px;min-height:240px">
   <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Hack The Box</p></header>
-  <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="/mxvi/assets/examples/brand-sprite.svg#htb"/></svg></div>
+  <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="./mxvi/assets/sprite.svg#icon-shield"/></svg></div>
   <div class="mx-brand-tile__body">
     <div class="mx-tile-stats">
       <ul class="mx-tile-stats__list">
@@ -1863,14 +1890,14 @@ anclado al borde inferior (`.mx-brand-tile__backdrop`, tamaños `sm`, `md` o
 <div class="mx-card-grid">
   <article class="mx-brand-tile" data-brand="claude-code">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Claude Code</p></header>
-    <div class="mx-brand-tile__backdrop" data-size="md"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#anthropic-wordmark"/></svg></div>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/examples/brand-sprite.svg#claude-code"/></svg></div>
-    <div class="mx-brand-tile__corner"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#claude"/></svg></div>
+    <div class="mx-brand-tile__backdrop" data-size="md"><svg aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-panels"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./mxvi/assets/sprite.svg#icon-terminal"/></svg></div>
+    <div class="mx-brand-tile__corner"><svg aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-spark"/></svg></div>
   </article>
   <article class="mx-brand-tile" data-brand="github">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">GitHub</p></header>
-    <div class="mx-brand-tile__backdrop" data-size="lg"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github-wordmark"/></svg></div>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg></div>
+    <div class="mx-brand-tile__backdrop" data-size="lg"><svg aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-panels"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg></div>
     <a class="mx-brand-tile__link" href="#"><span class="mx-visually-hidden">GitHub</span><span class="mx-brand-tile__arrow" aria-hidden="true">↗</span></a>
   </article>
 </div>
@@ -1938,7 +1965,7 @@ descripción.
 
 ```html preview
 <section class="mx-profile-card" style="max-width:480px">
-  <div class="mx-profile-card__image"><img src="/mxvi/assets/examples/moises-hero.jpg" alt="Moisés Baldenegro Melendez" width="952" height="960"></div>
+  <div class="mx-profile-card__image"><img src="./mxvi/assets/illustrations/profile-illustration.svg" alt="Ilustración de perfil" width="960" height="960"></div>
   <div class="mx-profile-card__content">
     <span class="mx-handle">@moibaldenegro <span class="mx-verified"><span aria-hidden="true">✓</span><span class="mx-visually-hidden">Verificado</span></span></span>
     <h1 class="mx-profile-card__name">Moisés Baldenegro Melendez</h1>
@@ -2143,7 +2170,7 @@ descripción y tags. Las filas se separan con líneas finas, sin cajas.
 ```html preview wide
 <ul class="mx-result-list">
   <li class="mx-result-row">
-    <img class="mx-thumb" src="/mxvi/assets/examples/entry-01.webp" alt="" width="112" height="63">
+    <img class="mx-thumb" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="112" height="63">
     <div class="mx-result-row__body">
       <a class="mx-result-row__link" href="#">Autenticación de APIs: Estrategias, Tokens y Buenas Prácticas</a>
       <p class="mx-result-row__meta">Por Moisés Baldenegro Melendez • 6 min</p>
@@ -2152,7 +2179,7 @@ descripción y tags. Las filas se separan con líneas finas, sin cajas.
     </div>
   </li>
   <li class="mx-result-row">
-    <img class="mx-thumb" src="/mxvi/assets/examples/entry-01.webp" alt="" width="112" height="63">
+    <img class="mx-thumb" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="112" height="63">
     <div class="mx-result-row__body">
       <a class="mx-result-row__link" href="#">Principios del diseño de software</a>
       <p class="mx-result-row__meta">Por Moisés Baldenegro Melendez • 9 min</p>
@@ -2201,8 +2228,8 @@ la versión monocroma de la misma ilustración de portada.
     <span class="mx-label">Ciruela</span>
   </figcaption>
   <div class="mx-image-compare__stage">
-    <img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="Paneles de código en monocromo" width="1280" height="720" style="filter: grayscale(1)">
-    <img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="Paneles de código con fondo índigo y barra ciruela" width="1280" height="720">
+    <img class="mx-media" src="./mxvi/assets/illustrations/article-cover.svg" alt="Paneles de código en monocromo" width="1280" height="720" style="filter: grayscale(1)">
+    <img class="mx-media" src="./mxvi/assets/illustrations/article-cover.svg" alt="Paneles de código con fondo índigo y barra ciruela" width="1280" height="720">
   </div>
   <div class="mx-image-compare__control" hidden>
     <label for="cover-reveal">Proporción en monocromo</label>
@@ -2218,9 +2245,8 @@ la versión monocroma de la misma ilustración de portada.
   el marcado dinámicamente, llama a `window.MXVI.init(contenedor)`.
 - Usa imágenes con el mismo encuadre y relación 16:9 de `.mx-media`. El
   porcentaje de 0 a 100 indica cuánto se revela de la primera imagen desde
-  la izquierda. Usa un ID único para el campo de cada instancia. Para
-  reproducir el ejemplo desde el ZIP, sustituye la imagen de Pages por una
-  captura local.
+  la izquierda. Usa un ID único para el campo de cada instancia. El ejemplo
+  descargable usa la portada incluida en `mxvi/assets/illustrations/`.
 - Sin JavaScript, las imágenes aparecen juntas. Con JavaScript, el control
   nativo permite tocar o pulsar el carril y usar flechas, Inicio y Fin. El
   ajuste es inmediato y ambas imágenes mantienen su texto alternativo.
@@ -2257,7 +2283,7 @@ los enlaces y la búsqueda a lo ancho.
 <a class="mx-skip-link" href="#contenido">Saltar al contenido</a>
 <header class="mx-navbar">
   <nav class="mx-navbar__inner" aria-label="Principal">
-    <a class="mx-logo" href="#" aria-current="page"><img src="/mxvi/assets/logo.svg" alt="Inicio" width="72" height="25"></a>
+    <a class="mx-logo" href="#" aria-current="page"><img src="./mxvi/assets/logo.svg" alt="Inicio" width="72" height="25"></a>
     <button class="mx-icon-button mx-navbar__toggle" type="button" data-mx-menu-toggle aria-controls="mx-menu" aria-expanded="false" aria-label="Abrir menú"></button>
     <div class="mx-navbar__menu" id="mx-menu">
       <a class="mx-nav-link" href="#" aria-current="page">whoami</a>
@@ -2330,7 +2356,7 @@ la barra inferior.
 <footer class="mx-footer" style="margin-top:0">
   <div class="mx-footer__inner">
     <div class="mx-footer-brand">
-      <a class="mx-logo" href="#"><img src="/mxvi/assets/logo.svg" alt="Inicio" width="96" height="34"></a>
+      <a class="mx-logo" href="#"><img src="./mxvi/assets/logo.svg" alt="Inicio" width="96" height="34"></a>
       <p class="mx-footer-brand__headline">Senior Software Engineer | Backend &amp; Node.js Developer | Systems Architect</p>
       <p class="mx-footer-brand__location"><span aria-hidden="true">◉</span> Guadalajara, Jalisco, México</p>
       <a class="mx-button mx-button--accent" href="#" download>Descargar CV <span aria-hidden="true">↓</span></a>
@@ -2354,10 +2380,10 @@ la barra inferior.
     <nav class="mx-footer__column" aria-label="Conecta">
       <p class="mx-label">Conecta</p>
       <ul class="mx-link-list">
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#x"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-message"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
       </ul>
     </nav>
   </div>
@@ -2393,7 +2419,7 @@ Logo de 96px, frase, ubicación con punto de acento y acción principal.
 
 ```html preview wide
 <div class="mx-footer-brand">
-  <a class="mx-logo" href="#"><img src="/mxvi/assets/logo.svg" alt="Inicio" width="96" height="34"></a>
+  <a class="mx-logo" href="#"><img src="./mxvi/assets/logo.svg" alt="Inicio" width="96" height="34"></a>
   <p class="mx-footer-brand__headline">Senior Software Engineer | Backend &amp; Node.js Developer | Systems Architect</p>
   <p class="mx-footer-brand__location"><span aria-hidden="true">◉</span> Guadalajara, Jalisco, México</p>
   <a class="mx-button mx-button--accent" href="#">Descargar CV <span aria-hidden="true">↓</span></a>
@@ -2434,10 +2460,10 @@ Logo de 96px, frase, ubicación con punto de acento y acción principal.
 <nav class="mx-footer__column" aria-label="Conecta" style="max-width:280px">
   <p class="mx-label">Conecta</p>
   <ul class="mx-link-list">
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#x"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-message"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
   </ul>
 </nav>
 ```
@@ -2483,7 +2509,7 @@ con otro contenido, o solo la cuadrícula (`.mx-bento`).
   <div class="mx-hero__background"><div class="mx-hero__glow"></div></div>
   <div class="mx-bento">
     <section class="mx-profile-card" data-cols="5" data-rows="6">
-      <div class="mx-profile-card__image"><img src="/mxvi/assets/examples/moises-hero.jpg" alt="Moisés Baldenegro Melendez" width="952" height="960"></div>
+      <div class="mx-profile-card__image"><img src="./mxvi/assets/illustrations/profile-illustration.svg" alt="Ilustración de perfil" width="960" height="960"></div>
       <div class="mx-profile-card__content">
         <span class="mx-handle">@moibaldenegro <span class="mx-verified"><span aria-hidden="true">✓</span><span class="mx-visually-hidden">Verificado</span></span></span>
         <h1 class="mx-profile-card__name">Moisés Baldenegro Melendez</h1>
@@ -2492,41 +2518,41 @@ con otro contenido, o solo la cuadrícula (`.mx-bento`).
     </section>
     <article class="mx-brand-tile mx-brand-tile--rich" data-brand="htb" data-cols="5" data-rows="4">
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Hack The Box</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="/mxvi/assets/examples/brand-sprite.svg#htb"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="./mxvi/assets/sprite.svg#icon-shield"/></svg></div>
       <div class="mx-brand-tile__body"><div class="mx-tile-stats"><ul class="mx-tile-stats__list"><li class="mx-tile-stats__item"><span class="mx-tile-stats__label">Nivel</span><span class="mx-tile-stats__value">Hacker</span></li><li class="mx-tile-stats__item"><span class="mx-tile-stats__label">Owns</span><span class="mx-tile-stats__value">42 user / 38 root</span></li></ul></div></div>
     </article>
     <article class="mx-brand-tile" data-brand="rust" data-cols="2" data-rows="2" data-hide-mobile>
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Rust</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 224 224"><use href="/mxvi/assets/sprite.svg#rust"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 224 224"><use href="./mxvi/assets/sprite.svg#rust"/></svg></div>
     </article>
     <article class="mx-brand-tile" data-brand="aws" data-cols="2" data-rows="2" data-hide-mobile>
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">AWS</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/examples/brand-sprite.svg#aws"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./mxvi/assets/sprite.svg#icon-server"/></svg></div>
     </article>
     <article class="mx-brand-tile" data-brand="cloudflare" data-cols="2" data-rows="2" data-hide-mobile>
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Cloudflare</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 116"><use href="/mxvi/assets/examples/brand-sprite.svg#cloudflare-cloud"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 116"><use href="./mxvi/assets/sprite.svg#icon-layers"/></svg></div>
     </article>
     <article class="mx-brand-tile" data-brand="nestjs" data-cols="5" data-rows="2">
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">NestJS</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 264.6 255.6"><use href="/mxvi/assets/examples/brand-sprite.svg#nestjs"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 264.6 255.6"><use href="./mxvi/assets/sprite.svg#icon-module"/></svg></div>
       <a class="mx-brand-tile__link" href="#"><span class="mx-visually-hidden">NestJS</span><span class="mx-brand-tile__arrow" aria-hidden="true">↗</span></a>
     </article>
     <article class="mx-brand-tile" data-brand="node" data-cols="4" data-rows="2">
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Node JS</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 292"><use href="/mxvi/assets/examples/brand-sprite.svg#node"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 292"><use href="./mxvi/assets/sprite.svg#icon-network"/></svg></div>
     </article>
     <article class="mx-brand-tile" data-brand="react" data-cols="2" data-rows="2" data-hide-mobile>
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">React</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="/mxvi/assets/examples/brand-sprite.svg#react"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="./mxvi/assets/sprite.svg#icon-code"/></svg></div>
     </article>
     <article class="mx-brand-tile" data-brand="typescript" data-cols="4" data-rows="2">
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">TypeScript</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="/mxvi/assets/examples/brand-sprite.svg#typescript"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="./mxvi/assets/sprite.svg#icon-file"/></svg></div>
     </article>
     <article class="mx-brand-tile" data-brand="github" data-cols="2" data-rows="2" data-hide-mobile>
       <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">GitHub</p></header>
-      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg></div>
+      <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg></div>
     </article>
   </div>
 </section>
@@ -2576,7 +2602,7 @@ cifras, línea de tiempo y cuadrículas de tarjetas.
 
 ```html preview wide
 <section class="mx-profile-hero" aria-labelledby="perfil-nombre">
-  <div class="mx-profile-hero__media"><img class="mx-photo" src="/mxvi/assets/examples/moises-hero.jpg" alt="Retrato de Moisés Baldenegro" width="952" height="960"></div>
+  <div class="mx-profile-hero__media"><img class="mx-photo" src="./mxvi/assets/illustrations/profile-illustration.svg" alt="Ilustración de perfil" width="960" height="960"></div>
   <div class="mx-profile-hero__body">
     <p class="mx-profile-hero__handle">@moibaldenegro</p>
     <h1 class="mx-profile-hero__name" id="perfil-nombre">Moisés Baldenegro Melendez</h1>
@@ -2586,9 +2612,9 @@ cifras, línea de tiempo y cuadrículas de tarjetas.
     <p class="mx-profile-hero__focus">Senior Software Engineer • Systems Architect • Node.js • NestJS • TypeScript • Rust</p>
     <div class="mx-profile-hero__actions">
       <ul class="mx-social-list--inline">
-        <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg>GitHub</a></li>
-        <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#linkedin"/></svg>LinkedIn</a></li>
-        <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#youtube"/></svg>YouTube</a></li>
+        <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub</a></li>
+        <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn</a></li>
+        <li><a class="mx-button" href="#"><svg class="mx-button__icon" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-video"/></svg>YouTube</a></li>
       </ul>
       <a class="mx-button mx-button--accent" href="#" download>Descargar CV <span aria-hidden="true">↓</span></a>
     </div>
@@ -2712,7 +2738,7 @@ recomendados.
   <div class="mx-article-list">
     <article class="mx-article-card">
       <a class="mx-article-card__link" href="#">
-        <img class="mx-media mx-article-card__image" src="/mxvi/assets/examples/entry-01.webp" alt="" width="1376" height="768" loading="lazy">
+        <img class="mx-media mx-article-card__image" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="1280" height="720" loading="lazy">
         <h3 class="mx-article-card__title">Autenticación de APIs: Estrategias, Tokens y Buenas Prácticas</h3>
       </a>
       <p class="mx-meta">Por Moisés Baldenegro Melendez • 6 min de lectura</p>
@@ -2730,7 +2756,7 @@ recomendados.
 
 ```html preview wide
 <header class="mx-post-hero">
-  <img class="mx-media" src="/mxvi/assets/examples/entry-01.webp" alt="" width="1376" height="768">
+  <img class="mx-media" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="1280" height="720">
   <div class="mx-post-hero__copy">
     <p class="mx-kicker">#arquitectura</p>
     <h1 class="mx-post-hero__title">Agilismo, diseño y fragilidad</h1>
@@ -2793,7 +2819,7 @@ recomendados.
   <h2 class="mx-post-related__title" id="recomendados">Recomendados</h2>
   <ul class="mx-result-list">
     <li class="mx-result-row">
-      <img class="mx-thumb" src="/mxvi/assets/examples/entry-01.webp" alt="" width="112" height="63">
+      <img class="mx-thumb" src="./mxvi/assets/illustrations/article-cover.svg" alt="" width="112" height="63">
       <div class="mx-result-row__body"><a class="mx-result-row__link" href="#">Principios del diseño de software</a><p class="mx-result-row__meta">Por Moisés Baldenegro Melendez • 9 min</p></div>
     </li>
   </ul>
@@ -2835,7 +2861,7 @@ arriba.
       <a class="mx-button mx-button--cta" href="#">Ver en YouTube</a>
       <a class="mx-button mx-button--cta-outline" href="#">Sobre mí</a>
     </div>
-    <img class="mx-promo-tile__image" src="/mxvi/assets/examples/pic01.webp" alt="" width="1920" height="1920" loading="lazy">
+    <img class="mx-promo-tile__image" src="./mxvi/assets/illustrations/promo-illustration.svg" alt="" width="960" height="960" loading="lazy">
   </article>
   <article class="mx-promo-tile" data-tone="mfinance">
     <h3 class="mx-promo-tile__title">MFinance</h3>
@@ -2844,7 +2870,7 @@ arriba.
       <a class="mx-button mx-button--cta" href="#">Ver el código</a>
       <a class="mx-button mx-button--cta-outline" href="#">Más proyectos</a>
     </div>
-    <img class="mx-promo-tile__image" src="/mxvi/assets/examples/pic01.webp" alt="" width="1920" height="1920" loading="lazy">
+    <img class="mx-promo-tile__image" src="./mxvi/assets/illustrations/promo-illustration.svg" alt="" width="960" height="960" loading="lazy">
   </article>
 </section>
 ```
@@ -2873,10 +2899,10 @@ translúcido sobre la atmósfera morada.
 ```html preview flush wide
 <section class="mx-logo-band" aria-label="MXVI">
   <div class="mx-logo-band__track">
-    <a class="mx-logo-band__link" href="#" aria-label="M — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 717 716" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#mxvi-m"/></svg></a>
-    <a class="mx-logo-band__link" href="#" aria-label="X — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 805 716" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#mxvi-x"/></svg></a>
-    <a class="mx-logo-band__link" href="#" aria-label="V — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 795 716" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#mxvi-v"/></svg></a>
-    <a class="mx-logo-band__link" href="#" aria-label="I — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 190 716" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#mxvi-i"/></svg></a>
+    <a class="mx-logo-band__link" href="#" aria-label="M — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 717 716" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#mxvi-m"/></svg></a>
+    <a class="mx-logo-band__link" href="#" aria-label="X — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 805 716" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#mxvi-x"/></svg></a>
+    <a class="mx-logo-band__link" href="#" aria-label="V — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 795 716" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#mxvi-v"/></svg></a>
+    <a class="mx-logo-band__link" href="#" aria-label="I — GitHub"><svg class="mx-logo-band__logo" viewBox="0 0 190 716" aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#mxvi-i"/></svg></a>
   </div>
 </section>
 ```

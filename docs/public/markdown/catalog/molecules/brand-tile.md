@@ -19,16 +19,16 @@ toda la tarjeta es clicable y aparece una flecha ↗ al pasar el mouse.
 <div class="mx-card-grid">
   <article class="mx-brand-tile" data-brand="rust">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Rust</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 224 224"><use href="/mxvi/assets/sprite.svg#rust"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 224 224"><use href="./mxvi/assets/sprite.svg#rust"/></svg></div>
     <a class="mx-brand-tile__link" href="#"><span class="mx-visually-hidden">Rust</span><span class="mx-brand-tile__arrow" aria-hidden="true">↗</span></a>
   </article>
   <article class="mx-brand-tile" data-brand="react">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">React</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="/mxvi/assets/examples/brand-sprite.svg#react"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="./mxvi/assets/sprite.svg#icon-code"/></svg></div>
   </article>
   <article class="mx-brand-tile" data-brand="typescript">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">TypeScript</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="/mxvi/assets/examples/brand-sprite.svg#typescript"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="./mxvi/assets/sprite.svg#icon-file"/></svg></div>
   </article>
 </div>
 ```
@@ -42,7 +42,7 @@ Contenido en lugar de logo (por ejemplo, estadísticas): clase
 ```html preview
 <article class="mx-brand-tile mx-brand-tile--rich" data-brand="htb" style="max-width:520px;min-height:240px">
   <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Hack The Box</p></header>
-  <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="/mxvi/assets/examples/brand-sprite.svg#htb"/></svg></div>
+  <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="./mxvi/assets/sprite.svg#icon-shield"/></svg></div>
   <div class="mx-brand-tile__body">
     <div class="mx-tile-stats">
       <ul class="mx-tile-stats__list">
@@ -71,14 +71,14 @@ anclado al borde inferior (`.mx-brand-tile__backdrop`, tamaños `sm`, `md` o
 <div class="mx-card-grid">
   <article class="mx-brand-tile" data-brand="claude-code">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Claude Code</p></header>
-    <div class="mx-brand-tile__backdrop" data-size="md"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#anthropic-wordmark"/></svg></div>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/examples/brand-sprite.svg#claude-code"/></svg></div>
-    <div class="mx-brand-tile__corner"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#claude"/></svg></div>
+    <div class="mx-brand-tile__backdrop" data-size="md"><svg aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-panels"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="./mxvi/assets/sprite.svg#icon-terminal"/></svg></div>
+    <div class="mx-brand-tile__corner"><svg aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-spark"/></svg></div>
   </article>
   <article class="mx-brand-tile" data-brand="github">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">GitHub</p></header>
-    <div class="mx-brand-tile__backdrop" data-size="lg"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/examples/brand-sprite.svg#github-wordmark"/></svg></div>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="/mxvi/assets/examples/brand-sprite.svg#github"/></svg></div>
+    <div class="mx-brand-tile__backdrop" data-size="lg"><svg aria-hidden="true" focusable="false"><use href="./mxvi/assets/sprite.svg#icon-panels"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="./mxvi/assets/sprite.svg#icon-repository"/></svg></div>
     <a class="mx-brand-tile__link" href="#"><span class="mx-visually-hidden">GitHub</span><span class="mx-brand-tile__arrow" aria-hidden="true">↗</span></a>
   </article>
 </div>
@@ -146,7 +146,7 @@ descripción.
 
 ```html preview
 <section class="mx-profile-card" style="max-width:480px">
-  <div class="mx-profile-card__image"><img src="/mxvi/assets/examples/moises-hero.jpg" alt="Moisés Baldenegro Melendez" width="952" height="960"></div>
+  <div class="mx-profile-card__image"><img src="./mxvi/assets/illustrations/profile-illustration.svg" alt="Ilustración de perfil" width="960" height="960"></div>
   <div class="mx-profile-card__content">
     <span class="mx-handle">@moibaldenegro <span class="mx-verified"><span aria-hidden="true">✓</span><span class="mx-visually-hidden">Verificado</span></span></span>
     <h1 class="mx-profile-card__name">Moisés Baldenegro Melendez</h1>
