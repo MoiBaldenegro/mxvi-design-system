@@ -1,9 +1,9 @@
-# Handoff del issue #15
+# Handoff del issue #16
 
-Las doce páginas del catálogo web ya tienen ejemplos reutilizables sin conexión. El generador aplica una transformación común al Markdown descargable, los contextos de agentes y las seis pestañas de código. Los ejemplos usan rutas relativas a la página HTML, los símbolos del sprite del paquete y tres ilustraciones MIT. Los iframes de Pages siguen tomando los recursos históricos de los bloques fuente. Los cinco ZIP se regeneraron con las ilustraciones en `mxvi/assets/illustrations/` y excluyen `mxvi/assets/examples/`.
+Revisé el MVP contra `docs/vision.md` y actualicé `docs/architecture.md`, `docs/backlog.md` y sus artefactos publicados. La revisión confirmó las referencias reutilizables en Botones y Perfil y las entradas de licencias e ilustraciones en los cinco ZIP de Pages. Pasaron `npm ci` aislado, las 24 pruebas de Node, las 16 comprobaciones de Chromium, `docs:check`, `typecheck`, `tokens:check` y `site:check`.
 
-Pasaron `npm test` (24), `npm run test:catalog:browser` (12), `npm run typecheck` y `npm run docs:check`. La prueba de distribución verifica las rutas y los IDs SVG en las entradas del ZIP completo y del ZIP Web. Chromium verificó los recursos históricos y renderizó ejemplos desde una carpeta local con las solicitudes externas bloqueadas.
+`productionReady` sigue en `false`. En Windows con Node.js 22.23.5 y base de Pages, `npm run build` genera los recursos y termina con código 1 al resolver `docs/.vitepress/config.mts`. El error sigue siendo `Cannot read directory "../../../..": Acceso denegado`. La auditoría mantiene 10 avisos en desarrollo (1 alto y 9 moderados) y cero con `--omit=dev`. El resultado deja `nextIssues` vacío porque esas cuatro acciones ya se planificaron en #7.
 
 ## Siguiente paso
 
-La fábrica puede publicar los cambios del issue #15. En la siguiente ejecución de Pages, comprobar que los ZIP desplegados y las pestañas de Botones y Perfil sirven los recursos esperados. Sigue pendiente el contraste de compilación de VitePress que ya figura en el backlog. El estado general continúa en `productionReady: false`.
+Retomar la primera acción de `docs/backlog.md`. Ejecutar `npm run build` con Node.js 22 y la base de Pages en Windows estándar y Ubuntu, y registrar el resultado de ambos entornos para acotar la causa del fallo.

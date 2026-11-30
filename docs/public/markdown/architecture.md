@@ -29,6 +29,8 @@ El generador copia el aviso MIT de la raíz a `mxvi/LICENSE` en el sitio y en lo
 
 Las imágenes y el sprite de marca de `mxvi/assets/examples/` se publican con las demos de Pages. Los ZIP excluyen esa carpeta. `scripts/catalog-examples.mjs` adapta los bloques reutilizables para las pestañas de código, el Markdown descargable y los contextos de agentes. Esos bloques usan rutas relativas al documento HTML, el sprite del paquete y las ilustraciones MIT que `docs:prepare` publica en `mxvi/assets/illustrations/`.
 
+Para comprobar un ejemplo sin conexión, extrae el ZIP Web, coloca un HTML en la raíz junto a `mxvi/`, enlaza `./mxvi/mxvi.css` y pega el marcado de la pestaña HTML. Sirve esa raíz por HTTP local para que el navegador resuelva los símbolos del sprite SVG externo. Añade `./mxvi/mxvi.js` si el componente requiere interacción.
+
 ## Desarrollo y pruebas
 
 Desde la raíz del repositorio se requiere Git, Node.js 20 o posterior y npm 10 o posterior. PowerShell con ejecución de scripts deshabilitada permite usar `npm.cmd`.
@@ -46,9 +48,9 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 | `npm run docs:check` | Presencia y contenido de los documentos obligatorios. |
 | `npm run typecheck` | Tipado del sitio con `vue-tsc`. |
 | `npm run test:catalog:install-browser` | Instala Chromium headless para las suites de navegador. `PLAYWRIGHT_BROWSERS_PATH` permite indicar un directorio de instalación y ejecución. |
-| `npm run docs:prepare` | Regenera los recursos públicos que usan las suites de navegador antes de ejecutarlas. |
+| `npm run docs:prepare` | Regenera los recursos públicos. Espera a que termine antes de iniciar las suites de navegador, que leen esos archivos. `dev` y `build` también regeneran esa carpeta al arrancar. |
 | `npm run test:trace:browser` | Comprueba escala, contenido y navegación de la traza en Chromium a 1440, 390 y 320 px. |
-| `npm run test:catalog:browser` | Comprueba el foco de teclado y el cambio de panel en «Botones», las imágenes y los logotipos de las demos, el comparador, el explorador y el selector con la base de Pages. |
+| `npm run test:catalog:browser` | Comprueba el foco de teclado y el cambio de panel en «Botones», los recursos históricos de las demos y los ejemplos reutilizables desde una carpeta local. También prueba el comparador, el explorador y el selector con la base de Pages. |
 | `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas del núcleo contra los archivos públicos del sitio de referencia. Ambos requieren red en su invocación por defecto. |
 | `npm run build` y `npm run preview` | Generación del sitio estático y servicio local de la compilación. |
 
