@@ -21,8 +21,12 @@ const legalFiles = {
   'mxvi/assets/licenses/SVGL-MIT.txt': 'mxvi/assets/licenses/SVGL-MIT.txt',
 }
 const examplesPath = 'mxvi/assets/examples'
-const exampleImages = ['article-cover.svg', 'profile-illustration.svg', 'promo-illustration.svg']
+const exampleFiles = [
+  'article-cover.svg', 'brand-sprite.svg', 'entry-01.webp', 'moises-hero.jpg',
+  'pic01.webp', 'profile-illustration.svg', 'promo-illustration.svg',
+]
 const spritePath = 'mxvi/assets/sprite.svg'
+const demoSpritePath = `${examplesPath}/brand-sprite.svg`
 
 function tableIds(markdown) {
   return markdown.split('\n').filter(line => line.startsWith('| `'))
@@ -86,12 +90,19 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
   await t.test('catalog links and previews resolve under the Pages base', async () => {
     const index = await readFile(path.join(publicRoot, 'markdown/catalog/index.md'), 'utf8')
     assert.ok(renderer.render(index).includes(`href="${base}${spritePath}"`))
-    assert.deepEqual((await readdir(path.join(publicRoot, examplesPath))).sort(), exampleImages)
-    for (const image of exampleImages) {
-      const file = `${examplesPath}/${image}`
+    assert.deepEqual((await readdir(path.join(publicRoot, examplesPath))).sort(), exampleFiles)
+    for (const name of exampleFiles) {
+      const file = `${examplesPath}/${name}`
       assert.ok(html.includes(`href="${base}${file}"`), `Missing notice link: ${file}`)
       assert.deepEqual(await readFile(path.join(publicRoot, file)), await readFile(path.join(root, file)))
     }
+    const demoSprite = await readFile(path.join(publicRoot, demoSpritePath), 'utf8')
+    const demoSymbols = [...demoSprite.matchAll(/<symbol\s+id="([^"]+)"/g)].map(match => match[1]).sort()
+    assert.deepEqual(demoSymbols, [
+      'anthropic-wordmark', 'aws', 'claude', 'claude-code', 'cloudflare-cloud',
+      'github', 'github-wordmark', 'htb', 'linkedin', 'nestjs', 'node', 'react',
+      'typescript', 'x', 'youtube',
+    ])
 
     const previewSource = await readFile(path.join(docsSource, '.vitepress/mx-preview.ts'), 'utf8')
     const { outputText } = ts.transpileModule(previewSource, {
@@ -110,16 +121,19 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
           assert.ok(url.startsWith(base), `${file}: ${url}`)
           const [asset, id] = url.slice(base.length).split('#')
           await readFile(path.join(publicRoot, asset))
-          if (asset === spritePath) {
-            assert.ok(symbols.includes(id), `${file}: unknown symbol ${id}`)
+          if (asset === demoSpritePath) {
+            assert.ok(demoSymbols.includes(id), `${file}: unknown demo symbol ${id}`)
             previewSymbols.add(id)
+          } else if (asset === spritePath) {
+            assert.ok(symbols.includes(id), `${file}: unknown symbol ${id}`)
+          } else if (asset.startsWith(`${examplesPath}/`)) {
+            previewImages.add(path.basename(asset))
           }
-          if (asset.startsWith(`${examplesPath}/`)) previewImages.add(path.basename(asset))
         }
       }
     }
-    assert.ok(previewSymbols.has('icon-repository'))
-    assert.deepEqual([...previewImages].sort(), exampleImages)
+    assert.deepEqual([...previewSymbols].sort(), demoSymbols)
+    assert.deepEqual([...previewImages].sort(), ['article-cover.svg', 'entry-01.webp', 'moises-hero.jpg', 'pic01.webp'])
   })
 
   for (const platform of ['', '-web', '-desktop', '-mobile', '-terminal']) {

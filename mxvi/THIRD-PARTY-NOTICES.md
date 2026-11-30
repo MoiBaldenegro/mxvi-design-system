@@ -33,9 +33,11 @@ las condiciones de uso de las marcas se aplican por separado.
 El [inventario del issue #8](https://github.com/MoiBaldenegro/mxvi-design-system/blob/69740e1f16e2fd762cae724b46be82c3620029d0/mxvi/THIRD-PARTY-NOTICES.md)
 registra los trazados, las marcas identificadas y sus políticas. Esa evidencia
 no establecía una autorización de redistribución para estas variantes. Se
-retiraron del sprite publicado y los ejemplos migraron así:
+retiraron del sprite del paquete. Las demos web recuperan los logotipos que
+utilizaban en un sprite separado en `assets/examples/brand-sprite.svg`,
+disponible en Pages. Las equivalencias genéricas del paquete son:
 
-| IDs anteriores | Recurso actual en el catálogo |
+| IDs anteriores | Recurso genérico en el paquete |
 | --- | --- |
 | `react`, `node`, `typescript` | `icon-code`, `icon-network` e `icon-file`, respectivamente. |
 | `htb`, `aws`, `cloudflare-cloud`, `nestjs` | `icon-shield`, `icon-server`, `icon-layers` e `icon-module`, respectivamente. |

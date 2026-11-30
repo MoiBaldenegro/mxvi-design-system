@@ -140,17 +140,21 @@ documenta las fuentes, los símbolos de `mxvi/assets/sprite.svg`, sus
 atribuciones, licencias y equivalencias para los símbolos retirados. Cada ZIP incluye el
 inventario en `mxvi/THIRD-PARTY-NOTICES.md`.
 
-Las tres ilustraciones son SVG originales de MXVI. Sus archivos fuente están
-en `mxvi/assets/examples/` y se redistribuyen bajo el aviso MIT de MXVI. Las
-variantes anteriores (`entry-01.webp`, `moises-hero.jpg` y `pic01.webp`) se
-retiraron porque su autoría y permiso de redistribución no se pudieron
-comprobar. Los recursos siguientes se sirven en Pages:
+Las demos recuperan las imágenes y los logotipos del catálogo anterior a #9.
+El [inventario histórico](https://github.com/MoiBaldenegro/mxvi-design-system/blob/69740e1f16e2fd762cae724b46be82c3620029d0/mxvi/THIRD-PARTY-NOTICES.md)
+registra la procedencia y las condiciones conocidas de los logotipos. Las
+marcas y las imágenes recuperadas conservan los términos de sus titulares.
+Los recursos siguientes se sirven en Pages:
 
 | Recurso | Procedencia y términos |
 | --- | --- |
+| [brand-sprite.svg](/mxvi/assets/examples/brand-sprite.svg) | Logotipos históricos de las demos de marcas y enlaces sociales. Consulta el inventario histórico para las atribuciones. |
+| [entry-01.webp](/mxvi/assets/examples/entry-01.webp) | Portada y miniatura históricas del artículo. |
+| [moises-hero.jpg](/mxvi/assets/examples/moises-hero.jpg) | Retrato de Moisés Baldenegro. |
+| [pic01.webp](/mxvi/assets/examples/pic01.webp) | Imagen histórica de las tarjetas promocionales. |
 | [article-cover.svg](/mxvi/assets/examples/article-cover.svg) | Portada y miniatura de artículo, en formato 16:9. Arte original de MXVI bajo MIT. |
 | [profile-illustration.svg](/mxvi/assets/examples/profile-illustration.svg) | Ilustración cuadrada de un perfil genérico. Arte original de MXVI bajo MIT. |
 | [promo-illustration.svg](/mxvi/assets/examples/promo-illustration.svg) | Ilustración cuadrada para las tarjetas promocionales. Arte original de MXVI bajo MIT. |
 | `assets/inter-*.woff2` | Subconjuntos de [Inter](https://github.com/rsms/inter) que distribuye el [tema predeterminado de VitePress](https://vitepress.dev/guide/extending-default-theme#using-different-fonts), bajo [SIL OFL 1.1](https://moibaldenegro.github.io/mxvi-design-system/licenses/Inter-OFL.txt). |
 
-Los archivos de imagen de ejemplo e Inter se distribuyen únicamente con el sitio de documentación.
+Los recursos de `mxvi/assets/examples/` e Inter se distribuyen únicamente con el sitio de documentación.

@@ -1,11 +1,13 @@
-# Handoff del issue #12
+# Handoff del issue #13
 
-El selector de lenguajes de las vistas previas del catálogo web muestra un contorno interior de 2 px con `--color-accent` en la etiqueta del radio con `:focus-visible`. El desplazamiento de −4 px reutiliza el patrón de foco de MXVI para contenedores con recorte y deja el subrayado de selección separado del contorno.
+Se recuperaron las tres imágenes originales y los 15 símbolos de marca que usaban 11 páginas del catálogo web antes de #9. Se compararon las imágenes byte a byte y las definiciones SVG con la revisión histórica. Los originales se sirven desde `mxvi/assets/examples/`, con un sprite de marca para las demos. Los cinco ZIP conservan el sprite del paquete y excluyen los recursos de ejemplo. La guía enlaza el inventario histórico de procedencia.
 
-La regresión de Botones se ejecuta en Chromium con el renderizador y el cliente de grupos de VitePress, los estilos locales y un marcador para la vista previa. Verifica Tab, el traslado del foco a React y su panel con `export function Example`, la salida con Tab y el retorno a HTML con clic. Antes del cambio de CSS, la prueba falló al comprobar el contorno.
+Las demos reutilizan los botones, enlaces sociales, tarjetas, Hero Bento, perfil, artículo, promociones y pie de página del catálogo. Conservan los estilos adaptables y los tokens existentes, entre ellos `--color-surface`, `--color-border` y `--gap-card`. Los logotipos decorativos mantienen `aria-hidden` y el retrato conserva texto alternativo.
 
-Terminaron con código 0 `npm run test:catalog:browser` (10 pruebas), `npm run test:trace:browser` (4), `npm run docs:check` (40 documentos), `npm test` (24) y `npm run typecheck`. Para Chromium se usó `PLAYWRIGHT_BROWSERS_PATH=0` con el instalador existente. La regresión usa una página aislada del catálogo.
+Pasaron `npm test` (24 pruebas), `test:catalog:browser` (11), `test:trace:browser` (4), `docs:check` (40 documentos), `typecheck` y `git diff --check`. La nueva cobertura verifica las rutas con la base de Pages, las imágenes decodificadas, los logotipos renderizados y la exclusión de los recursos en los ZIP.
+
+`npm run build` completó la preparación y reprodujo el fallo conocido del ejecutor Windows con Node.js 26.13.0. VitePress con Node.js 22.23.5 y la base de Pages también falló con `Cannot read directory "../../../..": Acceso denegado` al cargar `docs/.vitepress/config.mts`.
 
 ## Siguiente paso
 
-La fábrica puede publicar los cambios del issue #12. El contraste de compilación de VitePress en Windows estándar y Ubuntu sigue en el plan de #7.
+La fábrica puede publicar los cambios del issue #13 y la compilación prevista en el workflow de Pages validará el sitio completo en Ubuntu.

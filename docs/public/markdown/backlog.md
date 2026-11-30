@@ -1,22 +1,24 @@
 # Backlog de MXVI Design System
 
-Revisión del issue #7 del 29 de noviembre de 2026. La primera revisión se hizo sobre `a0f8af3` y se retomó sobre `c39a01c` tras la autorización del titular para usar una licencia permisiva. Los issues #5 y #6 corrigieron la CLI de tokens en Windows y documentaron el [alcance del MVP](./vision.md).
+Revisión del issue #11 del 29 de noviembre de 2026 sobre `25cbef6`, con el [alcance y checklist del MVP](./vision.md) como referencia. El README cubre instalación, arranque y pruebas. El repositorio ya dispone de un proyecto ejecutable y suites automatizadas.
 
 ## Preparación para producción
 
-La revisión deja `productionReady: false`. Los entregables del MVP están presentes y el README explica cómo instalar, ejecutar y probar. Quedan pendientes la validación de la compilación local y la resolución de los avisos de dependencias. El issue #8 incorporó los avisos al paquete web y a los cinco ZIP.
+La revisión deja `productionReady: false`. Los entregables del MVP están presentes. Siguen pendientes la compilación local estándar en el ejecutor Windows, el foco visible del selector de lenguaje del catálogo y los avisos de la cadena de desarrollo.
 
 | Área | Resultado |
 | --- | --- |
-| Instalación y pruebas | La primera revisión pasó `npm ci` en Windows con Node.js 26.13.0 y npm 11.20.0. Al retomar el issue pasaron `npm test` (11 pruebas), `docs:check` (40 documentos), `typecheck` y la traza en Chromium a 1440, 390 y 320 px. |
-| Catálogo e implementación web | En [Pages](https://moibaldenegro.github.io/mxvi-design-system/) Chromium encontró «Botones» mediante la búsqueda, abrió el ejemplo, verificó `.mx-button` y su hoja `mxvi/mxvi.css` en el iframe y activó la pestaña React. `tokens:check` y `site:check` confirmaron 67 tokens y 40 archivos. Una ruta local ausente recibió `ENOENT` y código 1. |
-| Plataformas y Terminal | Las cuatro guías y la vista previa del monitor se comprobaron en Chromium. `status --json` funcionó desde el repositorio y el ZIP Terminal publicado. En una TTY de 80 × 24 con soporte VT, la secuencia de flecha abajo seleccionó Memoria y `q` restauró la pantalla alternativa y el modo de entrada. |
-| Contexto y distribución | Pages respondió HTTP 200 para `/vision`, el Markdown crudo, los seis archivos `llms*.txt`, las instrucciones de agente, los recursos web y los cinco ZIP bajo `/mxvi-design-system/`. Se comprobaron la integridad y las entradas requeridas en los ZIP locales y publicados. |
-| Compilación y arranque locales | `npm run build` generó los recursos estáticos y salió con código 1 con Node.js 26.13.0 y 22.23.5 en el ejecutor Windows. El diagnóstico fue `Cannot read directory "../../../..": Acceso denegado`, seguido de `Could not resolve` para `docs/.vitepress/config.mts`. En la revisión anterior `dev` y `preview` fallaron con el mismo diagnóstico bajo Node.js 26. Queda pendiente contrastar con Windows estándar y con una compilación nueva en Ubuntu con Node.js 22. WSL y Docker devolvieron acceso denegado en la primera revisión. |
-| Auditoría de dependencias | `npm audit --json` registró 1 hallazgo alto y 9 moderados en la cadena de desarrollo. `npm audit --omit=dev --json` devolvió cero. El sitio se distribuye como archivos estáticos. |
-| Licencia y distribución | El paquete web y los cinco ZIP incluyen el aviso MIT de MXVI, la licencia SIL OFL 1.1 de Geist y el inventario del sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) indica dónde consultar los avisos y documenta la procedencia de las ilustraciones de reemplazo. |
+| Instalación y pruebas | En Windows, `npm ci` pasó con Node.js 26.13.0 y npm 11.20.0. `npm test` pasó las 24 pruebas con Node.js 22.23.5 y 26.13.0. Pasaron `docs:check` (40 documentos), `typecheck` y las suites Chromium de traza (4 pruebas) y catálogo (9 pruebas). |
+| Catálogo e implementación web | En [Pages](https://moibaldenegro.github.io/mxvi-design-system/), Chromium buscó «Botones», abrió el resultado y verificó `.mx-button` y la carga de `mxvi/mxvi.css` en el iframe. React se activa mediante clic y flecha derecha. El foco de teclado carece de indicador visible. `tokens:check` y `site:check` confirmaron 67 tokens y 40 archivos. La prueba con una hoja ausente devolvió `ENOENT` y código 1. |
+| Plataformas y Terminal | Pages sirvió las cuatro guías y ambas vistas previas de Terminal. `node terminal/mxvi.mjs status --json` devolvió métricas desde el repositorio. El issue #7 verificó `status --json` desde el ZIP publicado y que `watch` responde a flecha abajo y restaura la TTY al salir con `q` en 80 × 24. Esta revisión cubrió el selector con flujos simulados y su demo en Chromium. |
+| Contexto y distribución | Pages respondió HTTP 200 para `/vision`, `/markdown/vision.md`, los seis archivos `llms*.txt`, las instrucciones de agente, las demos añadidas en #10, los recursos web y los cinco ZIP bajo `/mxvi-design-system/`. La suite comprobó integridad y entradas de los ZIP recién generados. |
+| Compilación y arranque locales | El fallo registrado en #4, #7 y #10 se repitió con Node.js 22.23.5 y la base de Pages en el ejecutor Windows. `npm run build` completó la preparación y salió con código 1. Los comandos `dev` y `preview` de VitePress también salieron con código 1 tras la preparación. El error fue `Cannot read directory "../../../..": Acceso denegado`, seguido de `Could not resolve` para `docs/.vitepress/config.mts`. Sigue pendiente el contraste en Windows estándar y en una compilación nueva en Ubuntu. |
+| Auditoría de dependencias | El informe del gestor de paquetes registró 1 hallazgo alto y 9 moderados en la cadena de desarrollo, con las mismas cadenas ya planificadas. La auditoría de dependencias de producción devolvió cero. El sitio se distribuye como archivos estáticos. |
+| Licencia y distribución | Los avisos MIT y SIL OFL 1.1 de Geist y el inventario de terceros publicados en Pages y en cada ZIP coinciden con los archivos fuente. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) indica dónde consultarlos y documenta los recursos de las demos web. |
 
 ## Trabajo propuesto en orden
+
+La compilación y las tres cadenas de dependencias conservan el alcance planificado en #7. El único issue nuevo de esta revisión es el foco de teclado del catálogo.
 
 ### 1. Restablecer la compilación y el arranque local en Windows
 
@@ -33,13 +35,13 @@ La revisión deja `productionReady: false`. Los entregables del MVP están prese
 - Actualizar la cadena a versiones compatibles con las correcciones y comprobar que `npm audit --json` deja de señalar Vite y esbuild. Si la combinación compatible sigue pendiente, documentar el bloqueo técnico y verificar una mitigación concreta para el entorno de desarrollo.
 - Pasar `npm test`, `npm run typecheck` y `npm run build`. Verificar búsqueda local, pestañas del catálogo y estilos del iframe en la vista previa con la ruta base de Pages.
 
-### 3. Incluir los avisos de licencia en los artefactos de distribución
+### 3. Mostrar el foco de teclado en el selector de lenguaje del catálogo
 
-**p1 · chore · constructor · implementado en #8.** El issue #7 añadió `LICENSE` al repositorio. `docs:prepare` genera cinco ZIP y publica el paquete web con los avisos aplicables.
+**p2 · bug · constructor · detectado en #11.** En el [ejemplo de botones publicado](https://moibaldenegro.github.io/mxvi-design-system/catalog/atoms/buttons), el selector de lenguaje cambia a React con flecha derecha. El radio enfocado tiene opacidad cero y la etiqueta no adquiere un indicador de foco. Sin ratón cuesta localizar dónde quedó el foco al recorrer la página.
 
-- Generar los cinco ZIP con una copia idéntica del `LICENSE` raíz y conservar `mxvi/fonts/LICENSE.txt` junto a Geist. Publicar el aviso MIT en `/mxvi/LICENSE` y enlazarlo desde la guía de instalación.
-- Documentar la procedencia y los términos comprobables de los recursos de terceros publicados, incluidos los símbolos del sprite. Identificar explícitamente los recursos cuya procedencia o permiso siga sin comprobarse. Incluir la información de los recursos empaquetados en los cinco ZIP.
-- Ejecutar `npm run docs:prepare` y `npm run docs:check`. Comparar el aviso publicado y el de cada ZIP con el archivo raíz, comprobar que cada ZIP conserva la licencia de fuentes y confirmar que la guía enlaza al aviso publicado bajo la base de Pages.
+- En Chromium, al entrar al grupo de lenguajes de «Botones» con Tab, la etiqueta enfocada muestra el contorno de 2 px de [`--color-accent`](./foundations/accessibility.md#focus). El indicador permanece visible mientras las flechas mueven el foco y se distingue visualmente del estado seleccionado.
+- Flecha derecha activa React y muestra `export function Example`. Tab sale del grupo y el clic sobre HTML vuelve a mostrar el ejemplo HTML.
+- Incorporar una comprobación de regresión de navegador que compruebe foco visible y cambio de panel, y ejecutar `npm run docs:check` y la comprobación añadida en Chromium.
 
 ### 4. Actualizar la cadena de Archiver que genera los ZIP
 
@@ -54,3 +56,9 @@ La revisión deja `productionReady: false`. Los entregables del MVP están prese
 
 - Actualizar vue-tsc a una versión compatible con el stack del sitio y comprobar que `npm audit --json` deja de señalar esa cadena.
 - Ejecutar `npm run typecheck` y `npm test` con Node.js 22.
+
+## Trabajo completado
+
+- #5 corrigió el código de salida de `tokens:check` en Windows. #6 documentó el MVP y su checklist.
+- #8 incorporó los avisos MIT y de terceros a Pages y a los cinco ZIP. #9 sustituyó los recursos pendientes de autorización y documentó los avisos correspondientes.
+- #10 añadió el comparador de imágenes, el explorador, la fila CLI y el selector TUI de tokens.

@@ -143,6 +143,46 @@ test('el selector de lenguaje de Botones muestra el foco y cambia de panel', { t
   }
 })
 
+test('las imágenes y los logotipos originales se renderizan en las demos', { timeout: 30_000 }, async () => {
+  const examples = [
+    'atoms/media', 'molecules/brand-tile', 'molecules/navigation',
+    'organisms/hero-bento', 'organisms/promo',
+  ]
+  const previews = await Promise.all(examples.map(async name => {
+    const markdown = await readFile(new URL(`../docs/catalog/${name}.md`, import.meta.url), 'utf8')
+    return [...transformPreviews(markdown, base).matchAll(/<MxPreview code="([^"]+)"/g)]
+      .map(([, code]) => Buffer.from(code, 'base64').toString('utf8')).join('\n')
+  }))
+  const browser = await chromium.launch({ timeout: 10_000 })
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+    await servePublishedFiles(page, 'mxvi/**')
+    await page.route(origin + '/', route => route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      body: `<!doctype html><link rel="stylesheet" href="${base}mxvi/mxvi.css"><body>${previews.join('\n')}`,
+    }))
+    await page.goto(origin + '/', { timeout: 10_000 })
+    const photos = await page.locator('img[src*="/examples/"]').evaluateAll(async images => {
+      await Promise.all(images.map(img => {
+        img.loading = 'eager'
+        return img.decode()
+      }))
+      return images.map(img => new URL(img.src).pathname.split('/').pop())
+    })
+    assert.deepEqual([...new Set(photos)].sort(), ['entry-01.webp', 'moises-hero.jpg', 'pic01.webp'])
+    const logos = page.locator('use[href*="brand-sprite.svg#"]')
+    assert.ok((await logos.count()) > 0)
+    const emptyLogos = await logos.evaluateAll(uses =>
+      uses.filter(use => {
+        const { width, height } = use.getBBox()
+        return width === 0 || height === 0
+      }).map(use => use.getAttribute('href')))
+    assert.deepEqual(emptyLogos, [])
+  } finally {
+    await browser.close()
+  }
+})
+
 test('comparador de imágenes: teclado, toque y lectura estática', { timeout: 30_000 }, t =>
   checkCatalog(t, 'molecules/image-compare', async (page, width, enabled) => {
     const range = page.getByRole('slider', { name: 'Proporción en monocromo' })
