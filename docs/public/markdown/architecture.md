@@ -6,13 +6,14 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 
 | Ruta | Responsabilidad |
 | --- | --- |
+| `docs/vision.md`, `docs/architecture.md`, `docs/backlog.md` | Alcance y checklist del MVP, descripción técnica y registro de verificación y trabajo pendiente. |
 | `docs/index.md`, `docs/catalog/` | Entrada del producto, ADN visual, instalación, catálogo y plantillas. El HTML con clases `mx-*` es el ejemplo canónico. |
 | `docs/brand/`, `docs/foundations/`, `docs/components/`, `docs/guidelines/` | Identidad, tokens documentados, contratos de componentes y reglas de composición. |
 | `docs/platforms/`, `docs/implementation/`, `docs/ai/` | Guías Web, Escritorio, Móvil y Terminal, integración y consumo de contexto. |
 | `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.ts` transforma bloques `html preview` en ejemplos con pestañas de frameworks. `theme/MxPreview.vue` presenta el HTML en un iframe con la hoja MXVI. |
 | `mxvi/` | `tokens.css`, fuentes y activos, `base.css`, hojas de átomos, moléculas y organismos, extensiones como la traza, y `mxvi.js` para interacciones opcionales. |
 | `terminal/` | `mxvi.mjs` expone `status` y `watch`. `monitor.mjs` toma métricas mediante `node:os` y compone las celdas. `theme.mjs` resuelve perfiles ANSI y `preview.mjs` genera la demostración HTML a partir del mismo renderizador. |
-| `scripts/`, `tests/` | Generación de artefactos, comprobaciones de documentación y sincronización, pruebas de Terminal y de la traza de ejecución. |
+| `scripts/`, `tests/` | Generación de artefactos, comprobaciones de documentación y sincronización, y pruebas de Terminal, traza de ejecución y CLI de tokens. |
 | `docs/public/`, `docs/.vitepress/dist/` | Recursos estáticos de entrada y salida de producción, respectivamente. Los SVG de marca de `docs/public/brand/` alimentan los paquetes descargables. |
 | `.github/workflows/` | Publicación a GitHub Pages desde `main` y comprobación independiente de sincronización con el sitio de referencia. Ambos workflows usan Node.js 22. |
 
@@ -37,12 +38,14 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 
 | Comando | Qué comprueba o genera |
 | --- | --- |
-| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI y cálculos de la traza. |
+| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI, cálculos de la traza y códigos de salida de la CLI de tokens con hojas locales. |
 | `npm run docs:check` | Presencia y contenido de los documentos obligatorios. |
 | `npm run typecheck` | Tipado del sitio con `vue-tsc`. |
 | `npx playwright install chromium` | Instala Chromium para la suite de navegador si falta. |
 | `npm run test:trace:browser` | Usa el CSS publicado en `docs/public/mxvi/` y mide la traza en Chromium a 1440, 390 y 320 px. También comprueba contenido e interacción. Si cambió el CSS fuente, ejecuta `npm run docs:prepare` primero. |
-| `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas contra los archivos públicos del sitio de referencia. Consulta el [backlog](./backlog.md) para la incidencia del primer comando en Windows. |
+| `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas del núcleo contra los archivos públicos del sitio de referencia. Ambos requieren red en su invocación por defecto. |
 | `npm run build` y `npm run preview` | Generación del sitio estático y servicio local de la compilación. |
+
+Para reproducir la ruta base del workflow de Pages, define `GITHUB_ACTIONS=true` y `GITHUB_REPOSITORY=MoiBaldenegro/mxvi-design-system` antes de compilar y mantenlas al iniciar `preview`. Usa la ruta `/mxvi-design-system/` para comprobar la portada y sus recursos. El [checklist de salida](./vision.md) detalla las verificaciones y el [backlog](./backlog.md) registra el diagnóstico de VitePress en el ejecutor Windows.
 
 El [README](https://github.com/MoiBaldenegro/mxvi-design-system#readme) reúne requisitos, instalación, arranque, pruebas y publicación.

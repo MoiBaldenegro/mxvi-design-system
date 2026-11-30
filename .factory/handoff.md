@@ -1,10 +1,10 @@
-# Handoff del issue #6
+# Handoff del issue #7
 
-- `docs/vision.md` documenta tres audiencias, seis entregables verificables, el checklist de salida y las decisiones pendientes. El README enlaza la visión y distingue el sistema MXVI v1.1 de la versión del paquete privado de documentación. MCP y RAG siguen como opciones futuras.
-- `docs:check` exige `vision.md`. Se regeneraron el Markdown público, el índice, el consolidado y el ZIP completo. Se verificó el contenido de los cinco ZIP y se ejecutó el monitor extraído del ZIP Terminal. Los cuatro ZIP de plataforma conservaron sus bytes originales porque sus contenidos equivalentes solo variaban en metadatos o saltos de línea.
-- Pasaron `npm ci`, `npm test` (11 pruebas), `docs:check` (40 documentos), `typecheck`, la suite Chromium y las comprobaciones de tokens y hojas del sitio de referencia. La ruta ausente de `tokens:check` produjo `ENOENT` y código 1. VitePress renderizó la visión por separado y se comprobaron los destinos de sus enlaces Markdown.
-- `npm run build` generó los artefactos y reprodujo el fallo registrado en #4: `Cannot read directory "../../../..": Acceso denegado` y `Could not resolve` para `docs/.vitepress/config.mts`. En este entorno quedaron pendientes el arranque y la vista previa del sitio completo, además de la validación posterior al despliegue.
+- Revisé los seis entregables de `docs/vision.md` sobre `main` en `a0f8af3`. Actualicé `docs/architecture.md` y `docs/backlog.md`, y regeneré las copias Markdown, el consolidado y el ZIP completo. Verifiqué que los cuatro ZIP de plataforma conservan contenidos equivalentes y restauré sus bytes originales.
+- Pasaron la instalación, las 11 pruebas de Node, los 40 documentos obligatorios, el tipado, la traza en Chromium y la sincronización con la referencia visual. En Pages comprobé la búsqueda, la pestaña React, los estilos del iframe, las cuatro guías y los archivos del checklist, incluidos los cinco ZIP. Verifiqué la CLI del ZIP Terminal y la selección con flecha y la salida con `q` en una TTY de 80 × 24.
+- `build`, `dev` y `preview` tropezaron en el ejecutor Windows al resolver `docs/.vitepress/config.mts`. El diagnóstico exacto está en el backlog. La comprobación pública de Pages pasó y queda pendiente una compilación nueva de contraste en Ubuntu con Node.js 22. La auditoría halló un aviso alto y nueve moderados en dependencias de desarrollo, con cero para `--omit=dev`.
+- `.factory/outbox/result.json` deja `productionReady: false`, registra cuatro tareas de constructor y solicita al titular la licencia general autorizada para el repositorio y sus activos. El README establece esa decisión como requisito de distribución pública.
 
 ## Siguiente paso
 
-La fábrica puede publicar el issue #6. Comprueba después el build estándar de Pages en Ubuntu con Node.js 22 y verifica `/vision` y los recursos de la tabla en la URL desplegada. La revisión de preparación para producción y la decisión sobre la licencia general siguen abiertas.
+Ejecutar la primera tarea de constructor con Node.js 22 para distinguir el fallo de permisos del ejecutor de un fallo del proyecto. El titular puede definir en paralelo la licencia y qué activos cubre. Volver a evaluar la salida cuando se cierren las comprobaciones técnicas y esté documentada la licencia.

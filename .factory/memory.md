@@ -12,3 +12,6 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 - 2026-11-29 — El issue #4 dejó arquitectura y backlog. A falta de `docs/vision.md`, usó README y portada como evidencia del alcance del producto y dejó pendiente la declaración de producción.
 - 2026-11-29 — El issue #5 corrigió el falso positivo de `tokens:check` con `pathToFileURL(process.argv[1])`. Las pruebas de subproceso usan hojas locales y corren en `npm test` y en la matriz Windows/Linux de `tokens-sync.yml`.
 - 2026-11-29 — El issue #6 define el MVP y su checklist en `docs/vision.md`. MXVI v1.1 identifica el sistema de diseño, mientras `package.json` versiona el proyecto privado de documentación. `docs:check` exige la visión y `docs:prepare` la incorpora al índice, al consolidado, al Markdown crudo y al ZIP completo.
+
+- 2026-11-29 — El issue #7 verificó el sitio Pages, el catálogo y los cinco ZIP publicados. El fallo de carga de VitePress se reprodujo en Windows con Node.js 26 también para dev y preview. Usa Node.js 22 para el contraste con el workflow de Pages.
+- 2026-11-29 — La auditoría del issue #7 halló avisos en Vite/esbuild, Archiver y vue-tsc. El lockfile fija VitePress 1.6.4 y Vite 5.4.21. La auditoría con `--omit=dev` devolvió cero y el despliegue sirve archivos estáticos.
