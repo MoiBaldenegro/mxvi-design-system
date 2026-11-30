@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
-import { cp, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { buffer } from 'node:stream/consumers'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import crc32 from 'crc-32'
+import ts from 'typescript'
 import { createMarkdownRenderer } from 'vitepress'
 import yauzl from 'yauzl'
 
@@ -18,6 +19,14 @@ const legalFiles = {
   'mxvi/THIRD-PARTY-NOTICES.md': 'mxvi/THIRD-PARTY-NOTICES.md',
   'mxvi/assets/licenses/Heroicons-MIT.txt': 'mxvi/assets/licenses/Heroicons-MIT.txt',
   'mxvi/assets/licenses/SVGL-MIT.txt': 'mxvi/assets/licenses/SVGL-MIT.txt',
+}
+const examplesPath = 'mxvi/assets/examples'
+const exampleImages = ['article-cover.svg', 'profile-illustration.svg', 'promo-illustration.svg']
+const spritePath = 'mxvi/assets/sprite.svg'
+
+function tableIds(markdown) {
+  return markdown.split('\n').filter(line => line.startsWith('| `'))
+    .flatMap(line => [...line.split('|')[1].matchAll(/`([^`]+)`/g)].map(match => match[1]))
 }
 
 test('docs:prepare distributes intact ZIPs and publishes the applicable notices', async t => {
@@ -48,12 +57,17 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
     expected.set(published, bytes)
   }
 
-  const sprite = await readFile(path.join(publicRoot, 'mxvi/assets/sprite.svg'), 'utf8')
+  const spriteBytes = await readFile(path.join(root, spritePath))
+  assert.deepEqual(await readFile(path.join(publicRoot, spritePath)), spriteBytes)
+  expected.set(spritePath, spriteBytes)
+  const sprite = spriteBytes.toString()
   const notices = expected.get('mxvi/THIRD-PARTY-NOTICES.md').toString()
+  const [inventory, retired] = notices.split('### Variantes retiradas')
   const symbols = [...sprite.matchAll(/<symbol\s+id="([^"]+)"/g)].map(match => match[1])
-  const documented = notices.split('\n').filter(line => line.startsWith('| `'))
-    .flatMap(line => [...line.split('|')[1].matchAll(/`([^`]+)`/g)].map(match => match[1]))
-  assert.deepEqual(documented.sort(), symbols.sort(), 'sprite symbol inventory')
+  assert.equal(new Set(symbols).size, symbols.length, 'unique symbol IDs')
+  assert.deepEqual(tableIds(inventory).sort(), symbols.sort(), 'sprite symbol inventory')
+  assert.ok(tableIds(retired).length > 0, 'retirement inventory')
+  for (const id of tableIds(retired)) assert.ok(!symbols.includes(id), `Retired symbol: ${id}`)
 
   const base = '/mxvi-design-system/'
   const renderer = await createMarkdownRenderer(docsSource, {}, base)
@@ -61,6 +75,45 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
   const html = renderer.render(guide, { cleanUrls: true })
   assert.ok(html.includes(`href="https://moibaldenegro.github.io${base}mxvi/LICENSE"`))
   assert.ok(html.includes(`href="https://moibaldenegro.github.io${base}mxvi/THIRD-PARTY-NOTICES.md"`))
+
+  await t.test('catalog links and previews resolve under the Pages base', async () => {
+    const index = await readFile(path.join(publicRoot, 'markdown/catalog/index.md'), 'utf8')
+    assert.ok(renderer.render(index).includes(`href="${base}${spritePath}"`))
+    assert.deepEqual((await readdir(path.join(publicRoot, examplesPath))).sort(), exampleImages)
+    for (const image of exampleImages) {
+      const file = `${examplesPath}/${image}`
+      assert.ok(html.includes(`href="${base}${file}"`), `Missing notice link: ${file}`)
+      assert.deepEqual(await readFile(path.join(publicRoot, file)), await readFile(path.join(root, file)))
+    }
+
+    const previewSource = await readFile(path.join(docsSource, '.vitepress/mx-preview.ts'), 'utf8')
+    const { outputText } = ts.transpileModule(previewSource, {
+      compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+    })
+    const { transformPreviews } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`)
+    const catalog = path.join(publicRoot, 'markdown/catalog')
+    const previewImages = new Set()
+    const previewSymbols = new Set()
+    for (const file of await readdir(catalog, { recursive: true })) {
+      if (!file.endsWith('.md')) continue
+      const source = await readFile(path.join(catalog, file), 'utf8')
+      for (const [, code] of transformPreviews(source, base).matchAll(/<MxPreview code="([^"]+)"/g)) {
+        const preview = Buffer.from(code, 'base64').toString('utf8')
+        for (const [, url] of preview.matchAll(/(?:href|src)="([^"]*\/mxvi\/assets\/[^"]+)"/g)) {
+          assert.ok(url.startsWith(base), `${file}: ${url}`)
+          const [asset, id] = url.slice(base.length).split('#')
+          await readFile(path.join(publicRoot, asset))
+          if (asset === spritePath) {
+            assert.ok(symbols.includes(id), `${file}: unknown symbol ${id}`)
+            previewSymbols.add(id)
+          }
+          if (asset.startsWith(`${examplesPath}/`)) previewImages.add(path.basename(asset))
+        }
+      }
+    }
+    assert.ok(previewSymbols.has('icon-repository'))
+    assert.deepEqual([...previewImages].sort(), exampleImages)
+  })
 
   for (const platform of ['', '-web', '-desktop', '-mobile', '-terminal']) {
     const folder = `mxvi-design-system${platform}`
@@ -77,12 +130,13 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
           const content = await buffer(await zip.openReadStreamPromise(entry))
           assert.equal(crc32.buf(content) >>> 0, entry.crc32, entry.fileName)
           const relative = entry.fileName.slice(folder.length + 1)
+          assert.ok(!relative.startsWith(`${examplesPath}/`), entry.fileName)
           if (remaining.has(relative)) {
             assert.deepEqual(content, remaining.get(relative), entry.fileName)
             remaining.delete(relative)
           }
         }
-        assert.deepEqual([...remaining.keys()], [], 'Missing notices')
+        assert.deepEqual([...remaining.keys()], [], 'Missing sprite or notices')
       } finally {
         zip.close()
       }

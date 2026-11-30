@@ -40,10 +40,10 @@ la barra inferior.
     <nav class="mx-footer__column" aria-label="Conecta">
       <p class="mx-label">Conecta</p>
       <ul class="mx-link-list">
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#github"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#linkedin"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#youtube"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#x"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-video"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+        <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-message"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
       </ul>
     </nav>
   </div>
@@ -120,10 +120,10 @@ Logo de 96px, frase, ubicación con punto de acento y acción principal.
 <nav class="mx-footer__column" aria-label="Conecta" style="max-width:280px">
   <p class="mx-label">Conecta</p>
   <ul class="mx-link-list">
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#github"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#linkedin"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#youtube"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
-    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#x"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-repository"/></svg>GitHub<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-people"/></svg>LinkedIn<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-video"/></svg>YouTube<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
+    <li><a class="mx-link mx-link--subtle mx-social-link" href="#" rel="me noopener"><svg class="mx-social-link__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-message"/></svg>X<span class="mx-visually-hidden"> (sitio externo)</span></a></li>
   </ul>
 </nav>
 ```

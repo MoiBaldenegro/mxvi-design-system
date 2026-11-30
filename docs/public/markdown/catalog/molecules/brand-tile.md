@@ -13,7 +13,8 @@ solas o dentro de la cuadrícula.
 
 Color de fondo de la marca, título pequeño en mayúsculas y el logo **gigante,
 rotado y recortado** saliendo por la esquina inferior derecha. Si tiene enlace,
-toda la tarjeta es clicable y aparece una flecha ↗ al pasar el mouse.
+toda la tarjeta es clicable y aparece una flecha ↗ al pasar el mouse. Los ejemplos
+usan iconos genéricos donde se retiraron variantes de marca.
 
 ```html preview wide
 <div class="mx-card-grid">
@@ -24,11 +25,11 @@ toda la tarjeta es clicable y aparece una flecha ↗ al pasar el mouse.
   </article>
   <article class="mx-brand-tile" data-brand="react">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">React</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 569 512"><use href="/mxvi/assets/sprite.svg#react"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-code"/></svg></div>
   </article>
   <article class="mx-brand-tile" data-brand="typescript">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">TypeScript</p></header>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 256 256"><use href="/mxvi/assets/sprite.svg#typescript"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-file"/></svg></div>
   </article>
 </div>
 ```
@@ -37,12 +38,12 @@ toda la tarjeta es clicable y aparece una flecha ↗ al pasar el mouse.
 
 Contenido en lugar de logo (por ejemplo, estadísticas): clase
 `.mx-brand-tile--rich` con un cuerpo `.mx-brand-tile__body` y la lista
-`.mx-tile-stats`. El logo queda de fondo al 16 % de opacidad.
+`.mx-tile-stats`. El ícono queda de fondo al 16 % de opacidad.
 
 ```html preview
 <article class="mx-brand-tile mx-brand-tile--rich" data-brand="htb" style="max-width:520px;min-height:240px">
   <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Hack The Box</p></header>
-  <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 791.27002"><use href="/mxvi/assets/sprite.svg#htb"/></svg></div>
+  <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-shield"/></svg></div>
   <div class="mx-brand-tile__body">
     <div class="mx-tile-stats">
       <ul class="mx-tile-stats__list">
@@ -63,7 +64,7 @@ Contenido en lugar de logo (por ejemplo, estadísticas): clase
 
 ### Acentos
 
-Ícono pequeño en la esquina (`.mx-brand-tile__corner`) y logo de fondo tenue
+Ícono pequeño en la esquina (`.mx-brand-tile__corner`) y gráfico de fondo tenue
 anclado al borde inferior (`.mx-brand-tile__backdrop`, tamaños `sm`, `md` o
 `lg` con `data-size`).
 
@@ -71,14 +72,14 @@ anclado al borde inferior (`.mx-brand-tile__backdrop`, tamaños `sm`, `md` o
 <div class="mx-card-grid">
   <article class="mx-brand-tile" data-brand="claude-code">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">Claude Code</p></header>
-    <div class="mx-brand-tile__backdrop" data-size="md"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#anthropic-wordmark"/></svg></div>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#claude-code"/></svg></div>
-    <div class="mx-brand-tile__corner"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#claude"/></svg></div>
+    <div class="mx-brand-tile__backdrop" data-size="md"><svg aria-hidden="true" focusable="false" viewBox="0 0 96 24"><use href="/mxvi/assets/sprite.svg#icon-panels"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-terminal"/></svg></div>
+    <div class="mx-brand-tile__corner"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-spark"/></svg></div>
   </article>
   <article class="mx-brand-tile" data-brand="github">
     <header class="mx-brand-tile__header"><p class="mx-brand-tile__title">GitHub</p></header>
-    <div class="mx-brand-tile__backdrop" data-size="lg"><svg aria-hidden="true" focusable="false"><use href="/mxvi/assets/sprite.svg#github-wordmark"/></svg></div>
-    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 1024 1024"><use href="/mxvi/assets/sprite.svg#github"/></svg></div>
+    <div class="mx-brand-tile__backdrop" data-size="lg"><svg aria-hidden="true" focusable="false" viewBox="0 0 96 24"><use href="/mxvi/assets/sprite.svg#icon-panels"/></svg></div>
+    <div class="mx-brand-tile__icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="/mxvi/assets/sprite.svg#icon-repository"/></svg></div>
     <a class="mx-brand-tile__link" href="#"><span class="mx-visually-hidden">GitHub</span><span class="mx-brand-tile__arrow" aria-hidden="true">↗</span></a>
   </article>
 </div>
@@ -141,12 +142,12 @@ agrégalo como `--color-marca-<nombre>`.
 
 ## Tarjeta de perfil
 
-Foto que se desvanece hacia el fondo, handle cian, nombre en Geist Pixel y
+Imagen que se desvanece hacia el fondo, handle cian, nombre en Geist Pixel y
 descripción.
 
 ```html preview
 <section class="mx-profile-card" style="max-width:480px">
-  <div class="mx-profile-card__image"><img src="/mxvi/assets/examples/moises-hero.jpg" alt="Moisés Baldenegro Melendez" width="952" height="960"></div>
+  <div class="mx-profile-card__image"><img src="/mxvi/assets/examples/profile-illustration.svg" alt="Ilustración de perfil de ejemplo" width="960" height="960"></div>
   <div class="mx-profile-card__content">
     <span class="mx-handle">@moibaldenegro <span class="mx-verified"><span aria-hidden="true">✓</span><span class="mx-visually-hidden">Verificado</span></span></span>
     <h1 class="mx-profile-card__name">Moisés Baldenegro Melendez</h1>
@@ -160,7 +161,7 @@ descripción.
 | Parte | Valor |
 |---|---|
 | Contenedor | `#101018`, borde 1px blanco 8 %, sombra `0 25px 80px rgba(0,0,0,.35)`; alto mínimo 560px |
-| Foto | proporción real de la imagen (atributos `width`/`height`) arriba; banda 16:9 entre 769 y 1200px y cuadrada en móvil; máscara de opaca al 50 % a transparente al 92 % |
+| Imagen | proporción real de la imagen (atributos `width`/`height`) arriba; banda 16:9 entre 769 y 1200px y cuadrada en móvil; máscara de opaca al 50 % a transparente al 92 % |
 | Contenido | abajo y centrado, padding 28px 28px 18px |
 | Handle | [`.mx-handle`](/catalog/atoms/tags), 10px sobre el nombre |
 | Nombre | Geist Pixel `min(2.4rem, 6.8cqi)` (escala con el ancho de la tarjeta), interlineado 1, `letter-spacing: -1px` |

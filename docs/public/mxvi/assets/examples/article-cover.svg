@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="atmosphere" cx="74%" cy="24%" r="78%">
+      <stop stop-color="#3C1F44"/>
+      <stop offset="55%" stop-color="#150A18"/>
+      <stop offset="100%" stop-color="#070716"/>
+    </radialGradient>
+    <pattern id="grain" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r=".5" fill="#fff" opacity=".03"/>
+    </pattern>
+  </defs>
+  <path fill="url(#atmosphere)" d="M0 0h1280v720H0z"/>
+  <path fill="url(#grain)" d="M0 0h1280v720H0z"/>
+  <g fill="#101018" stroke="#fff" stroke-opacity=".15" stroke-width="2">
+    <path d="M220 180h560v360H220z"/>
+    <path d="M808 180h252v166H808zM808 374h252v166H808z"/>
+  </g>
+  <g fill="none" stroke="#b8b8c5" stroke-width="7">
+    <path d="m396 306-70 54 70 54m208-108 70 54-70 54"/>
+    <path d="M882 234h104m-104 58h68m-68 136h68m-68 58h104" opacity=".55"/>
+  </g>
+  <path d="m528 280-56 160" fill="none" stroke="#B37AC2" stroke-width="7"/>
+</svg>

@@ -22,7 +22,7 @@ arriba.
       <a class="mx-button mx-button--cta" href="#">Ver en YouTube</a>
       <a class="mx-button mx-button--cta-outline" href="#">Sobre mí</a>
     </div>
-    <img class="mx-promo-tile__image" src="/mxvi/assets/examples/pic01.webp" alt="Video sobre Rust en el kernel de Linux" width="1920" height="1920" loading="lazy">
+    <img class="mx-promo-tile__image" src="/mxvi/assets/examples/promo-illustration.svg" alt="" width="960" height="960" loading="lazy">
   </article>
   <article class="mx-promo-tile" data-tone="mfinance">
     <h3 class="mx-promo-tile__title">MFinance</h3>
@@ -31,7 +31,7 @@ arriba.
       <a class="mx-button mx-button--cta" href="#">Ver el código</a>
       <a class="mx-button mx-button--cta-outline" href="#">Más proyectos</a>
     </div>
-    <img class="mx-promo-tile__image" src="/mxvi/assets/examples/pic01.webp" alt="Captura de MFinance" width="1920" height="1920" loading="lazy">
+    <img class="mx-promo-tile__image" src="/mxvi/assets/examples/promo-illustration.svg" alt="" width="960" height="960" loading="lazy">
   </article>
 </section>
 ```

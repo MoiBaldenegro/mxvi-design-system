@@ -23,7 +23,7 @@ title: Logo, imágenes y divisor
 ## Imagen 16:9 y 4:3
 
 ```html preview
-<img class="mx-media" src="/mxvi/assets/examples/entry-01.webp" alt="" width="1376" height="768" style="max-width:520px">
+<img class="mx-media" src="/mxvi/assets/examples/article-cover.svg" alt="" width="1280" height="720" style="max-width:520px">
 ```
 
 <div class="mx-spec">
@@ -39,16 +39,16 @@ title: Logo, imágenes y divisor
 ## Miniatura
 
 ```html preview
-<img class="mx-thumb" src="/mxvi/assets/examples/entry-01.webp" alt="" width="112" height="63">
+<img class="mx-thumb" src="/mxvi/assets/examples/article-cover.svg" alt="" width="112" height="63">
 ```
 
 ## Foto enmarcada
 
-Foto cuadrada con un marco de acento separado de la imagen y resplandor.
+Imagen cuadrada con un marco de acento separado de la imagen y resplandor.
 
 ```html preview
 <div style="width:220px;padding:14px;box-shadow:0 0 70px var(--color-glow)">
-  <img class="mx-photo" src="/mxvi/assets/examples/moises-hero.jpg" alt="Retrato de Moisés Baldenegro" width="952" height="960">
+  <img class="mx-photo" src="/mxvi/assets/examples/profile-illustration.svg" alt="Ilustración de perfil de ejemplo" width="960" height="960">
 </div>
 ```
 

@@ -96,8 +96,8 @@ Páginas completas armadas con los organismos:
 | [`/mxvi/base.css`](/mxvi/base.css) | Reset y estilos globales de página. |
 | [`/mxvi/mxvi.js`](/mxvi/mxvi.js) | Comportamientos opcionales: menú móvil, limpiar búsqueda, copiar código. |
 | `/mxvi/fonts/` | Geist, Geist Mono y Geist Pixel (licencia SIL OFL 1.1). |
-| [`/mxvi/assets/sprite.svg`](/mxvi/assets/sprite.svg) | Íconos y logos de marca usados por las tarjetas y las redes sociales. |
+| [`/mxvi/assets/sprite.svg`](/mxvi/assets/sprite.svg) | Íconos genéricos, letras de MXVI y logotipos con licencia documentada. |
 | [`/mxvi/assets/logo.svg`](/mxvi/assets/logo.svg) | Logo oficial MXVI. |
 
-Los paquetes descargables de cada plataforma incluyen la carpeta `mxvi/`
-completa.
+Los paquetes descargables de cada plataforma incluyen la carpeta `mxvi/`. Las
+ilustraciones de ejemplo se sirven en el sitio de documentación.
