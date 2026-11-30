@@ -1,17 +1,10 @@
-# Handoff
+# Handoff del issue #4
 
-## Issue #3
-
-- Se sustituyó el ejemplo de la traza del catálogo por cinco jobs reales de GitLab CI #3129833058. Cuatro se solapan y el dominio de la muestra dura 566.121 s. El ejemplo conserva los nombres originales y presenta los estados en texto.
-- El script `scripts/trace-ci-example.mjs` reproduce el HTML desde `tests/fixtures/gitlab-ci-jobs.json` y permite volver a descargar los registros públicos con `--refresh`.
-- El eje y las filas de escritorio comparten columnas de ancho independiente del texto de duración. En web compacta, cada barra queda debajo de su nombre y duración. Se regeneraron el bundle CSS, los Markdown, los recursos para agentes y los ZIP.
-
-## Validación
-
-- Pasaron `npm test`, `npm run docs:check`, `npm run typecheck`, `npm run tokens:check`, `npm run site:check` y `git diff --check`.
-- `npm run test:trace:browser` pasó a 1440, 390 y 320 px con Chromium. Midió los intervalos y la alineación con el eje, comprobó los textos y abrió y cerró los detalles con teclado. También se probó la vista previa del catálogo compilado en esos tamaños.
-- El comando directo `npm run build` encontró el error de permisos de esbuild al acceder a una carpeta antecesora en Windows. La compilación con la base de Pages pasó mediante `subst` temporal y la API de VitePress, configurando `config.vite.resolve.preserveSymlinks = true` en `onAfterConfigResolve`. Se retiró el mapeo al terminar.
+- Se documentaron componentes, stack, carpetas, generación, publicación y comandos en `docs/architecture.md`. `docs/backlog.md` registra el estado y dos propuestas para la fábrica. `docs/vision.md` no existe, por lo que la revisión se basó en el README y la portada. Se completó la planificación y `productionReady` quedó en `false`.
+- Pasaron `npm test` (7 pruebas), `docs:check`, `typecheck`, `site:check` (40 hojas) y `test:trace:browser` a 1440, 390 y 320 px. `node terminal/mxvi.mjs status --json` devolvió métricas. Se usó `npm.cmd` por la política de PowerShell.
+- `tokens:check` dio código 0 con una ruta inexistente. Al invocar directamente las funciones de comparación del módulo, los 67 tokens del sitio coincidieron con los locales. El paso `vitepress build docs` falló en el ejecutor Windows con `Cannot read directory "../../../..": Acceso denegado` al resolver la configuración. El issue #3 había registrado una compilación exitosa con `subst` temporal y `preserveSymlinks`.
+- El README deja pendiente la licencia general del repositorio y los activos. El titular debe decidirla antes de declarar resuelta la distribución descrita en el README.
 
 ## Siguiente paso
 
-La fábrica puede ejecutar la suite y publicar los cambios del issue #3.
+La fábrica puede encolar primero la corrección de `tokens:check` en Windows con pruebas de CLI sin red. Después puede encolar `docs/vision.md` con el alcance vigente y los criterios de salida. Ambas propuestas están en `.factory/outbox/result.json`.
