@@ -34,11 +34,12 @@ Detén `dev` y `preview` con `Ctrl+C` al terminar cada comprobación. Con `previ
 - [ ] Revisa el [registro del issue #4](./backlog.md). Para el falso positivo de `tokens:check` corregido en #5, ejecuta `npm run tokens:check -- .factory/__missing-site-tokens__.css` con esa ruta ausente. Debe imprimir un diagnóstico y salir con código distinto de 0. La suite comprueba también hojas locales compatibles e incompatibles.
 - [ ] Repite la compilación estándar. El issue #4 registró en Windows `Cannot read directory "../../../..": Acceso denegado` al resolver `docs/.vitepress/config.mts`. Si reaparece, registra el entorno y el diagnóstico. Contrasta el resultado con la compilación estándar de Pages en Ubuntu con Node.js 22.
 - [ ] Registra los resultados de la tabla y los errores pendientes con pasos de reproducción e impacto. Comprueba los artefactos en la URL publicada cuando el workflow de Pages haya terminado.
+- [ ] Comprueba que el ZIP completo y los cuatro ZIP de plataforma incluyen el aviso MIT del repositorio y la licencia SIL OFL 1.1 de las fuentes. Verifica que el CSS reutilizable publicado tiene acceso al aviso MIT y a las indicaciones sobre material de terceros.
 
 ## Límites y decisiones pendientes
 
 - La distribución actual se basa en archivos estáticos y descarga directa. [MCP y RAG](./ai/mcp-rag.md) son opciones futuras. El MVP funciona sin base de datos, API propia ni almacén vectorial alojado.
 - El entregable web es CSS reutilizable con JavaScript opcional y ejemplos de integración. Escritorio y Móvil entregan guías para trasladar el sistema a sus tecnologías. Terminal añade una implementación de referencia en Node.js. La distribución de bibliotecas nativas y paquetes por framework queda fuera de este alcance.
 - Las reglas marcadas **Propuesta** siguen pendientes de validación en productos reales. La portada y las [guías de plataforma](./platforms/index.md) conservan ese estado.
-- El titular aún debe decidir la licencia general del repositorio y sus activos según el README. Las fuentes Geist incluyen su licencia SIL OFL 1.1.
+- El material original de MXVI se distribuye bajo MIT. Las fuentes Geist incluyen su licencia SIL OFL 1.1. Los recursos de terceros se rigen por los derechos y términos de sus titulares. Consulta la [sección de licencia del README](https://github.com/MoiBaldenegro/mxvi-design-system#license).
 - La declaración de preparación para producción queda pendiente de revisar los resultados del checklist, las incidencias y las decisiones abiertas.

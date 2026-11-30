@@ -25,6 +25,8 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 
 Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catálogo guían los cambios visuales. La sincronización verifica los tokens y el manifiesto de las hojas del núcleo del sitio de referencia. Los archivos generados se actualizan desde sus fuentes, incluidos los cambios de Markdown en el directorio `docs/`.
 
+El archivo `LICENSE` en la raíz contiene el aviso MIT del material original de MXVI. El generador copia `mxvi/fonts/LICENSE.txt` al sitio y a los cinco ZIP junto con las fuentes Geist. La incorporación del aviso MIT y de los términos aplicables a los recursos de terceros en los artefactos se detalla en el [backlog](./backlog.md).
+
 ## Desarrollo y pruebas
 
 Desde la raíz del repositorio se requiere Git, Node.js 20 o posterior y npm 10 o posterior. PowerShell con ejecución de scripts deshabilitada permite usar `npm.cmd`.

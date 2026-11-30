@@ -117,4 +117,7 @@ The [MVP scope and release checklist](docs/vision.md) lists the deliverables, ho
 
 ## License
 
-Choose and add a license before distributing this repository or its assets publicly.
+MXVI's original code, documentation, and assets are available under the [MIT License](LICENSE).
+
+- The bundled Geist fonts are distributed under the [SIL Open Font License 1.1](mxvi/fonts/LICENSE.txt).
+- Third-party material, including third-party logos in `mxvi/assets/sprite.svg`, remains subject to the applicable rights and terms of its owners. The MIT grant covers rights held by MXVI's copyright holder.
