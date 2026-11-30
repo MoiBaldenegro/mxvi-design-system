@@ -596,6 +596,8 @@ mxvi/
 ├── extensions/       ← hojas optativas incluidas en mxvi.css
 ├── fonts.css         ← @font-face de Geist
 ├── mxvi.js           ← comportamientos opcionales
+├── LICENSE           ← aviso MIT de MXVI
+├── THIRD-PARTY-NOTICES.md
 ├── fonts/            ← Geist, Geist Mono, Geist Pixel (OFL 1.1)
 └── assets/           ← logo.svg, sprite.svg
 ```
@@ -684,6 +686,29 @@ Fuentes: usa los archivos de `mxvi/fonts/` (Geist, Geist Mono y Geist Pixel
 Circle) registrándolos en la plataforma correspondiente.
 
 La lista completa de tokens está en [Tokens CSS](/implementation/css-tokens).
+
+## Licencias y procedencia
+
+El material original de MXVI se distribuye con el [aviso MIT publicado](https://moibaldenegro.github.io/mxvi-design-system/mxvi/LICENSE).
+El ZIP completo y los cuatro de plataforma incluyen el mismo aviso en
+`mxvi/LICENSE`. Conserva también `mxvi/fonts/LICENSE.txt` al redistribuir
+Geist, Geist Mono o Geist Pixel de [Vercel](https://vercel.com/font) bajo SIL OFL 1.1.
+
+El [inventario del paquete web](https://moibaldenegro.github.io/mxvi-design-system/mxvi/THIRD-PARTY-NOTICES.md)
+documenta las fuentes, los símbolos de `mxvi/assets/sprite.svg`, sus
+atribuciones y los permisos que siguen sin comprobarse. Cada ZIP incluye el
+inventario en `mxvi/THIRD-PARTY-NOTICES.md`.
+
+Los archivos siguientes se sirven en Pages:
+
+| Recurso | Procedencia y términos |
+| --- | --- |
+| `mxvi/assets/examples/entry-01.webp` | Miniatura del catálogo. Autoría, fuente original y permiso de redistribución pendientes de confirmar. |
+| `mxvi/assets/examples/moises-hero.jpg` | Retrato de Moisés Baldenegro. Autoría fotográfica, fuente original y permiso de redistribución pendientes de confirmar. |
+| `mxvi/assets/examples/pic01.webp` | Imagen de ejemplo de las tarjetas promocionales. Autoría, fuente original y permiso de redistribución pendientes de confirmar. |
+| `assets/inter-*.woff2` | Subconjuntos de [Inter](https://github.com/rsms/inter) que distribuye el [tema predeterminado de VitePress](https://vitepress.dev/guide/extending-default-theme#using-different-fonts), bajo [SIL OFL 1.1](https://moibaldenegro.github.io/mxvi-design-system/licenses/Inter-OFL.txt). |
+
+Los archivos de imagen de ejemplo e Inter se distribuyen únicamente con el sitio de documentación.
 
 
 

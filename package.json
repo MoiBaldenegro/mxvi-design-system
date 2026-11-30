@@ -5,7 +5,7 @@
   "description": "Human- and AI-readable documentation platform for the MXVI Design System.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/terminal.test.mjs tests/execution-trace.test.mjs tests/tokens-sync.test.mjs",
+    "test": "node --test tests/terminal.test.mjs tests/execution-trace.test.mjs tests/tokens-sync.test.mjs tests/docs-distribution.test.mjs",
     "test:trace:browser": "node --test tests/execution-trace.browser.mjs",
     "docs:prepare": "node scripts/prepare-docs.mjs",
     "dev": "npm run docs:prepare && vitepress dev docs",
@@ -19,10 +19,12 @@
   "devDependencies": {
     "@types/node": "^22.13.4",
     "archiver": "^7.0.1",
+    "crc-32": "^1.2.2",
     "playwright": "^1.65.1",
     "typescript": "^5.7.3",
     "vitepress": "^1.6.3",
     "vue": "^3.5.13",
-    "vue-tsc": "^2.2.0"
+    "vue-tsc": "^2.2.0",
+    "yauzl": "^3.4.0"
   }
 }

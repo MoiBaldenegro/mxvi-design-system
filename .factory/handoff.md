@@ -1,11 +1,10 @@
-# Handoff del issue #7
+# Handoff del issue #8
 
-- Retomé la revisión sobre `main` en `c39a01c`. Apliqué la autorización del titular mediante el `LICENSE` raíz bajo MIT, con el alcance en el README y en `docs/vision.md`. Las fuentes Geist conservan SIL OFL 1.1. La autorización cubre los derechos del titular, y el README indica que el material de terceros se rige por sus términos aplicables.
-- Actualicé arquitectura y backlog. Regeneré las copias Markdown, el contexto completo y el ZIP completo. Los cinco ZIP pasaron la verificación de integridad y contienen el aviso OFL. Los cuatro de plataforma conservaron sus bytes originales tras comprobar que sus entradas y contenidos seguían siendo iguales.
-- Pasaron las 11 pruebas de Node en 26.13.0 y 22.23.5, `docs:check`, `typecheck`, la traza en Chromium y la sincronización de los 67 tokens y 40 archivos del sitio de referencia. Pages respondió HTTP 200 para la portada, la visión, los recursos consultados y los cinco ZIP.
-- `npm run build` salió con código 1 también bajo Node.js 22.23.5 con la base de Pages. VitePress informa `Cannot read directory "../../../..": Acceso denegado` y `Could not resolve` para `docs/.vitepress/config.mts`. No hubo una compilación nueva en Ubuntu. `npm audit --json` volvió a registrar un hallazgo alto y nueve moderados en el árbol de desarrollo, con cero bajo `--omit=dev`.
-- `.factory/outbox/result.json` deja `productionReady: false` y propone la tarea nueva de distribución. Las otras cuatro tareas siguen en el backlog de la primera revisión de #7.
+- `npm run docs:prepare` copia el `LICENSE` raíz byte por byte a `docs/public/mxvi/LICENSE`. El generador incluye esa copia, el aviso OFL de Geist y el inventario de terceros en el ZIP completo y en los cuatro de plataforma bajo `mxvi/`. Se regeneraron los cinco ZIP y las copias de la guía.
+- La guía enlaza al archivo MIT con la base de Pages. El inventario cubre los 36 símbolos del sprite y registra las referencias comprobadas y los permisos pendientes. La guía registra las tres imágenes de ejemplo y publica el aviso OFL de Inter para el sitio.
+- En Windows con Node.js 26.13.0, `docs:prepare`, `docs:check`, `typecheck` y `npm test` terminaron con código 0 (17 pruebas). La prueba nueva genera los artefactos en un directorio aislado y valida el CRC de cada entrada, los bytes de los avisos, el inventario y los enlaces renderizados. Python `zipfile` verificó de forma independiente los cinco ZIP de `docs/public/downloads/`.
+- La compilación directa de VitePress con la base de Pages reprodujo el error del issue #7 al resolver `docs/.vitepress/config.mts` (`Cannot read directory "../../../..": Acceso denegado`). La publicación remota queda a cargo de la fábrica.
 
 ## Siguiente paso
 
-Ejecutar la primera tarea existente del backlog con Node.js 22 en Windows estándar y Ubuntu. En paralelo, copiar el aviso MIT desde la raíz al paquete web y a los cinco ZIP mediante `docs:prepare`, y verificar la procedencia y los términos aplicables a los recursos de terceros publicados. Repetir el checklist de salida al cerrar las tareas pendientes.
+Tras el despliegue, descargar `/mxvi-design-system/mxvi/LICENSE` y los cinco ZIP de Pages y repetir la comparación con el archivo raíz. Confirmar el origen y el permiso de los recursos marcados como pendientes antes de declarar preparación para producción.

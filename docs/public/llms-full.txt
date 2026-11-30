@@ -262,7 +262,7 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 
 Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catálogo guían los cambios visuales. La sincronización verifica los tokens y el manifiesto de las hojas del núcleo del sitio de referencia. Los archivos generados se actualizan desde sus fuentes, incluidos los cambios de Markdown en el directorio `docs/`.
 
-El archivo `LICENSE` en la raíz contiene el aviso MIT del material original de MXVI. El generador copia `mxvi/fonts/LICENSE.txt` al sitio y a los cinco ZIP junto con las fuentes Geist. La incorporación del aviso MIT y de los términos aplicables a los recursos de terceros en los artefactos se detalla en el [backlog](./backlog.md).
+El generador copia el aviso MIT de la raíz a `mxvi/LICENSE` en el sitio y en los cinco ZIP. Cada paquete incluye `mxvi/fonts/LICENSE.txt` junto a las fuentes Geist y `mxvi/THIRD-PARTY-NOTICES.md` junto al sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) también documenta las imágenes de ejemplo y la fuente Inter del sitio.
 
 ## Desarrollo y pruebas
 
@@ -277,7 +277,7 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 
 | Comando | Qué comprueba o genera |
 | --- | --- |
-| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI, cálculos de la traza y códigos de salida de la CLI de tokens con hojas locales. |
+| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI, cálculos de la traza, CLI de tokens e integridad y avisos de los cinco ZIP recién generados. |
 | `npm run docs:check` | Presencia y contenido de los documentos obligatorios. |
 | `npm run typecheck` | Tipado del sitio con `vue-tsc`. |
 | `npx playwright install chromium` | Instala Chromium para la suite de navegador si falta. |
@@ -301,7 +301,7 @@ Revisión del issue #7 del 29 de noviembre de 2026. La primera revisión se hizo
 
 ## Preparación para producción
 
-La revisión deja `productionReady: false`. Los entregables del MVP están presentes y el README explica cómo instalar, ejecutar y probar. Quedan pendientes la validación de la compilación local, la resolución de los avisos de dependencias y la incorporación del aviso de licencia en la distribución.
+La revisión deja `productionReady: false`. Los entregables del MVP están presentes y el README explica cómo instalar, ejecutar y probar. Quedan pendientes la validación de la compilación local y la resolución de los avisos de dependencias. El issue #8 incorporó los avisos al paquete web y a los cinco ZIP.
 
 | Área | Resultado |
 | --- | --- |
@@ -311,7 +311,7 @@ La revisión deja `productionReady: false`. Los entregables del MVP están prese
 | Contexto y distribución | Pages respondió HTTP 200 para `/vision`, el Markdown crudo, los seis archivos `llms*.txt`, las instrucciones de agente, los recursos web y los cinco ZIP bajo `/mxvi-design-system/`. Se comprobaron la integridad y las entradas requeridas en los ZIP locales y publicados. |
 | Compilación y arranque locales | `npm run build` generó los recursos estáticos y salió con código 1 con Node.js 26.13.0 y 22.23.5 en el ejecutor Windows. El diagnóstico fue `Cannot read directory "../../../..": Acceso denegado`, seguido de `Could not resolve` para `docs/.vitepress/config.mts`. En la revisión anterior `dev` y `preview` fallaron con el mismo diagnóstico bajo Node.js 26. Queda pendiente contrastar con Windows estándar y con una compilación nueva en Ubuntu con Node.js 22. WSL y Docker devolvieron acceso denegado en la primera revisión. |
 | Auditoría de dependencias | `npm audit --json` registró 1 hallazgo alto y 9 moderados en la cadena de desarrollo. `npm audit --omit=dev --json` devolvió cero. El sitio se distribuye como archivos estáticos. |
-| Licencia y distribución | El titular autorizó una licencia permisiva y el repositorio incorpora MIT para el material original de MXVI. Los cinco ZIP incluyen la licencia SIL OFL 1.1 de Geist y carecen del aviso MIT. El sprite distribuido contiene símbolos de terceros y necesita documentación de procedencia y de los términos aplicables. |
+| Licencia y distribución | El paquete web y los cinco ZIP incluyen el aviso MIT de MXVI, la licencia SIL OFL 1.1 de Geist y el inventario del sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) indica dónde consultar los avisos y qué recursos siguen pendientes de verificar. |
 
 ## Trabajo propuesto en orden
 
@@ -332,7 +332,7 @@ La revisión deja `productionReady: false`. Los entregables del MVP están prese
 
 ### 3. Incluir los avisos de licencia en los artefactos de distribución
 
-**p1 · chore · constructor.** El issue #7 añadió `LICENSE` al repositorio. `docs:prepare` genera cinco ZIP y publica el paquete web. Los artefactos necesitan llevar los avisos aplicables para poder reutilizarse por separado.
+**p1 · chore · constructor · implementado en #8.** El issue #7 añadió `LICENSE` al repositorio. `docs:prepare` genera cinco ZIP y publica el paquete web con los avisos aplicables.
 
 - Generar los cinco ZIP con una copia idéntica del `LICENSE` raíz y conservar `mxvi/fonts/LICENSE.txt` junto a Geist. Publicar el aviso MIT en `/mxvi/LICENSE` y enlazarlo desde la guía de instalación.
 - Documentar la procedencia y los términos comprobables de los recursos de terceros publicados, incluidos los símbolos del sprite. Identificar explícitamente los recursos cuya procedencia o permiso siga sin comprobarse. Incluir la información de los recursos empaquetados en los cinco ZIP.
@@ -1138,6 +1138,8 @@ mxvi/
 ├── extensions/       ← hojas optativas incluidas en mxvi.css
 ├── fonts.css         ← @font-face de Geist
 ├── mxvi.js           ← comportamientos opcionales
+├── LICENSE           ← aviso MIT de MXVI
+├── THIRD-PARTY-NOTICES.md
 ├── fonts/            ← Geist, Geist Mono, Geist Pixel (OFL 1.1)
 └── assets/           ← logo.svg, sprite.svg
 ```
@@ -1226,6 +1228,29 @@ Fuentes: usa los archivos de `mxvi/fonts/` (Geist, Geist Mono y Geist Pixel
 Circle) registrándolos en la plataforma correspondiente.
 
 La lista completa de tokens está en [Tokens CSS](/implementation/css-tokens).
+
+## Licencias y procedencia
+
+El material original de MXVI se distribuye con el [aviso MIT publicado](https://moibaldenegro.github.io/mxvi-design-system/mxvi/LICENSE).
+El ZIP completo y los cuatro de plataforma incluyen el mismo aviso en
+`mxvi/LICENSE`. Conserva también `mxvi/fonts/LICENSE.txt` al redistribuir
+Geist, Geist Mono o Geist Pixel de [Vercel](https://vercel.com/font) bajo SIL OFL 1.1.
+
+El [inventario del paquete web](https://moibaldenegro.github.io/mxvi-design-system/mxvi/THIRD-PARTY-NOTICES.md)
+documenta las fuentes, los símbolos de `mxvi/assets/sprite.svg`, sus
+atribuciones y los permisos que siguen sin comprobarse. Cada ZIP incluye el
+inventario en `mxvi/THIRD-PARTY-NOTICES.md`.
+
+Los archivos siguientes se sirven en Pages:
+
+| Recurso | Procedencia y términos |
+| --- | --- |
+| `mxvi/assets/examples/entry-01.webp` | Miniatura del catálogo. Autoría, fuente original y permiso de redistribución pendientes de confirmar. |
+| `mxvi/assets/examples/moises-hero.jpg` | Retrato de Moisés Baldenegro. Autoría fotográfica, fuente original y permiso de redistribución pendientes de confirmar. |
+| `mxvi/assets/examples/pic01.webp` | Imagen de ejemplo de las tarjetas promocionales. Autoría, fuente original y permiso de redistribución pendientes de confirmar. |
+| `assets/inter-*.woff2` | Subconjuntos de [Inter](https://github.com/rsms/inter) que distribuye el [tema predeterminado de VitePress](https://vitepress.dev/guide/extending-default-theme#using-different-fonts), bajo [SIL OFL 1.1](https://moibaldenegro.github.io/mxvi-design-system/licenses/Inter-OFL.txt). |
+
+Los archivos de imagen de ejemplo e Inter se distribuyen únicamente con el sitio de documentación.
 
 
 

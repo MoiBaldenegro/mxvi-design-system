@@ -4,7 +4,7 @@ Revisión del issue #7 del 29 de noviembre de 2026. La primera revisión se hizo
 
 ## Preparación para producción
 
-La revisión deja `productionReady: false`. Los entregables del MVP están presentes y el README explica cómo instalar, ejecutar y probar. Quedan pendientes la validación de la compilación local, la resolución de los avisos de dependencias y la incorporación del aviso de licencia en la distribución.
+La revisión deja `productionReady: false`. Los entregables del MVP están presentes y el README explica cómo instalar, ejecutar y probar. Quedan pendientes la validación de la compilación local y la resolución de los avisos de dependencias. El issue #8 incorporó los avisos al paquete web y a los cinco ZIP.
 
 | Área | Resultado |
 | --- | --- |
@@ -14,7 +14,7 @@ La revisión deja `productionReady: false`. Los entregables del MVP están prese
 | Contexto y distribución | Pages respondió HTTP 200 para `/vision`, el Markdown crudo, los seis archivos `llms*.txt`, las instrucciones de agente, los recursos web y los cinco ZIP bajo `/mxvi-design-system/`. Se comprobaron la integridad y las entradas requeridas en los ZIP locales y publicados. |
 | Compilación y arranque locales | `npm run build` generó los recursos estáticos y salió con código 1 con Node.js 26.13.0 y 22.23.5 en el ejecutor Windows. El diagnóstico fue `Cannot read directory "../../../..": Acceso denegado`, seguido de `Could not resolve` para `docs/.vitepress/config.mts`. En la revisión anterior `dev` y `preview` fallaron con el mismo diagnóstico bajo Node.js 26. Queda pendiente contrastar con Windows estándar y con una compilación nueva en Ubuntu con Node.js 22. WSL y Docker devolvieron acceso denegado en la primera revisión. |
 | Auditoría de dependencias | `npm audit --json` registró 1 hallazgo alto y 9 moderados en la cadena de desarrollo. `npm audit --omit=dev --json` devolvió cero. El sitio se distribuye como archivos estáticos. |
-| Licencia y distribución | El titular autorizó una licencia permisiva y el repositorio incorpora MIT para el material original de MXVI. Los cinco ZIP incluyen la licencia SIL OFL 1.1 de Geist y carecen del aviso MIT. El sprite distribuido contiene símbolos de terceros y necesita documentación de procedencia y de los términos aplicables. |
+| Licencia y distribución | El paquete web y los cinco ZIP incluyen el aviso MIT de MXVI, la licencia SIL OFL 1.1 de Geist y el inventario del sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) indica dónde consultar los avisos y qué recursos siguen pendientes de verificar. |
 
 ## Trabajo propuesto en orden
 
@@ -35,7 +35,7 @@ La revisión deja `productionReady: false`. Los entregables del MVP están prese
 
 ### 3. Incluir los avisos de licencia en los artefactos de distribución
 
-**p1 · chore · constructor.** El issue #7 añadió `LICENSE` al repositorio. `docs:prepare` genera cinco ZIP y publica el paquete web. Los artefactos necesitan llevar los avisos aplicables para poder reutilizarse por separado.
+**p1 · chore · constructor · implementado en #8.** El issue #7 añadió `LICENSE` al repositorio. `docs:prepare` genera cinco ZIP y publica el paquete web con los avisos aplicables.
 
 - Generar los cinco ZIP con una copia idéntica del `LICENSE` raíz y conservar `mxvi/fonts/LICENSE.txt` junto a Geist. Publicar el aviso MIT en `/mxvi/LICENSE` y enlazarlo desde la guía de instalación.
 - Documentar la procedencia y los términos comprobables de los recursos de terceros publicados, incluidos los símbolos del sprite. Identificar explícitamente los recursos cuya procedencia o permiso siga sin comprobarse. Incluir la información de los recursos empaquetados en los cinco ZIP.

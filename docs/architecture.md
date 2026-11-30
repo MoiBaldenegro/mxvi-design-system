@@ -25,7 +25,7 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 
 Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catálogo guían los cambios visuales. La sincronización verifica los tokens y el manifiesto de las hojas del núcleo del sitio de referencia. Los archivos generados se actualizan desde sus fuentes, incluidos los cambios de Markdown en el directorio `docs/`.
 
-El archivo `LICENSE` en la raíz contiene el aviso MIT del material original de MXVI. El generador copia `mxvi/fonts/LICENSE.txt` al sitio y a los cinco ZIP junto con las fuentes Geist. La incorporación del aviso MIT y de los términos aplicables a los recursos de terceros en los artefactos se detalla en el [backlog](./backlog.md).
+El generador copia el aviso MIT de la raíz a `mxvi/LICENSE` en el sitio y en los cinco ZIP. Cada paquete incluye `mxvi/fonts/LICENSE.txt` junto a las fuentes Geist y `mxvi/THIRD-PARTY-NOTICES.md` junto al sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) también documenta las imágenes de ejemplo y la fuente Inter del sitio.
 
 ## Desarrollo y pruebas
 
@@ -40,7 +40,7 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 
 | Comando | Qué comprueba o genera |
 | --- | --- |
-| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI, cálculos de la traza y códigos de salida de la CLI de tokens con hojas locales. |
+| `npm test` | Pruebas Node de Terminal, reproducción local de la muestra CI, cálculos de la traza, CLI de tokens e integridad y avisos de los cinco ZIP recién generados. |
 | `npm run docs:check` | Presencia y contenido de los documentos obligatorios. |
 | `npm run typecheck` | Tipado del sitio con `vue-tsc`. |
 | `npx playwright install chromium` | Instala Chromium para la suite de navegador si falta. |

@@ -231,6 +231,7 @@ const mxviSource = path.join(root, 'mxvi')
 const mxviPublic = path.join(publicRoot, 'mxvi')
 await fs.rm(mxviPublic, { recursive: true, force: true })
 await fs.cp(mxviSource, mxviPublic, { recursive: true })
+await fs.copyFile(path.join(root, 'LICENSE'), path.join(mxviPublic, 'LICENSE'))
 const mxviParts = ['fonts.css', 'tokens.css', 'base.css', 'components.css', 'extensions/execution-trace.css']
 
 // components.css is an index of @import rules: inline them so mxvi.css is a
