@@ -4,7 +4,7 @@ Revisión del issue #19 del 2 de diciembre de 2026 sobre `0540069`, según el [a
 
 ## Preparación para producción
 
-El estado sigue en `productionReady: false`. Los entregables del MVP están presentes en el repositorio. Quedan por verificar la compilación estándar y la navegación de Apariencia en Pages. La auditoría registró un nuevo aviso crítico de desarrollo para `cross-spawn`. Se proponen dos acciones nuevas y se mantienen las cuatro ya planificadas en #7.
+El estado sigue en `productionReady: false`. Los entregables del MVP están presentes en el repositorio. Apariencia pasó en Pages sobre el despliegue de #19. Quedan por verificar la compilación estándar local y la primera ejecución del workflow con las comprobaciones de #20. La auditoría registró un aviso crítico de desarrollo para `cross-spawn`.
 
 | Área | Resultado |
 | --- | --- |
@@ -19,11 +19,10 @@ El estado sigue en `productionReady: false`. Los entregables del MVP están pres
 
 ### 1. Publicar y verificar el selector de Apariencia en GitHub Pages
 
-**p1 · bug · constructor · #19.** En la URL publicada, «Botones» y el destino directo de Apariencia devuelven HTTP 200. La navegación de «Botones» carece del enlace «Apariencia» y el HTML no contiene el script de temas global declarado en #18. La suite de Chromium que usa el código fuente local sí pasa.
+**#20 · Verificación del 2 de diciembre de 2026.** La consulta de #19 todavía servía HTML sin el enlace «Apariencia» ni el script global de temas. En #20 se observó primero el artefacto de #18 y luego el de #19. Ambos incluían el enlace y el script. El despliegue de #19 pasó en la ejecución [46949784315](https://github.com/MoiBaldenegro/mxvi-design-system/actions/runs/46949784315). El `Last-Modified` de la respuesta fue `19:17:46 GMT` y el Markdown de arquitectura publicado coincidió con el del commit `027c89bb044c6d5ceaa5a13456842cfd87e16c25`.
 
-- Identificar el SHA que produjo el artefacto de Pages y comprobar si contiene los cambios de #18. Corregir el origen del artefacto o su publicación según el diagnóstico.
-- En la salida del workflow con Node.js 22 y base `/mxvi-design-system/`, verificar en Chromium que desde «Botones» se puede abrir «Apariencia», seleccionar Invertido y volver a «Botones». Tras recargar, `<html>` y los dos iframes deben tener `data-mx-theme="inverted"`.
-- Repetir el recorrido en Pages tras el despliegue autorizado y registrar la URL, el SHA y el resultado.
+- **Chromium pasó en Pages.** Desde «Botones» se abrió «Apariencia», se eligió Invertido y se regresó a «Botones». Tras recargar, el documento y sus dos iframes tenían `data-mx-theme="inverted"`. [Botones en GitHub Pages](https://moibaldenegro.github.io/mxvi-design-system/catalog/atoms/buttons)
+- El workflow de #20 ejecuta el recorrido con Node.js 22 y base `/mxvi-design-system/` antes de subir el artefacto. Después de desplegar, repite la prueba y registra la URL, el SHA servido y el resultado en el resumen. La primera ejecución de estos pasos queda a cargo de la publicación de la fábrica.
 
 ### 2. Actualizar cross-spawn a una versión corregida en el lockfile
 

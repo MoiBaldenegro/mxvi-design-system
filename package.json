@@ -8,6 +8,7 @@
     "test": "node --test tests/terminal.test.mjs tests/execution-trace.test.mjs tests/tokens-sync.test.mjs tests/docs-distribution.test.mjs tests/image-compare.test.mjs tests/file-reader.test.mjs tests/token-picker.test.mjs tests/themes.test.mjs",
     "test:trace:browser": "node --test tests/execution-trace.browser.mjs",
     "test:catalog:browser": "node --test tests/catalog-components.browser.mjs",
+    "test:pages:browser": "node --test tests/pages-appearance.browser.mjs",
     "test:catalog:install-browser": "playwright install chromium --only-shell",
     "docs:prepare": "node scripts/prepare-docs.mjs",
     "dev": "npm run docs:prepare && vitepress dev docs",

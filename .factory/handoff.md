@@ -1,11 +1,13 @@
-# Handoff del issue #19
+# Handoff del issue #20
 
-Actualicé `docs/architecture.md` con el flujo de temas del paquete web, VitePress y los iframes. Actualicé `docs/backlog.md` con la revisión de `0540069` frente a la visión del MVP y conservé los cuatro pendientes de #7. Propuse dos issues `p1` para constructor en `.factory/outbox/result.json`. El resultado es `done` y `productionReady: false`.
+Chromium verificó [Botones en GitHub Pages](https://moibaldenegro.github.io/mxvi-design-system/catalog/atoms/buttons) en cinco corridas consecutivas con Node.js 22.23.5. El recorrido abrió Apariencia, eligió Invertido, volvió a Botones y comprobó `data-mx-theme="inverted"` tras recargar en el documento y sus dos iframes. El HTML devolvió HTTP 200 y `Last-Modified: Wed, 02 Dec 2026 19:17:46 GMT`.
 
-Pasaron `npm ci` aislado, las 27 pruebas de Node en 22.23.5 y 26.13.0, las 18 pruebas de Chromium, `docs:check`, `typecheck`, `tokens:check` y `site:check`. `npm run build` con Node.js 22.23.5 y la base de Pages reprodujo el fallo de permisos al cargar `docs/.vitepress/config.mts`. Docker y WSL devolvieron acceso denegado en este ejecutor. Pages sirvió los recursos del MVP y los cinco ZIP, pero «Botones» no mostró el enlace «Apariencia» y su HTML carecía del script global declarado en #18. La auditoría detectó `cross-spawn@7.0.6` en la cadena de desarrollo de Archiver (GHSA-ghv9-86vm-4v8m). Con `--omit=dev` hubo cero hallazgos.
+El SHA activo fue `027c89bb044c6d5ceaa5a13456842cfd87e16c25`. La [ejecución 46949784315](https://github.com/MoiBaldenegro/mxvi-design-system/actions/runs/46949784315) publicó con éxito y el Markdown servido de arquitectura coincidió con el de ese commit. La primera consulta de esta sesión había devuelto el artefacto de #18, con `Last-Modified` de las 19:14:49 GMT, enlace Apariencia y script global. La observación de #19 es compatible con una consulta anterior a la propagación del despliegue.
+
+El workflow ahora usa Node.js 22 y `npm ci`, ejecuta el nuevo test sobre `dist` antes de subirlo y repite el recorrido en Pages después del despliegue. La prueba comprueba `mxvi-build-sha` contra `GITHUB_SHA` y el workflow registra URL, SHA y resultado en el resumen. El test sobre HTTP local también pasó sirviendo una copia de los archivos del artefacto de #19. El capturador y la copia están en `node_modules/.mxvi-mirror-pages.mjs` y `node_modules/.mxvi-pages-dist`, respectivamente.
+
+Pasaron 27 pruebas de Node, 14 de Chromium del catálogo, cuatro de la traza, `docs:check` y `typecheck`. El build estándar con Node.js 22.23.5 y base de Pages volvió a fallar en el ejecutor restringido de Windows. Esbuild informó `Cannot read directory "../../../..": Acceso denegado` al resolver `docs/.vitepress/config.mts`. La verificación de la nueva compilación y el nuevo metadato en el HTML publicado queda a cargo de la ejecución de la fábrica.
 
 ## Siguiente paso
 
-Identificar en Ubuntu con Node.js 22 el SHA del artefacto de Pages y probar la navegación «Botones → Apariencia → Botones» sobre la compilación. Seleccionar Invertido y verificar tras una recarga que el documento y los dos iframes reflejan la paleta. Resolver en paralelo la resolución de `cross-spawn` en el lockfile. El backlog contiene los criterios de cierre de ambos issues.
-
-Para reproducir el entorno de la revisión en Windows, ejecuta `npm.cmd install --prefix node_modules/.mxvi-node22 --ignore-scripts --no-audit --no-fund node-win-x64@22.23.5` y antepón `node_modules/.mxvi-node22/node_modules/node-win-x64/bin` a `PATH`. Para Chromium, apunta `PLAYWRIGHT_BROWSERS_PATH` a una carpeta bajo `node_modules/` y usa `npm.cmd run test:catalog:install-browser`.
+La fábrica publica los cambios. En esa ejecución, comprobar que el paso previo a la subida está verde y el resumen posterior al despliegue indica `PASS` en Chromium para la URL de Botones y el nuevo SHA.

@@ -28,7 +28,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Check documentation
         run: npm run docs:check
@@ -38,6 +38,12 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      - name: Install Chromium
+        run: npm run test:catalog:install-browser -- --with-deps
+
+      - name: Verify Appearance on the Pages artifact
+        run: npm run test:pages:browser
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -54,3 +60,36 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Checkout browser test
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Install Chromium
+        run: npm run test:catalog:install-browser -- --with-deps
+
+      - name: Verify Appearance on GitHub Pages
+        timeout-minutes: 4
+        env:
+          MXVI_PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        shell: bash
+        run: |
+          result=FAIL
+          for attempt in 1 2 3; do
+            if npm run test:pages:browser; then
+              result=PASS
+              break
+            fi
+            if [[ "$attempt" != 3 ]]; then sleep 15; fi
+          done
+          printf '### Appearance on GitHub Pages\n\n- URL: %s\n- SHA: `%s`\n- Chromium: **%s**\n' \
+            "${MXVI_PAGES_URL%/}/catalog/atoms/buttons" "$GITHUB_SHA" "$result" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$result" == PASS ]]

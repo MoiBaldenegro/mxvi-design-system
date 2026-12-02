@@ -40,3 +40,5 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 
 - 2026-12-02 — En #19, «Botones» publicado en Pages devolvió HTTP 200 con dos iframes y sin enlace «Apariencia» ni el script global de temas de #18. Las pruebas locales de temas sí pasaron. Compara el SHA del artefacto y valida la persistencia de Invertido sobre `dist` antes de repetirla en Pages.
 - 2026-12-02 — #19 detectó GHSA-ghv9-86vm-4v8m en `cross-spawn@7.0.6`, que entra por `foreground-child` en la cadena de Archiver. La actualización puntual a `7.1.0` o superior tiene un alcance propio. El trabajo de Archiver de #7 sigue cubriendo `glob` y `minimatch`.
+
+- 2026-12-02 — #20 verificó en Chromium el recorrido de Invertido en Pages sobre 027c89bb044c6d5ceaa5a13456842cfd87e16c25 (ejecución 46949784315), tras observar que Pages ya servía los cambios de #18. Para nuevas publicaciones, VitePress escribe mxvi-build-sha y el workflow ejecuta test:pages:browser antes y después de publicar. El resumen registra URL, SHA y resultado. La prueba espera el encabezado de Apariencia porque VitePress puede actualizar la URL antes de reemplazar el contenido.

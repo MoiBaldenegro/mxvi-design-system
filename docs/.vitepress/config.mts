@@ -60,6 +60,7 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'MXVI Design System' }],
     ['meta', { property: 'og:description', content: 'One identity. Multiple products. A consistent experience.' }],
+    ['meta', { name: 'mxvi-build-sha', content: process.env.GITHUB_SHA ?? 'local' }],
   ],
   themeConfig: {
     // Official MXVI logo (vectorized from moibaldenegro.com) in its original
