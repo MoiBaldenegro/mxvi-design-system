@@ -1,6 +1,6 @@
 # Arquitectura de MXVI Design System
 
-MXVI distribuye un catálogo visual estático, una implementación web reutilizable y recursos de referencia para personas y agentes. El sitio se genera en VitePress con Vue 3 y TypeScript. La publicación y el monitor Terminal usan módulos de Node.js. Las páginas y los recursos publicados se sirven como archivos estáticos.
+MXVI distribuye un catálogo visual estático, una implementación web reutilizable y recursos de referencia para personas y agentes. VitePress 1.6, Vue 3 y TypeScript convierten el Markdown canónico en un sitio con búsqueda local. Los scripts de Node.js y Archiver preparan las descargas. El monitor Terminal usa Node.js y su biblioteca estándar. GitHub Pages sirve el sitio, el CSS y los archivos descargables.
 
 ## Componentes y estructura
 
@@ -13,7 +13,7 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 | `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.mjs` adapta los bloques `html preview` a la base del sitio y genera pestañas HTML, React, Vue, Svelte, Angular y Astro. `theme/MxPreview.vue` carga MXVI en cada iframe y sincroniza su tema con el documento principal. El tema aplica el foco visible al selector de lenguaje de VitePress. |
 | `mxvi/` | `tokens.css`, fuentes y activos, `base.css` y hojas de átomos, moléculas y organismos. `extensions/` contiene las hojas de la traza, el comparador de imágenes y el explorador de archivos. `mxvi.js` inicializa estas interacciones mediante `MXVI.init`. Las variantes web viven en `themes.css` y `themes.js` ofrece el selector y la API `MXVITheme`. |
 | `terminal/` | `mxvi.mjs` expone `status` y `watch`. `monitor.mjs` toma métricas mediante `node:os` y compone las celdas. `theme.mjs` resuelve perfiles ANSI y `preview.mjs` genera la demostración HTML desde el renderizador del monitor. `tokens.mjs` ofrece listado y selección de tokens del CSS. `token-picker.mjs` comparte el filtro y las celdas con `picker.html`. `picker-session.mjs` gestiona la interacción y la restauración de la TTY. |
-| `scripts/`, `tests/` | Generación de artefactos y comprobaciones de documentación y sincronización. Las pruebas emplean `node:test` y Playwright con Chromium. |
+| `scripts/`, `tests/` | Generación de artefactos y comprobaciones de documentación y sincronización. `node:test` verifica la CLI, la lógica de componentes y la integridad de la distribución. Playwright con Chromium prueba las demos locales y el artefacto de Pages. |
 | `docs/public/`, `docs/.vitepress/dist/` | Recursos estáticos de entrada y salida de producción, respectivamente. Los SVG de marca de `docs/public/brand/` alimentan los paquetes descargables. |
 | `.github/workflows/` | Publicación a GitHub Pages desde `main` y comprobación independiente de sincronización con el sitio de referencia. Ambos workflows usan Node.js 22. |
 
@@ -35,7 +35,7 @@ Para comprobar un ejemplo sin conexión, extrae el ZIP Web, coloca un HTML en la
 
 ## Desarrollo y pruebas
 
-Desde la raíz del repositorio se requiere Git, Node.js 20 o posterior y npm 10 o posterior. PowerShell con ejecución de scripts deshabilitada permite usar `npm.cmd`.
+Desde la raíz del repositorio se requiere Git, Node.js 20 o posterior y npm 10 o posterior. Usa Node.js 22 para reproducir el entorno de Pages. PowerShell con ejecución de scripts deshabilitada permite usar `npm.cmd`.
 
 ```bash
 npm ci
@@ -57,6 +57,8 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 | `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas del núcleo contra los archivos públicos del sitio de referencia. Ambos requieren red en su invocación por defecto. |
 | `npm run build` y `npm run preview` | Generación del sitio estático y servicio local de la compilación. |
 
-Para reproducir el workflow de Pages, usa Node.js 22 y define `GITHUB_ACTIONS=true` y `GITHUB_REPOSITORY=MoiBaldenegro/mxvi-design-system` antes de ejecutar `npm run build`. Instala Chromium con `npm run test:catalog:install-browser` y ejecuta `npm run test:pages:browser`. La prueba abre «Apariencia» desde «Botones», elige Invertido, vuelve a «Botones» y comprueba `data-mx-theme="inverted"` en el documento principal y sus dos vistas previas tras recargar. El [checklist de salida](./vision.md) detalla las comprobaciones generales y el [backlog](./backlog.md) registra el estado de la compilación y la publicación.
+Para reproducir el workflow de Pages, usa Node.js 22 y define `GITHUB_ACTIONS=true` y `GITHUB_REPOSITORY=MoiBaldenegro/mxvi-design-system` antes de ejecutar `npm run build`. Instala Chromium con `npm run test:catalog:install-browser` y ejecuta `npm run test:pages:browser`. La prueba comprueba que Invertido y Pantone 2027 se conservan al navegar de «Apariencia» a «Botones» y recargar el documento y sus dos vistas previas. Para Pantone 2027 también comprueba el fondo Aqua Splash y el esquema claro. `MXVI_PAGES_URL` ejecuta el mismo recorrido sobre un despliegue publicado. Si se define `GITHUB_SHA`, la prueba exige que coincida con el SHA del HTML servido.
+
+VitePress carga la misma configuración en desarrollo, compilación y vista previa. En el ejecutor Windows de la fábrica, los tres modos fallaron al resolver `docs/.vitepress/config.mts` con Node.js 22.23.5. El [backlog](./backlog.md) registra el diagnóstico y el contraste pendiente. Consulta el [checklist de salida](./vision.md) para la verificación completa.
 
 El [README](https://github.com/MoiBaldenegro/mxvi-design-system#readme) reúne requisitos, instalación, arranque, pruebas y publicación.

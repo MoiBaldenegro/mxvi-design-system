@@ -1,11 +1,11 @@
-# Traspaso del issue #21
+# Traspaso del issue #23
 
-El lockfile fija la dependencia transitiva `cross-spawn` en `7.1.0`, con la URL y la integridad publicadas en npm. El rango `^7.0.6` de `foreground-child` admite esa versión.
+Actualicé `docs/architecture.md` y `docs/backlog.md` tras revisar `docs/vision.md`, el README, el código, los workflows y el historial de planificación. El MVP está implementado. `.factory/outbox/result.json` registra `status: done`, `productionReady: false` y `nextIssues: []` porque los cuatro pendientes siguen en el plan de #7.
 
-- En Windows x64 con Node.js 22.23.5 y npm 10.9.11, `npm ci` finalizó con código 0 y `npm ls cross-spawn --all` mostró únicamente `cross-spawn@7.1.0` bajo Archiver.
-- `npm audit --json` ya no contiene GHSA-ghv9-86vm-4v8m. El comando devuelve código 1 por los 10 hallazgos restantes (9 moderados, 1 alto, 0 críticos).
-- `npm test` pasó las 27 pruebas, incluida la generación y comprobación de los cinco ZIP.
+- En Windows x64 con Node.js 22.23.5 y npm 10.9.11 pasaron la instalación limpia aislada, las 27 pruebas de Node, el tipado y las suites de catálogo y traza en Chromium. `docs:check` validó 42 documentos. Las comparaciones externas confirmaron 67 tokens y 40 archivos.
+- Pages sirvió `5f11b87d9197cca0107aa0554ed1a9c6d87ec144`. Comprobé la búsqueda de «Botones», su pestaña React, la persistencia de Invertido y Pantone 2027 y los avisos de los cinco ZIP publicados.
+- `npm run build` con la base de Pages y las entradas de VitePress `dev` y `preview` devolvieron código 1 con `Cannot read directory "../../../..": Acceso denegado` y `Could not resolve` para `docs/.vitepress/config.mts`. Quedó sin validar la vista previa del artefacto local. La auditoría dejó 1 hallazgo alto, 9 moderados y 0 críticos en dependencias de desarrollo.
 
 ## Siguiente paso
 
-La fábrica puede publicar el cambio del lockfile. La actualización de Archiver para los avisos de `glob` y `minimatch` sigue planificada en #7.
+Retomar el pendiente p1 de #7. Ejecutar `npm ci`, `npm run build` y las comprobaciones de `dev` y `preview` con Node.js 22 en Windows estándar. Contrastar la compilación con Ubuntu usando la base de Pages y registrar ambos resultados antes de cerrar el diagnóstico del ejecutor restringido.

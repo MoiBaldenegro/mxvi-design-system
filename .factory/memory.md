@@ -47,3 +47,5 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 - 2026-12-02 — En #22, Pages sirvió el SHA `7acae8275c1c1b7ececb9e72a1ac0dcb7b013cdc`. Chromium confirmó fondo `rgb(133, 206, 209)` y esquema claro en Botones y sus dos demos al navegar y recargar. `test:pages:browser` cubre tanto Pantone 2027 como Invertido y reutiliza los pasos de #20 sobre `dist` y Pages.
 
 - 2026-12-02 — #21 fijó cross-spawn 7.1.0 en el lockfile dentro del rango de foreground-child. En Windows con Node.js 22.23.5 y npm 10.9.11 pasaron npm ci y las 27 pruebas, incluidos los cinco ZIP. npm audit dejó de señalar GHSA-ghv9-86vm-4v8m. Los avisos de glob y minimatch siguen en el alcance de #7.
+
+- 2026-12-02 — #23 verificó el despliegue del SHA `5f11b87`, incluidos el recorrido de Apariencia y los cinco ZIP. Con Node.js 22.23.5, también `dev` y `preview` reprodujeron el fallo de configuración de `build` en el ejecutor Windows. Los cuatro pendientes vigentes ya están en el plan de #7.
