@@ -37,3 +37,6 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 
 - 2026-12-02 — #18 promueve `mxvi.catalog.theme` de la demo al sitio para conservar preferencias existentes. VitePress desactiva su interruptor y adapta la clase `dark` para los estilos internos. Las vistas previas leen el tema del padre antes del CSS y sincronizan su selector con la API del padre sin recargar el iframe.
 - 2026-12-02 — La prueba de catálogo de #18 ejecuta el bootstrap real y compila `MxPreview.vue` para Chromium bajo la base de Pages. También reproduce la carga dinámica de scripts en dev. En el ejecutor Windows, el build sigue bloqueado por el error de permisos registrado en #7.
+
+- 2026-12-02 — En #19, «Botones» publicado en Pages devolvió HTTP 200 con dos iframes y sin enlace «Apariencia» ni el script global de temas de #18. Las pruebas locales de temas sí pasaron. Compara el SHA del artefacto y valida la persistencia de Invertido sobre `dist` antes de repetirla en Pages.
+- 2026-12-02 — #19 detectó GHSA-ghv9-86vm-4v8m en `cross-spawn@7.0.6`, que entra por `foreground-child` en la cadena de Archiver. La actualización puntual a `7.1.0` o superior tiene un alcance propio. El trabajo de Archiver de #7 sigue cubriendo `glob` y `minimatch`.

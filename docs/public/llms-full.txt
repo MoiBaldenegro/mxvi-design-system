@@ -258,8 +258,8 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 | `docs/index.md`, `docs/catalog/` | Entrada del producto, ADN visual, instalación, catálogo y plantillas. El HTML con clases `mx-*` es el ejemplo canónico. |
 | `docs/brand/`, `docs/foundations/`, `docs/components/`, `docs/guidelines/` | Identidad, tokens documentados, contratos de componentes y reglas de composición. |
 | `docs/platforms/`, `docs/implementation/`, `docs/ai/` | Guías Web, Escritorio, Móvil y Terminal, integración y consumo de contexto. |
-| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.mjs` transforma bloques `html preview` en un iframe y en pestañas HTML, React, Vue, Svelte, Angular y Astro. Ajusta las URL de la vista previa a la base del sitio. `theme/MxPreview.vue` carga la hoja MXVI en el iframe. El tema también aplica el foco visible al selector de lenguaje de VitePress. |
-| `mxvi/` | `tokens.css`, fuentes y activos, `base.css` y hojas de átomos, moléculas y organismos. `extensions/` contiene las hojas de la traza, el comparador de imágenes y el explorador de archivos. `mxvi.js` inicializa las interacciones del catálogo mediante `MXVI.init`. |
+| `docs/.vitepress/` | Navegación, búsqueda local, tema y compilación. `mx-preview.mjs` adapta los bloques `html preview` a la base del sitio y genera pestañas HTML, React, Vue, Svelte, Angular y Astro. `theme/MxPreview.vue` carga MXVI en cada iframe y sincroniza su tema con el documento principal. El tema aplica el foco visible al selector de lenguaje de VitePress. |
+| `mxvi/` | `tokens.css`, fuentes y activos, `base.css` y hojas de átomos, moléculas y organismos. `extensions/` contiene las hojas de la traza, el comparador de imágenes y el explorador de archivos. `mxvi.js` inicializa estas interacciones mediante `MXVI.init`. Las variantes web viven en `themes.css` y `themes.js` ofrece el selector y la API `MXVITheme`. |
 | `terminal/` | `mxvi.mjs` expone `status` y `watch`. `monitor.mjs` toma métricas mediante `node:os` y compone las celdas. `theme.mjs` resuelve perfiles ANSI y `preview.mjs` genera la demostración HTML desde el renderizador del monitor. `tokens.mjs` ofrece listado y selección de tokens del CSS. `token-picker.mjs` comparte el filtro y las celdas con `picker.html`. `picker-session.mjs` gestiona la interacción y la restauración de la TTY. |
 | `scripts/`, `tests/` | Generación de artefactos y comprobaciones de documentación y sincronización. Las pruebas emplean `node:test` y Playwright con Chromium. |
 | `docs/public/`, `docs/.vitepress/dist/` | Recursos estáticos de entrada y salida de producción, respectivamente. Los SVG de marca de `docs/public/brand/` alimentan los paquetes descargables. |
@@ -267,11 +267,13 @@ MXVI distribuye un catálogo visual estático, una implementación web reutiliza
 
 ## Generación y publicación
 
-1. `npm run docs:prepare` toma Markdown de `docs/`, copia el paquete `mxvi/` y prepara `docs/public/markdown/`, `llms*.txt`, las instrucciones para agentes, los cinco ZIP y las vistas previas de Terminal. Combina fuentes, tokens, base, componentes y extensiones en `/mxvi/mxvi.css`.
+1. `npm run docs:prepare` toma Markdown de `docs/`, copia el paquete `mxvi/` y prepara `docs/public/markdown/`, `llms*.txt`, las instrucciones para agentes, los cinco ZIP y las vistas previas de Terminal. Combina fuentes, tokens, base, componentes, extensiones y variantes en `/mxvi/mxvi.css`. Distribuye `/mxvi/themes.js` como script separado.
 2. `npm run dev` y `npm run build` ejecutan esa preparación antes de arrancar VitePress. `docs/public/` se copia como recursos estáticos. Las páginas restantes se compilan a HTML con el tema MXVI.
 3. El workflow de Pages instala con `npm install` en Ubuntu, valida los documentos requeridos, ejecuta `npm test`, compila y publica `docs/.vitepress/dist`. La configuración de VitePress toma `GITHUB_REPOSITORY` en GitHub Actions para servir el sitio con la base `/mxvi-design-system/`.
 
 Los valores implementados en `mxvi/tokens.css` y las reglas concretas del catálogo guían los cambios visuales. La sincronización verifica los tokens y el manifiesto de las hojas del núcleo del sitio de referencia. Los archivos generados se actualizan desde sus fuentes, incluidos los cambios de Markdown en el directorio `docs/`.
+
+`themes.js` resuelve la preferencia antes del primer pintado, escribe `data-mx-theme` en `<html>` y publica cambios mediante `mxvi:themechange`. Los sitios que integran el paquete usan `mxvi.theme` de forma predeterminada. En la documentación, `config.mts` configura la clave `mxvi.catalog.theme`, enlaza Apariencia en la navegación y adapta la clase `dark` a los estilos internos de VitePress. Los iframes leen la paleta antes del CSS y comparten la preferencia del documento principal. El [contrato de integración](./implementation/themes.md) documenta las cuatro paletas y la opción Sistema.
 
 El generador copia el aviso MIT de la raíz a `mxvi/LICENSE` en el sitio y en los cinco ZIP. Cada paquete incluye `mxvi/fonts/LICENSE.txt` junto a las fuentes Geist y `mxvi/THIRD-PARTY-NOTICES.md` junto al sprite. La [guía de instalación](./catalog/install.md#licencias-y-procedencia) también documenta las imágenes de ejemplo y la fuente Inter del sitio.
 
@@ -292,17 +294,17 @@ Abre la URL que imprime VitePress. Para probar Terminal desde la raíz, ejecuta 
 
 | Comando | Qué comprueba o genera |
 | --- | --- |
-| `npm test` | Pruebas de monitor y selector Terminal, sincronización de tokens, traza y muestra CI, comparador, explorador e integridad y avisos de los cinco ZIP recién generados. |
+| `npm test` | Pruebas de monitor y selector Terminal, sincronización de tokens, temas web, traza y muestra CI, comparador, explorador e integridad y avisos de los cinco ZIP recién generados. |
 | `npm run docs:check` | Presencia y contenido de los documentos obligatorios. |
 | `npm run typecheck` | Tipado del sitio con `vue-tsc`. |
 | `npm run test:catalog:install-browser` | Instala Chromium headless para las suites de navegador. `PLAYWRIGHT_BROWSERS_PATH` permite indicar un directorio de instalación y ejecución. |
 | `npm run docs:prepare` | Regenera los recursos públicos. Espera a que termine antes de iniciar las suites de navegador, que leen esos archivos. `dev` y `build` también regeneran esa carpeta al arrancar. |
 | `npm run test:trace:browser` | Comprueba escala, contenido y navegación de la traza en Chromium a 1440, 390 y 320 px. |
-| `npm run test:catalog:browser` | Comprueba el foco de teclado y el cambio de panel en «Botones», los recursos históricos de las demos y los ejemplos reutilizables desde una carpeta local. También prueba el comparador, el explorador y el selector con la base de Pages. |
+| `npm run test:catalog:browser` | Comprueba foco y cambio de panel en «Botones», recursos históricos de las demos, ejemplos reutilizables, comparador, explorador y selector de tokens. También prueba el script de temas y la sincronización con los iframes mediante el código fuente local y la base de Pages. |
 | `npm run tokens:check` y `npm run site:check` | Comparación de tokens y hojas del núcleo contra los archivos públicos del sitio de referencia. Ambos requieren red en su invocación por defecto. |
 | `npm run build` y `npm run preview` | Generación del sitio estático y servicio local de la compilación. |
 
-Para reproducir la ruta base del workflow de Pages, define `GITHUB_ACTIONS=true` y `GITHUB_REPOSITORY=MoiBaldenegro/mxvi-design-system` antes de compilar y mantenlas al iniciar `preview`. Usa la ruta `/mxvi-design-system/` para comprobar la portada y sus recursos. El [checklist de salida](./vision.md) detalla las verificaciones y el [backlog](./backlog.md) registra el diagnóstico de VitePress en el ejecutor Windows.
+Para reproducir la ruta base del workflow de Pages, define `GITHUB_ACTIONS=true` y `GITHUB_REPOSITORY=MoiBaldenegro/mxvi-design-system` antes de compilar y mantenlas al iniciar `preview`. Usa la ruta `/mxvi-design-system/` para comprobar la portada y sus recursos. Desde «Botones», abre «Apariencia», elige Invertido y regresa a «Botones». Tras recargar, comprueba `data-mx-theme="inverted"` en el documento principal y en sus dos vistas previas. Repite el recorrido en Pages después de publicar. El [checklist de salida](./vision.md) detalla las comprobaciones generales y el [backlog](./backlog.md) registra el estado de la compilación y la publicación.
 
 El [README](https://github.com/MoiBaldenegro/mxvi-design-system#readme) reúne requisitos, instalación, arranque, pruebas y publicación.
 
@@ -314,26 +316,39 @@ El [README](https://github.com/MoiBaldenegro/mxvi-design-system#readme) reúne r
 
 # Backlog de MXVI Design System
 
-Revisión del issue #16 del 30 de noviembre de 2026 sobre `68c3f91`, según el [alcance y checklist del MVP](./vision.md). El README cubre instalación, arranque y pruebas. El proyecto ya cuenta con un punto de entrada y suites automatizadas.
+Revisión del issue #19 del 2 de diciembre de 2026 sobre `0540069`, según el [alcance y checklist del MVP](./vision.md). El README cubre instalación, arranque y pruebas. El proyecto ya cuenta con un punto de entrada y suites automatizadas.
 
 ## Preparación para producción
 
-El estado sigue en `productionReady: false`. Los entregables del MVP están presentes. La compilación estándar sigue fallando al cargar la configuración de VitePress en el ejecutor Windows, y la auditoría mantiene los avisos de desarrollo ya planificados. Las cuatro acciones pendientes conservan el alcance y la prioridad de #7. La revisión no encontró incidencias p0 ni trabajo nuevo que amerite duplicar esas acciones.
+El estado sigue en `productionReady: false`. Los entregables del MVP están presentes en el repositorio. Quedan por verificar la compilación estándar y la navegación de Apariencia en Pages. La auditoría registró un nuevo aviso crítico de desarrollo para `cross-spawn`. Se proponen dos acciones nuevas y se mantienen las cuatro ya planificadas en #7.
 
 | Área | Resultado |
 | --- | --- |
-| Instalación y pruebas | `npm ci` pasó en una carpeta aislada con Node.js 22.23.5 y npm 11.20.0. Las 24 pruebas de Node pasaron con 22.23.5 y 26.13.0. Pasaron `docs:check` (40 documentos), `typecheck`, la traza en Chromium (4 pruebas) y el catálogo (12 pruebas, incluida la regresión de reutilización sin conexión). |
-| Catálogo e implementación web | #14 verificó en Chromium la búsqueda local de «Botones», `.mx-button`, la hoja `mxvi/mxvi.css` en el iframe y la pestaña React. En #16, `tokens:check` y `site:check` confirmaron 67 tokens y 40 archivos. La suite de Node volvió a comprobar `ENOENT` y código 1 para una hoja ausente. |
-| Plataformas y Terminal | Pages devolvió HTTP 200 para las cuatro guías y las vistas previas del monitor y el selector. `status --json` devolvió métricas desde el repositorio. La suite de distribución ejecutó la CLI desde el ZIP recién generado. La prueba interactiva de `watch` en una TTY de 80 × 24 consta en #7. |
-| Contexto y descargas | [Pages](https://moibaldenegro.github.io/mxvi-design-system/) devolvió HTTP 200 para la portada, la visión, el Markdown crudo, los seis archivos `llms*.txt`, las instrucciones de agente y los recursos del paquete web. El marcado publicado de «Botones» y «Perfil» contiene referencias al sprite del paquete. «Perfil» también contiene rutas a las ilustraciones reutilizables. Los cinco ZIP publicados contienen las entradas MIT, OFL y una ilustración reutilizable. La suite local comprueba integridad, avisos y referencias del catálogo en los ZIP generados. |
-| Compilación y arranque locales | En #16, `npm run build` con Node.js 22.23.5 y base de Pages generó los recursos y salió con código 1. VitePress emitió `Cannot read directory "../../../..": Acceso denegado` y `Could not resolve` para `docs/.vitepress/config.mts`. #14 registró ese error también en `dev` y `preview`. Sigue pendiente el contraste en Windows estándar y en una ejecución nueva de Ubuntu con Node.js 22. |
-| Dependencias y avisos de licencia | `npm audit --json` registró 1 hallazgo alto y 9 moderados en las cadenas de desarrollo ya planificadas. `npm audit --omit=dev --json` devolvió cero. El sitio publica el inventario de terceros. La suite de distribución coteja los avisos de los cinco ZIP generados con sus fuentes. |
+| Instalación y pruebas | `npm ci` pasó en una carpeta aislada con Node.js 26.13.0 y npm 11.20.0. Pasaron 27 pruebas de Node con 22.23.5 y 26.13.0, `docs:check` (42 documentos), `typecheck`, la traza en Chromium (4 pruebas) y el catálogo (14 pruebas). |
+| Catálogo e implementación web | #14 verificó la búsqueda local de «Botones», `.mx-button`, la hoja `mxvi/mxvi.css` en el iframe y la pestaña React. En #19, `tokens:check` y `site:check` confirmaron 67 tokens y 40 archivos. La comprobación de una hoja ausente devolvió `ENOENT` y código 1. Las pruebas locales aprobaron la persistencia y sincronización de temas. La navegación publicada de «Botones» mostró dos iframes y ningún enlace «Apariencia». |
+| Plataformas y Terminal | Pages devolvió HTTP 200 para las cuatro guías y la vista previa del monitor. `status --json` devolvió métricas desde el repositorio. La suite de distribución ejecutó la CLI desde el ZIP recién generado. La prueba interactiva de `watch` en una TTY de 80 × 24 consta en #7. |
+| Contexto y descargas | Pages devolvió HTTP 200 para portada, visión, Markdown crudo, seis archivos `llms*.txt`, instrucciones de agente, paquete web y cinco ZIP con firma ZIP. La revisión #16 inspeccionó los avisos en los ZIP publicados. La suite local de #19 comprobó integridad, licencias y referencias del catálogo en los ZIP generados. [GitHub Pages](https://moibaldenegro.github.io/mxvi-design-system/) |
+| Compilación y arranque locales | `npm run build` con Node.js 22.23.5 y base de Pages generó los recursos y salió con código 1. VitePress emitió `Cannot read directory "../../../..": Acceso denegado` y `Could not resolve` para `docs/.vitepress/config.mts`. #14 registró ese error también en `dev` y `preview`. Sigue pendiente el contraste en Windows estándar y en una ejecución nueva de Ubuntu. |
+| Dependencias | `npm audit --json` registró 1 aviso crítico, 1 alto y 9 moderados. El crítico afecta a `cross-spawn@7.0.6` en la cadena de desarrollo de Archiver. `npm audit --omit=dev --json` devolvió cero hallazgos. [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) |
 
 ## Trabajo pendiente en orden
 
-El fallo de compilación y las tres cadenas de dependencias conservan el alcance registrado en #7.
+### 1. Publicar y verificar el selector de Apariencia en GitHub Pages
 
-### 1. Restablecer la compilación y el arranque local en Windows
+**p1 · bug · constructor · #19.** En la URL publicada, «Botones» y el destino directo de Apariencia devuelven HTTP 200. La navegación de «Botones» carece del enlace «Apariencia» y el HTML no contiene el script de temas global declarado en #18. La suite de Chromium que usa el código fuente local sí pasa.
+
+- Identificar el SHA que produjo el artefacto de Pages y comprobar si contiene los cambios de #18. Corregir el origen del artefacto o su publicación según el diagnóstico.
+- En la salida del workflow con Node.js 22 y base `/mxvi-design-system/`, verificar en Chromium que desde «Botones» se puede abrir «Apariencia», seleccionar Invertido y volver a «Botones». Tras recargar, `<html>` y los dos iframes deben tener `data-mx-theme="inverted"`.
+- Repetir el recorrido en Pages tras el despliegue autorizado y registrar la URL, el SHA y el resultado.
+
+### 2. Actualizar cross-spawn a una versión corregida en el lockfile
+
+**p1 · chore · constructor · #19.** `npm explain cross-spawn` identifica `cross-spawn@7.0.6` a través de `foreground-child`, `glob` y `archiver-utils`. La versión corregida en la rama 7 es `7.1.0`. El cambio se limita a la resolución transitiva de `cross-spawn`; la actualización de Archiver de #7 sigue cubriendo los avisos de `glob` y `minimatch`. [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m)
+
+- Ejecutar `npm ci` con el lockfile actualizado y comprobar con `npm ls cross-spawn --all` que las versiones de la rama 7 son `7.1.0` o posteriores. En `npm audit --json`, comprobar que ya no aparece `GHSA-ghv9-86vm-4v8m`.
+- Ejecutar `npm test` con Node.js 22 y comprobar que pasa la prueba de distribución de los cinco ZIP. Registrar el resultado en Windows.
+
+### 3. Restablecer la compilación y el arranque local en Windows
 
 **p1 · bug · constructor.** En el ejecutor Windows del issue #7, VitePress falla al cargar `docs/.vitepress/config.mts` con `Cannot read directory "../../../..": Acceso denegado`. La revisión #4 registró el mismo fallo de compilación.
 
@@ -341,21 +356,21 @@ El fallo de compilación y las tres cadenas de dependencias conservan el alcance
 - Corregir la causa en el repositorio si el fallo es del proyecto. Si es exclusivo del ejecutor, documentar un procedimiento comprobado para ese caso.
 - Demostrar que `npm run dev`, `npm run build` y `npm run preview` completan sus comprobaciones en los entornos compatibles. Validar la portada, `/vision` y el CSS bajo la base correspondiente y detener los servidores al terminar.
 
-### 2. Resolver los avisos de Vite y esbuild en el entorno de desarrollo
+### 4. Resolver los avisos de Vite y esbuild en el entorno de desarrollo
 
 **p1 · chore · constructor.** `npm audit` señala Vite 5.4.21 y esbuild 0.21.5 en la cadena de VitePress 1.6.4, con un hallazgo alto. El informe carece de una actualización automática para esa cadena.
 
 - Actualizar la cadena a versiones compatibles con las correcciones y comprobar que `npm audit --json` deja de señalar Vite y esbuild. Si la combinación compatible sigue pendiente, documentar el bloqueo técnico y verificar una mitigación concreta para el entorno de desarrollo.
 - Pasar `npm test`, `npm run typecheck` y `npm run build`. Verificar búsqueda local, pestañas del catálogo y estilos del iframe en la vista previa con la ruta base de Pages.
 
-### 3. Actualizar la cadena de Archiver que genera los ZIP
+### 5. Actualizar la cadena de Archiver que genera los ZIP
 
 **p2 · chore · constructor.** `npm audit` detectó avisos moderados de `glob` y `minimatch` en la cadena de Archiver 7.0.1.
 
-- Actualizar Archiver y comprobar que `npm audit --json` deja de señalar la cadena de generación de ZIP.
+- Actualizar Archiver y comprobar que `npm audit --json` deja de señalar los avisos de `glob` y `minimatch` en la cadena de generación de ZIP.
 - Ejecutar `npm run docs:prepare`, comprobar la integridad y las entradas obligatorias del ZIP completo y los cuatro de plataforma, y ejecutar `status --json` desde el ZIP Terminal extraído.
 
-### 4. Actualizar vue-tsc para retirar su dependencia afectada de minimatch
+### 6. Actualizar vue-tsc para retirar su dependencia afectada de minimatch
 
 **p2 · chore · constructor.** `npm audit` detectó un aviso moderado de `minimatch` a través de `@vue/language-core` en vue-tsc 2.2.12.
 
@@ -370,6 +385,7 @@ El fallo de compilación y las tres cadenas de dependencias conservan el alcance
 - #12 restauró el foco visible del selector de lenguaje y añadió la prueba de Chromium.
 - #13 recuperó las imágenes y los logotipos históricos en las demos de Pages. Los ZIP siguen distribuyendo el sprite canónico.
 - #15 hizo reutilizables sin conexión los ejemplos de las doce páginas detectadas en #14. Las pestañas y el Markdown descargable usan recursos locales del paquete. Pages conserva los recursos históricos de las demos.
+- #17 añadió paletas web y un selector reutilizable. #18 integró la preferencia en el sitio y las vistas previas del catálogo, con pruebas de Chromium sobre el código fuente.
 
 
 
