@@ -8,7 +8,9 @@ title: Configuración de tema
 [campo con etiqueta y selector nativo](/catalog/atoms/inputs).
 
 Coloca este bloque en Configuración → Apariencia. La selección se aplica en
-el momento y el control muestra por nombre la preferencia activa.
+el momento y el control muestra por nombre la preferencia activa. En este
+sitio, el selector también actualiza la documentación y las demás vistas
+previas. El enlace **Apariencia** de la navegación vuelve a esta página.
 
 ```html preview
 <section class="mx-card" aria-labelledby="appearance-title">

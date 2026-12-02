@@ -61,8 +61,11 @@ CTA azul de las secciones promocionales.
 
 - Ícono: `1.1em`, `currentColor`, separado del texto por `7px`.
 - Las flechas (`↓`, `↑`, `↗`) van en un `<span aria-hidden="true">`.
-- El CTA azul solo vive sobre las tarjetas promocionales: no es el color de
-  acción del resto del sistema.
+- Reserva el CTA azul para las promociones. Con el sistema de temas activo,
+  el CTA relleno conserva el texto blanco y oscurece el azul de hover para
+  mantener el contraste. El CTA de contorno usa un azul más oscuro sobre las
+  paletas Claro e Invertido, y conserva el azul original dentro de una tarjeta
+  promocional oscura.
 
 ## Reglas
 

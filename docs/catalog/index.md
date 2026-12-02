@@ -21,6 +21,10 @@ de tres formas:
    Angular y Astro. El HTML con clases `mx-` es la fuente canónica; las demás
    pestañas solo adaptan la sintaxis.
 
+Elige una paleta en [Apariencia](/catalog/molecules/theme-settings). La
+preferencia se aplica a la documentación y a todas las vistas previas del
+catálogo, y se conserva al cambiar de página o recargar.
+
 ## Empieza aquí
 
 | Página | Para qué |

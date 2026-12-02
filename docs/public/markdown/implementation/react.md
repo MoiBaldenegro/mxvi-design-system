@@ -18,6 +18,15 @@ import './mxvi/mxvi.css'
 Copia la carpeta `mxvi/` del paquete descargable dentro del proyecto (incluye
 las fuentes y los assets).
 
+## Apariencia
+
+Carga `themes.js` como script clásico en el documento HTML, antes del CSS,
+según la [guía de temas](/implementation/themes#web-y-webviews). En una vista
+que se monta en el cliente, ejecuta `MXVITheme.init(contenedor)` tras montar
+el selector. En React, usa un efecto con una referencia al elemento que contiene
+el campo. Deja la selección bajo control del DOM y conserva los `value` estables
+del ejemplo de [Apariencia](/catalog/molecules/theme-settings).
+
 ## Componentes envoltorio (opcional)
 
 Si quieres componentes tipados, envuelve las clases sin cambiar el look:

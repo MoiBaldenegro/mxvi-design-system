@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { compileScript, parse } from 'vue/compiler-sfc'
 import { chromium } from 'playwright'
+import ts from 'typescript'
 import { createMarkdownRenderer } from 'vitepress'
 import { transformPreviews } from '../docs/.vitepress/mx-preview.mjs'
 
@@ -165,6 +167,160 @@ test('Configuración de tema aplica las paletas, guarda la selección y conserva
     assert.equal(await lateSelect.locator('option').count(), 5)
     await lateSelect.selectOption('inverted')
     assert.equal(await select.inputValue(), 'inverted')
+  } finally {
+    await browser.close()
+  }
+})
+
+
+test('Apariencia sincroniza el sitio y las vistas previas sin recrearlas', { timeout: 30_000 }, async () => {
+  const { default: config } = await import('../docs/.vitepress/config.mts')
+  const siteBase = config.base
+  const docs = new URL('../docs/', import.meta.url)
+  const catalogTheme = 'mxvi.catalog.theme'
+  const siteHead = config.head.filter(([tag]) => tag === 'script')
+  const head = siteHead.map(([tag, attrs, content]) =>
+    '<' + tag + Object.entries(attrs).map(([name, value]) => ' ' + name + '="' + value + '"').join('') +
+    '>' + (content ?? '') + '</' + tag + '>',
+  ).join('')
+  const appearance = config.themeConfig.nav.find(item => item.text === 'Apariencia')
+  assert.equal(appearance.link, '/catalog/molecules/theme-settings')
+  assert.equal(config.appearance, false)
+
+  const [component, customCss, ...markdown] = await Promise.all([
+    readFile(new URL('.vitepress/theme/MxPreview.vue', docs), 'utf8'),
+    readFile(new URL('.vitepress/theme/custom.css', docs), 'utf8'),
+    ...[appearance.link, '/catalog/atoms/buttons', '/catalog/organisms/execution-trace'].map(path =>
+      readFile(new URL('.' + path + '.md', docs), 'utf8')),
+  ])
+  const { descriptor } = parse(component)
+  const { content } = compileScript(descriptor, { id: 'mx-preview', inlineTemplate: true })
+  const previewModule = ts.transpileModule(content, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
+  }).outputText
+  const previews = markdown.flatMap(source =>
+    [...transformPreviews(source, siteBase).matchAll(/<MxPreview code="([^"]+)"/g)].map(([, code]) => code),
+  )
+  const assets = new URL('dist/vue.esm-browser.js', import.meta.resolve('vue/package.json'))
+  const browser = await chromium.launch({ timeout: 10_000 })
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 1600 }, colorScheme: 'dark', reducedMotion: 'reduce',
+    })
+    const url = origin + siteBase
+    await context.route(url + '**', route => {
+      const request = new URL(route.request().url())
+      const path = request.pathname.slice(siteBase.length)
+      if (path.startsWith('mxvi/')) {
+        return route.fulfill({ path: fileURLToPath(new URL('public/' + path, docs)) })
+      }
+      if (path === 'vue.js') return route.fulfill({ path: fileURLToPath(assets) })
+      if (path === 'vitepress.js') {
+        return route.fulfill({
+          contentType: 'text/javascript',
+          body: 'export const withBase = path => ' + JSON.stringify(siteBase) + ' + path.slice(1)',
+        })
+      }
+      if (path === 'MxPreview.js') {
+        return route.fulfill({ contentType: 'text/javascript', body: previewModule })
+      }
+      if (path) return route.abort()
+      return route.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body: '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">' +
+          (request.searchParams.has('dev') ? '' : head) +
+          '<script>window.firstTheme = document.documentElement.dataset.mxTheme</script>' +
+          '<link rel="stylesheet" href="' + siteBase + 'mxvi/mxvi.css"><style>' + customCss + '</style>' +
+          '<main id="app"></main><script type="importmap">' +
+          JSON.stringify({ imports: { vue: './vue.js', vitepress: './vitepress.js' } }) +
+          '</script><script type="module">' +
+          'import { createApp, h, ref } from "vue"; import MxPreview from "./MxPreview.js";' +
+          'const show = ref(true); createApp(() => [' +
+          'h("button", { id: "navigate", onClick: () => { show.value = !show.value } }, "Cambiar de página"),' +
+          'show.value ? ' + JSON.stringify(previews) + '.map(code => h(MxPreview, { code, key: code })) : null' +
+          ']).mount("#app")</script>',
+      })
+    })
+
+    const page = await context.newPage()
+    page.setDefaultTimeout(4000)
+    await page.goto(url)
+    const frames = page.locator('.mx-demo__frame')
+    const theme = frames.first().contentFrame().getByRole('combobox', { name: 'Tema' })
+    const trace = frames.last().contentFrame().locator('details').first()
+    await trace.locator('summary').click()
+    assert.equal(await page.evaluate(() => window.firstTheme), 'dark')
+    assert.ok(await theme.evaluate(element => element.getBoundingClientRect().height >= 44))
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+
+    for (const [id, background, dark] of [
+      ['light', 'rgb(248, 245, 252)', false],
+      ['inverted', 'rgb(247, 148, 29)', false],
+      ['pantone-2027', 'rgb(8, 29, 33)', true],
+      ['dark', 'rgb(7, 7, 22)', true],
+    ]) {
+      await theme.selectOption(id)
+      assert.equal(await page.locator('html').getAttribute('data-mx-theme'), id)
+      assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), dark)
+      await page.waitForFunction(color => getComputedStyle(document.body).backgroundColor === color, background)
+      for (const [index, frame] of (await frames.all()).entries()) {
+        const body = frame.contentFrame().locator('body')
+        const colors = await body.evaluate(el => [
+          el.ownerDocument.documentElement.dataset.mxTheme, getComputedStyle(el).backgroundColor,
+        ])
+        assert.deepEqual(colors, [id, background], 'Vista previa ' + index)
+      }
+
+      const ctaFrame = frames.nth(2).contentFrame()
+      const primary = ctaFrame.locator('.mx-button--cta')
+      const secondary = ctaFrame.locator('.mx-button--cta-outline')
+      await primary.hover()
+      const ctaColors = await primary.evaluate(el => {
+        const { color, backgroundColor } = getComputedStyle(el)
+        return [color, backgroundColor]
+      })
+      assert.ok(contrast(...ctaColors) >= 4.5, id + ': CTA hover')
+      assert.ok(contrast(await secondary.evaluate(el => getComputedStyle(el).color), background) >= 4.5, id + ': CTA outline')
+      assert.ok(await trace.evaluate(el => el.open))
+    }
+
+    await theme.selectOption('pantone-2027')
+    for (let n = 0; n < 2; n++) await page.locator('#navigate').click()
+    assert.equal(await theme.inputValue(), 'pantone-2027')
+    assert.equal(await frames.last().contentFrame().locator('html').getAttribute('data-mx-theme'), 'pantone-2027')
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), catalogTheme), 'pantone-2027')
+
+    await page.reload()
+    assert.equal(await page.evaluate(() => window.firstTheme), 'pantone-2027')
+    assert.equal(await theme.inputValue(), 'pantone-2027')
+
+    // Simulate a context that cannot store a new choice. The parent and the
+    // iframe still share a single in-memory preference.
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => { throw new DOMException('Blocked', 'SecurityError') }
+    })
+    await theme.selectOption('system')
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.waitForFunction(() => document.documentElement.dataset.mxTheme === 'light')
+    assert.equal(await frames.last().contentFrame().locator('html').getAttribute('data-mx-theme'), 'light')
+    assert.equal(await theme.inputValue(), 'system')
+
+    // Dev inserts the scripts after mounting rather than serving a static head.
+    await page.goto(url + '?dev')
+    await theme.waitFor()
+    assert.equal(await theme.isDisabled(), true)
+    await page.evaluate(tags => {
+      for (const [, attrs, content] of tags) {
+        const script = document.createElement('script')
+        for (const [name, value] of Object.entries(attrs)) script.setAttribute(name, value)
+        script.async = false
+        script.textContent = content ?? ''
+        document.head.append(script)
+      }
+    }, siteHead)
+    await page.waitForFunction(() => document.documentElement.classList.contains('dark'))
+    assert.equal(await theme.inputValue(), 'pantone-2027')
+    assert.equal(await theme.isEnabled(), true)
   } finally {
     await browser.close()
   }

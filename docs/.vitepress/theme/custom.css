@@ -7,14 +7,13 @@
 .dark {
   --vp-c-brand-1: var(--color-accent);
   --vp-c-brand-2: var(--color-accent-hover);
-  --vp-c-brand-3: var(--color-logo-purple);
+  --vp-c-brand-3: var(--color-accent);
   --vp-c-brand-soft: color-mix(in srgb, var(--color-accent) 14%, transparent);
 
   --vp-c-bg: var(--color-background);
-  --vp-c-bg-alt: #05050b;
+  --vp-c-bg-alt: var(--color-hero-bottom);
   --vp-c-bg-elv: var(--color-surface);
   --vp-c-bg-soft: var(--color-surface);
-  --vp-c-gutter: var(--color-background);
 
   --vp-c-border: var(--color-border-strong);
   --vp-c-divider: var(--color-border);
@@ -22,7 +21,7 @@
 
   --vp-c-text-1: var(--color-text);
   --vp-c-text-2: var(--color-text-secondary);
-  --vp-c-text-3: #8a8a99;
+  --vp-c-text-3: var(--color-text-secondary);
 
   --vp-c-default-soft: var(--color-surface);
   --vp-code-bg: var(--color-surface);
@@ -54,6 +53,9 @@
 }
 
 body { background: var(--color-background); }
+
+/* The fallback palette is Indigo night when the preference script is unavailable. */
+html:not([data-mx-theme]) .vp-code span { color: var(--shiki-dark, inherit); }
 
 /* Square corners everywhere, like the website. */
 .VPButton,
@@ -129,6 +131,14 @@ body { background: var(--color-background); }
 @media (min-width: 640px) { .VPHome .VPHero .name { height: 64px; } }
 @media (min-width: 960px) { .VPHome .VPHero .name { height: 72px; background-position: left center; } }
 .VPHome .VPHero .text { max-width: 760px; }
+
+:root[data-mx-theme='inverted'] .VPNavBarTitle .logo {
+  content: url('/brand/mxvi-logo-mono.svg');
+}
+
+:root[data-mx-theme='inverted'] .VPHome .VPHero .name {
+  background-image: url('/brand/mxvi-logo-mono.svg');
+}
 
 /* Home background: hero gradient with the dot grain of the website. */
 .VPHome {

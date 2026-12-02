@@ -34,3 +34,6 @@ Agrega entradas cortas y fechadas; no borres las de otros salvo que ya no sean c
 
 - 2026-12-02 — #17 separa las variantes de la base sincronizada con el sitio. mxvi/themes.css sobrescribe roles usando data-mx-theme en html. mxvi/themes.js se carga antes del CSS y guarda IDs estables en mxvi.theme. Sistema se resuelve al instante a light o dark.
 - 2026-12-02 — Pantone anunció PANTONE 14-4812 Aqua Splash el 1 de diciembre. El ID pantone-2027 usa #85CED1 como aproximación sRGB de acento. Vincula cada próximo color anual a un ID pantone-AAAA y conserva los anteriores para las preferencias guardadas. La guía canónica está en docs/implementation/themes.md.
+
+- 2026-12-02 — #18 promueve `mxvi.catalog.theme` de la demo al sitio para conservar preferencias existentes. VitePress desactiva su interruptor y adapta la clase `dark` para los estilos internos. Las vistas previas leen el tema del padre antes del CSS y sincronizan su selector con la API del padre sin recargar el iframe.
+- 2026-12-02 — La prueba de catálogo de #18 ejecuta el bootstrap real y compila `MxPreview.vue` para Chromium bajo la base de Pages. También reproduce la carga dinámica de scripts en dev. En el ejecutor Windows, el build sigue bloqueado por el error de permisos registrado en #7.

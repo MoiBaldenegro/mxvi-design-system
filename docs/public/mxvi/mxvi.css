@@ -2702,7 +2702,24 @@ a.mx-tag:hover { border-color: var(--color-accent); }
   --color-scrollbar-track: var(--color-surface);
 }
 
+:root[data-mx-theme] {
+  /* Keep white CTA text at 4.5:1 or more in both states. */
+  --color-promo-cta-hover: #0065C8;
+}
+
 :root[data-mx-theme] .mx-select { color-scheme: inherit; }
+
+:root[data-mx-theme] :is(.mx-button--cta, .mx-button--cta-outline:is(:hover, :focus-visible), .mx-verified) {
+  color: #FFFFFF;
+}
+
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) {
+  --color-promo-link: #003C78;
+}
+
+:root[data-mx-theme='inverted'] .mx-logo img[src$='/logo.svg'] {
+  filter: brightness(0);
+}
 
 /* Brand and promo tiles retain their dark brand surfaces. */
 :root:is([data-mx-theme='light'], [data-mx-theme='inverted']) :is(.mx-brand-tile[data-brand], .mx-promo-tile) {
@@ -2714,6 +2731,7 @@ a.mx-tag:hover { border-color: var(--color-accent); }
   --color-accent-hover: #C396CF;
   --color-background: #070716;
   --color-glow: rgb(108 56 122 / 35%);
+  --color-promo-link: #2997FF;
   color: var(--color-text);
   color-scheme: dark;
 }

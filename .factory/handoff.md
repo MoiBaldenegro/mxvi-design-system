@@ -1,9 +1,9 @@
-# Handoff del issue #17
+# Handoff del issue #18
 
-Implementé el sistema de temas de MXVI con Noche índigo, Claro, Invertido (naranja del logotipo) y Pantone 2027 (Aqua Splash). El selector Configuración → Apariencia reutiliza la tarjeta y el campo nativo del catálogo. La preferencia inicial Sistema sigue el SO. El runtime web aplica la paleta antes del primer pintado, guarda la selección y la sincroniza entre pestañas. La guía cubre web, plataformas nativas, terminal y el proceso para añadir futuras paletas Pantone. Regeneré la documentación pública y los cinco ZIP.
+La navegación web incluye Apariencia. El selector del catálogo aplica las cuatro paletas y Sistema a la documentación VitePress y a las vistas previas del catálogo. Los iframes usan la preferencia del documento principal y se actualizan sin reconstruir el contenido. Se ajustó el contraste de los CTA azules y del distintivo de verificación, y se usa el logo monocromo sobre la paleta invertida. Amplié la guía de integración con una página HTML completa, indicaciones para React y una lista de verificación. Regeneré los Markdown públicos y los cinco ZIP.
 
-Pasaron 27 pruebas de Node y 17 de Chromium (catálogo y traza), docs:check, typecheck, tokens:check y site:check. En el ejecutor Windows, VitePress volvió a fallar al cargar docs/.vitepress/config.mts con «Cannot read directory "../../../..": Acceso denegado», también con el base de Pages configurado. El fallo ya está en el backlog. El issue queda implementado con productionReady en false y sin nuevos issues.
+Pasaron 27 pruebas de Node y 18 de Chromium, incluidas las de persistencia, carga con base de Pages, cambio de esquema del SO, almacenamiento bloqueado y estado interactivo. También pasaron `docs:check`, `typecheck`, `tokens:check` y `site:check`. El build de Pages volvió a fallar en Windows con `Cannot read directory "../../../..": Acceso denegado` al cargar `docs/.vitepress/config.mts`. El fallo ya figura en el backlog. Resultado `done`, `productionReady: false`, sin nuevos issues.
 
 ## Siguiente paso
 
-En el ejecutor Ubuntu de Pages con Node.js 22, ejecutar npm run build y verificar que la demo Configuración de tema carga bajo /mxvi-design-system/ y conserva la selección tras recargar.
+Ejecutar `npm run build` en el ejecutor Ubuntu de Pages con Node.js 22. En la salida publicada, entrar a Apariencia desde Botones, elegir Invertido, volver a Botones y comprobar que la documentación y las dos vistas previas conservan la paleta al recargar.

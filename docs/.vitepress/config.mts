@@ -32,13 +32,31 @@ export default defineConfig({
     },
   },
   lastUpdated: true,
-  appearance: 'dark',
+  appearance: false,
   sitemap: {
     hostname: 'https://moibaldenegro.github.io',
   },
   head: [
-    ['meta', { name: 'theme-color', content: '#070716' }],
-    ['meta', { name: 'color-scheme', content: 'dark' }],
+    ['script', { src: `${base}mxvi/themes.js`, 'data-mx-theme-key': 'mxvi.catalog.theme' }],
+    ['script', {}, `
+      (() => {
+        function start() {
+          const api = window.MXVITheme
+          if (!api) return
+          function syncScheme({ theme }) {
+            document.documentElement.classList.toggle('dark', theme === 'dark' || theme === 'pantone-2027')
+          }
+          syncScheme(api.get())
+          document.addEventListener('mxvi:themechange', event => syncScheme(event.detail))
+          document.dispatchEvent(new Event('mxvi:site-theme-ready'))
+        }
+
+        // VitePress appends head scripts dynamically in dev.
+        if (window.MXVITheme) start()
+        else document.querySelector('script[data-mx-theme-key="mxvi.catalog.theme"]')
+          ?.addEventListener('load', start, { once: true })
+      })()
+    `],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'MXVI Design System' }],
     ['meta', { property: 'og:description', content: 'One identity. Multiple products. A consistent experience.' }],
@@ -61,6 +79,7 @@ export default defineConfig({
     },
     nav: [
       { text: 'Catálogo', link: '/catalog/' },
+      { text: 'Apariencia', link: '/catalog/molecules/theme-settings' },
       {
         text: 'Plataformas',
         items: [

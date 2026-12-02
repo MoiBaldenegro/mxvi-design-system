@@ -9,6 +9,7 @@ import MxPreview from './MxPreview.vue'
 import '../../../mxvi/fonts.css'
 import '../../../mxvi/tokens.css'
 import '../../../mxvi/components.css'
+import '../../../mxvi/themes.css'
 import './custom.css'
 
 export default {

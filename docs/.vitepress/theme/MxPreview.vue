@@ -33,15 +33,17 @@ const srcdoc = computed(() => {
   const js = withBase('/mxvi/mxvi.js')
   const padding = props.flush ? '0' : '32px 24px'
   const markup = decode(props.code)
-  const themeScript = markup.includes('data-mx-theme-select')
-    ? `<script src="${withBase('/mxvi/themes.js')}" data-mx-theme-key="mxvi.catalog.theme"><\/script>`
-    : ''
   return `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${themeScript}
+<script>
+  {
+    const theme = parent.MXVITheme?.get().theme
+    if (theme) document.documentElement.dataset.mxTheme = theme
+  }
+<\/script>
 <link rel="stylesheet" href="${css}">
 <style>
   html { scrollbar-gutter: auto; }
@@ -81,9 +83,29 @@ function resize() {
   contentHeight.value = Math.ceil(doc.body.getBoundingClientRect().height)
 }
 
+// The parent owns the preference, including when localStorage is unavailable.
+function syncTheme() {
+  const doc = frame.value?.contentDocument
+  const api = window.MXVITheme
+  if (!doc || !api) return
+  doc.documentElement.dataset.mxTheme = api.get().theme
+  api.init(doc)
+}
+
+function changeTheme(event: Event) {
+  const select = event.target as HTMLSelectElement | null
+  const api = window.MXVITheme
+  if (api && select?.matches?.('select[data-mx-theme-select]') &&
+      Object.prototype.hasOwnProperty.call(api.options, select.value)) {
+    api.set(select.value)
+  }
+}
+
 function onLoad() {
   const doc = frame.value?.contentDocument
-  if (!doc) return
+  if (!doc?.body) return
+  doc.addEventListener('change', changeTheme)
+  syncTheme()
   resize()
   frameObserver?.disconnect()
   frameObserver = new ResizeObserver(resize)
@@ -94,6 +116,8 @@ function onLoad() {
 watch(viewport, () => requestAnimationFrame(resize))
 
 onMounted(() => {
+  document.addEventListener('mxvi:themechange', syncTheme)
+  document.addEventListener('mxvi:site-theme-ready', syncTheme)
   if (host.value) {
     hostWidth.value = host.value.clientWidth
     hostObserver = new ResizeObserver(() => {
@@ -105,6 +129,9 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  document.removeEventListener('mxvi:themechange', syncTheme)
+  document.removeEventListener('mxvi:site-theme-ready', syncTheme)
+  frame.value?.contentDocument?.removeEventListener('change', changeTheme)
   frameObserver?.disconnect()
   hostObserver?.disconnect()
 })
