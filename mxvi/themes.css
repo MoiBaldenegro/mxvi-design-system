@@ -1,0 +1,100 @@
+/* Opt-in palettes. The dark reference remains in tokens.css. */
+:root[data-mx-theme='dark'] { color-scheme: dark; }
+
+:root[data-mx-theme='light'] {
+  color-scheme: light;
+  --color-background: #F8F5FC;
+  --color-surface: #FFFCFF;
+  --color-text: #201429;
+  --color-text-secondary: #5D4E67;
+  --color-border: rgb(32 20 41 / 12%);
+  --color-border-strong: rgb(32 20 41 / 25%);
+  --color-accent: var(--color-logo-purple);
+  --color-accent-hover: #54245F;
+  --color-hero-top: #E9D8F0;
+  --color-hero-mid: #F2E8F7;
+  --color-hero-bottom: var(--color-background);
+  --color-glow: rgb(108 56 122 / 16%);
+  --color-navbar: rgb(248 245 252 / 85%);
+  --color-scrollbar-thumb: var(--color-accent);
+  --color-scrollbar-track: var(--color-surface);
+  --color-danger: #A51E3E;
+  --color-success: #106744;
+  --shadow-card: 0 25px 80px rgb(32 20 41 / 14%);
+  --shadow-card-rest: 0 18px 40px rgb(32 20 41 / 9%);
+  --shadow-card-hover: 0 25px 60px rgb(32 20 41 / 17%);
+}
+
+:root[data-mx-theme='inverted'] {
+  color-scheme: light;
+  --color-background: var(--color-logo-orange);
+  --color-surface: #FFC17B;
+  --color-text: #21102B;
+  --color-text-secondary: #492640;
+  --color-border: rgb(33 16 43 / 18%);
+  --color-border-strong: rgb(33 16 43 / 31%);
+  --color-accent: #53205D;
+  --color-accent-hover: #3C1644;
+  --color-hero-top: #FFD09A;
+  --color-hero-mid: var(--color-surface);
+  --color-hero-bottom: var(--color-background);
+  --color-glow: rgb(83 32 93 / 16%);
+  --color-navbar: rgb(255 193 123 / 90%);
+  --color-scrollbar-thumb: var(--color-accent);
+  --color-scrollbar-track: var(--color-surface);
+  --color-danger: #7D1230;
+  --color-success: #103B26;
+  --shadow-card: 0 25px 80px rgb(33 16 43 / 20%);
+  --shadow-card-rest: 0 18px 40px rgb(33 16 43 / 14%);
+  --shadow-card-hover: 0 25px 60px rgb(33 16 43 / 24%);
+}
+
+:root[data-mx-theme='pantone-2027'] {
+  color-scheme: dark;
+  --color-background: #081D21;
+  --color-surface: #102C31;
+  --color-text: #F0FAFB;
+  --color-text-secondary: #B6CFD1;
+  --color-border: rgb(240 250 251 / 10%);
+  --color-border-strong: rgb(240 250 251 / 20%);
+  --color-accent: #85CED1;
+  --color-accent-hover: #A7E2E4;
+  --color-hero-top: #1C4A50;
+  --color-hero-mid: #102E34;
+  --color-hero-bottom: var(--color-background);
+  --color-glow: rgb(133 206 209 / 18%);
+  --color-navbar: rgb(8 29 33 / 85%);
+  --color-scrollbar-thumb: var(--color-accent);
+  --color-scrollbar-track: var(--color-surface);
+}
+
+:root[data-mx-theme] .mx-select { color-scheme: inherit; }
+
+/* Brand and promo tiles retain their dark brand surfaces. */
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) :is(.mx-brand-tile[data-brand], .mx-promo-tile) {
+  --color-text: #FFFFFF;
+  --color-text-secondary: #B8B8C5;
+  --color-border: rgb(255 255 255 / 8%);
+  --color-border-strong: rgb(255 255 255 / 15%);
+  --color-accent: #B37AC2;
+  --color-accent-hover: #C396CF;
+  --color-background: #070716;
+  --color-glow: rgb(108 56 122 / 35%);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) .mx-logo-band__logo {
+  filter: brightness(0);
+}
+
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) .mx-logo-band__link:is(:hover, :focus-visible) .mx-logo-band__logo {
+  filter: brightness(0) drop-shadow(0 0 calc(var(--gap-card) / 2) var(--color-accent));
+}
+
+.mx-select[data-mx-theme-select] {
+  min-block-size: 2.75rem;
+  border-color: var(--color-text-secondary);
+}
+
+.mx-select[data-mx-theme-select]:focus { border-color: var(--color-accent); }

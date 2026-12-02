@@ -1,9 +1,9 @@
-# Handoff del issue #16
+# Handoff del issue #17
 
-Revisé el MVP contra `docs/vision.md` y actualicé `docs/architecture.md`, `docs/backlog.md` y sus artefactos publicados. La revisión confirmó las referencias reutilizables en Botones y Perfil y las entradas de licencias e ilustraciones en los cinco ZIP de Pages. Pasaron `npm ci` aislado, las 24 pruebas de Node, las 16 comprobaciones de Chromium, `docs:check`, `typecheck`, `tokens:check` y `site:check`.
+Implementé el sistema de temas de MXVI con Noche índigo, Claro, Invertido (naranja del logotipo) y Pantone 2027 (Aqua Splash). El selector Configuración → Apariencia reutiliza la tarjeta y el campo nativo del catálogo. La preferencia inicial Sistema sigue el SO. El runtime web aplica la paleta antes del primer pintado, guarda la selección y la sincroniza entre pestañas. La guía cubre web, plataformas nativas, terminal y el proceso para añadir futuras paletas Pantone. Regeneré la documentación pública y los cinco ZIP.
 
-`productionReady` sigue en `false`. En Windows con Node.js 22.23.5 y base de Pages, `npm run build` genera los recursos y termina con código 1 al resolver `docs/.vitepress/config.mts`. El error sigue siendo `Cannot read directory "../../../..": Acceso denegado`. La auditoría mantiene 10 avisos en desarrollo (1 alto y 9 moderados) y cero con `--omit=dev`. El resultado deja `nextIssues` vacío porque esas cuatro acciones ya se planificaron en #7.
+Pasaron 27 pruebas de Node y 17 de Chromium (catálogo y traza), docs:check, typecheck, tokens:check y site:check. En el ejecutor Windows, VitePress volvió a fallar al cargar docs/.vitepress/config.mts con «Cannot read directory "../../../..": Acceso denegado», también con el base de Pages configurado. El fallo ya está en el backlog. El issue queda implementado con productionReady en false y sin nuevos issues.
 
 ## Siguiente paso
 
-Retomar la primera acción de `docs/backlog.md`. Ejecutar `npm run build` con Node.js 22 y la base de Pages en Windows estándar y Ubuntu, y registrar el resultado de ambos entornos para acotar la causa del fallo.
+En el ejecutor Ubuntu de Pages con Node.js 22, ejecutar npm run build y verificar que la demo Configuración de tema carga bajo /mxvi-design-system/ y conserva la selección tras recargar.

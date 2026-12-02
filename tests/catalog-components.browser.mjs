@@ -50,6 +50,126 @@ async function checkCatalog(t, name, check) {
   }
 }
 
+function contrast(first, second) {
+  function luminance(rgb) {
+    const [r, g, b] = rgb.match(/\d+/g).map(value => {
+      const channel = Number(value) / 255
+      return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const a = luminance(first)
+  const b = luminance(second)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
+test('Configuración de tema aplica las paletas, guarda la selección y conserva el contraste', { timeout: 30_000 }, async () => {
+  const source = await readFile(new URL('../docs/catalog/molecules/theme-settings.md', import.meta.url), 'utf8')
+  const markup = source.match(/```html preview\r?\n([\s\S]*?)```/)[1]
+  const browser = await chromium.launch({ timeout: 10_000 })
+  try {
+    const context = await browser.newContext({ viewport: { width: 320, height: 800 }, colorScheme: 'dark', reducedMotion: 'reduce' })
+    const url = origin + base + 'appearance'
+    for (const page of [await context.newPage(), await context.newPage()]) {
+      page.setDefaultTimeout(3000)
+      await servePublishedFiles(page, 'mxvi/**')
+      await page.route(url, route => route.fulfill({
+        contentType: 'text/html; charset=utf-8',
+        body: `<!doctype html><html lang="es"><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <script src="${base}mxvi/themes.js"></script>
+          <script>window.firstTheme = document.documentElement.dataset.mxTheme</script>
+          <link rel="stylesheet" href="${base}mxvi/mxvi.css"><body>${markup}
+          <div class="mx-brand-tile" data-brand="react"><span class="mx-brand-tile__title">React</span></div>
+          <div class="mx-promo-tile"><p class="mx-promo-tile__subtitle">Promo</p></div></body></html>`,
+      }))
+      await page.goto(url)
+    }
+    const [page, peer] = context.pages()
+    const select = page.getByRole('combobox', { name: 'Tema' })
+    assert.equal(await page.evaluate(() => window.firstTheme), 'dark')
+    assert.equal(await select.inputValue(), 'system')
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    assert.ok((await select.boundingBox()).height >= 44)
+    await page.keyboard.press('Tab')
+    assert.ok(await select.evaluate(element => element.matches(':focus-visible')))
+    await page.waitForFunction(() => getComputedStyle(document.activeElement).outlineWidth === '2px')
+    await page.keyboard.press('ArrowDown')
+    await page.waitForFunction(() => window.MXVITheme.get().preference === 'dark')
+    await page.addStyleTag({ content: '* { transition-property: none !important; }' })
+
+    const palettes = {
+      dark: ['rgb(7, 7, 22)', 'dark'],
+      light: ['rgb(248, 245, 252)', 'light'],
+      inverted: ['rgb(247, 148, 29)', 'light'],
+      'pantone-2027': ['rgb(8, 29, 33)', 'dark'],
+    }
+    for (const [id, [background, scheme]] of Object.entries(palettes)) {
+      await select.selectOption(id)
+      const colors = await page.evaluate(() => {
+        const input = document.querySelector('select')
+        const probe = document.createElement('span')
+        document.body.append(probe)
+        const roles = ['text', 'text-secondary', 'accent', 'accent-hover', 'danger', 'success', 'hero-top', 'hero-mid', 'hero-bottom']
+        const tokens = Object.fromEntries(roles.map(role => {
+          probe.style.color = `var(--color-${role})`
+          return [role, getComputedStyle(probe).color]
+        }))
+        probe.remove()
+        return {
+          background: getComputedStyle(document.body).backgroundColor,
+          surface: getComputedStyle(input).backgroundColor,
+          scheme: getComputedStyle(input).colorScheme,
+          brandText: getComputedStyle(document.querySelector('.mx-brand-tile__title')).color,
+          promoText: getComputedStyle(document.querySelector('.mx-promo-tile__subtitle')).color,
+          tokens,
+        }
+      })
+      assert.equal(colors.background, background, id)
+      assert.equal(colors.scheme, scheme, id)
+      for (const role of ['text', 'text-secondary', 'accent', 'accent-hover', 'danger', 'success']) {
+        for (const surface of [colors.background, colors.surface]) {
+          assert.ok(contrast(colors.tokens[role], surface) >= 4.5, `${id}: ${role} on ${surface}`)
+        }
+      }
+      for (const hero of ['hero-top', 'hero-mid', 'hero-bottom']) {
+        assert.ok(contrast(colors.tokens.text, colors.tokens[hero]) >= 4.5, `${id}: text on ${hero}`)
+        assert.ok(contrast(colors.tokens.accent, colors.tokens[hero]) >= 3, `${id}: focus on ${hero}`)
+      }
+      if (scheme === 'light') {
+        assert.equal(colors.brandText, 'rgb(255, 255, 255)')
+        assert.equal(colors.promoText, 'rgb(184, 184, 197)')
+      }
+    }
+
+    await peer.waitForFunction(() => document.documentElement.dataset.mxTheme === 'pantone-2027')
+    assert.equal(await peer.getByRole('combobox', { name: 'Tema' }).inputValue(), 'pantone-2027')
+    await page.reload()
+    assert.equal(await page.evaluate(() => window.firstTheme), 'pantone-2027')
+    await page.emulateMedia({ colorScheme: 'light' })
+    assert.equal(await select.inputValue(), 'pantone-2027')
+    await select.selectOption('system')
+    await page.waitForFunction(() => document.documentElement.dataset.mxTheme === 'light')
+    await page.emulateMedia({ colorScheme: 'dark' })
+    await page.waitForFunction(() => document.documentElement.dataset.mxTheme === 'dark')
+
+    await page.evaluate(() => {
+      const container = document.createElement('div')
+      const lateSelect = document.createElement('select')
+      lateSelect.setAttribute('data-mx-theme-select', '')
+      container.append(lateSelect)
+      document.body.append(container)
+      window.MXVITheme.init(container)
+    })
+    const lateSelect = page.locator('select[data-mx-theme-select]').last()
+    assert.equal(await lateSelect.locator('option').count(), 5)
+    await lateSelect.selectOption('inverted')
+    assert.equal(await select.inputValue(), 'inverted')
+  } finally {
+    await browser.close()
+  }
+})
+
 test('el selector de lenguaje de Botones muestra el foco y cambia de panel', { timeout: 30_000 }, async () => {
   const docs = new URL('../docs/', import.meta.url)
   const markdown = await readFile(new URL('catalog/atoms/buttons.md', docs), 'utf8')

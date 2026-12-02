@@ -19,7 +19,7 @@ build must look **identical to moisesbaldenegro.com**, in any technology.
 
 A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
 
-## Look (non-negotiable)
+## Look (Indigo night reference)
 
 - Page background `#070716` (indigo night). Surfaces `#101018`. Never pure
   black or neutral grey backgrounds.
@@ -55,10 +55,21 @@ A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
   addition.
 - Do not replace real content with decorative placeholders.
 
+## Theme settings prompt
+
+> In every application built with MXVI, add a reachable Settings → Appearance
+> view with the [theme selector](/catalog/molecules/theme-settings). Offer
+> System, Indigo night, Light, Inverted and Pantone 2027. Apply the selected
+> theme across the application, persist the stable preference ID and honor OS
+> light/dark changes when System is selected. Reuse the existing color roles,
+> give the selector a visible label and verify keyboard focus and contrast in
+> each theme. Implement it using the [integration guide](/implementation/themes)
+> and the native controls and conventions of the target platform.
+
 ## Accessibility
 
 Target WCAG 2.2 AA: semantic HTML, keyboard navigation, visible focus (2px
-`#B37AC2` ring, 2px offset), reduced motion, accessible names, non-color
+`--color-accent` ring, 2px offset), reduced motion, accessible names, non-color
 status cues.
 
 ## Platforms

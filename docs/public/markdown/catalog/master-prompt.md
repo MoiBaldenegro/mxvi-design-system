@@ -14,7 +14,7 @@ Diseña siguiendo el design system MXVI. El resultado debe verse idéntico a
 moisesbaldenegro.com. Referencia completa:
 https://moibaldenegro.github.io/mxvi-design-system/llms-web.txt
 
-LOOK (obligatorio)
+LOOK (valores de Noche índigo)
 - Fondo #070716 (noche índigo). Superficies #101018. Nunca negro puro ni grises.
 - Texto #ffffff; secundario #b8b8c5.
 - Bordes 1px rgba(255,255,255,.08); bordes fuertes 1px rgba(255,255,255,.15).
@@ -56,6 +56,12 @@ IMPLEMENTACIÓN
   y las clases .mx-* del catálogo:
   https://moibaldenegro.github.io/mxvi-design-system/catalog/
 - En otras tecnologías, reproduce los valores exactos de arriba.
+- En toda aplicación MXVI, agrega una vista accesible desde Configuración →
+  Apariencia. Usa el selector del catálogo, ofrece Sistema y las cuatro
+  paletas, guarda el ID elegido y aplícalo a toda la app. Con Sistema, sigue
+  los cambios de modo claro/oscuro del SO. Aplica los mismos roles de color
+  en cada tema. Sigue la guía de integración:
+  https://moibaldenegro.github.io/mxvi-design-system/implementation/themes
 - Accesibilidad WCAG 2.2 AA: HTML semántico, teclado, foco visible, alt en
   imágenes, el color nunca es la única señal.
 - Al terminar reporta: componentes del catálogo usados, tokens usados y

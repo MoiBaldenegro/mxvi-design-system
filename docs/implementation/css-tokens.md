@@ -7,6 +7,8 @@ title: CSS tokens
 La fuente de verdad es [`/mxvi/tokens.css`](/mxvi/tokens.css). Sus nombres y
 valores son **idénticos** a `src/styles/tokens.css` de moisesbaldenegro.com,
 para que ambos se puedan comparar y sincronizar 1:1.
+El [sistema de temas](/implementation/themes) asigna nuevos valores a los
+mismos roles mediante `themes.css`.
 
 ```html
 <link rel="stylesheet" href="/mxvi/mxvi.css">   <!-- incluye los tokens -->

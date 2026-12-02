@@ -70,6 +70,7 @@ const CATALOG_DOCS = [
   'catalog/molecules/content.md',
   'catalog/molecules/result-row.md',
   'catalog/molecules/image-compare.md',
+  'catalog/molecules/theme-settings.md',
   'catalog/organisms/navbar.md',
   'catalog/organisms/footer.md',
   'catalog/organisms/hero-bento.md',
@@ -106,6 +107,7 @@ const CORE_DOCS = [
   'guidelines/bento-composition.md',
   'guidelines/content-data.md',
   'implementation/css-tokens.md',
+  'implementation/themes.md',
 ]
 
 const PLATFORM_PAGES = ['index', 'layout', 'navigation', 'components', 'interaction', 'checklist']
@@ -230,7 +232,7 @@ const full = [
 await fs.writeFile(path.join(publicRoot, 'llms-full.txt'), full)
 
 // MXVI stylesheet package: copied to /mxvi/ and bundled as mxvi.css
-// (fonts + tokens + base + components) so any product can link one file.
+// (fonts + tokens + base + components + themes) so any product can link one file.
 const mxviSource = path.join(root, 'mxvi')
 const mxviPublic = path.join(publicRoot, 'mxvi')
 await fs.rm(mxviPublic, { recursive: true, force: true })
@@ -242,7 +244,7 @@ await Promise.all(portableIllustrations.map(file =>
 await fs.copyFile(path.join(root, 'LICENSE'), path.join(mxviPublic, 'LICENSE'))
 const mxviParts = [
   'fonts.css', 'tokens.css', 'base.css', 'components.css',
-  'extensions/execution-trace.css', 'extensions/image-compare.css', 'extensions/file-reader.css',
+  'extensions/execution-trace.css', 'extensions/image-compare.css', 'extensions/file-reader.css', 'themes.css',
 ]
 
 // components.css is an index of @import rules: inline them so mxvi.css is a
@@ -258,7 +260,7 @@ async function inlineImports(file) {
 }
 
 const mxviBundle = [
-  '/* MXVI Design System — mxvi.css (generated: fonts + tokens + base + components). */',
+  '/* MXVI Design System — mxvi.css (generated: fonts + tokens + base + components + themes). */',
   ...await Promise.all(mxviParts.map(part => inlineImports(path.join(mxviSource, part)))),
 ].join('\n\n')
 await fs.writeFile(path.join(mxviPublic, 'mxvi.css'), mxviBundle)

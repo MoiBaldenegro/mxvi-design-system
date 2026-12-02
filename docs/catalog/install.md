@@ -20,14 +20,18 @@ En CLI y TUI aplica la [extensión MXVI Terminal](/platforms/terminal/) con pale
 
 Puedes importar solo lo que uses, por ejemplo
 `@import './mxvi/components/atoms/buttons.css';` después de `tokens.css`.
+Para añadir Configuración → Apariencia a una aplicación, sigue la
+[guía del sistema de temas](/implementation/themes).
 
 Para producción, descarga el paquete de la plataforma (incluye la carpeta
 `mxvi/` con CSS, JS, fuentes y assets) y sírvelo desde tu propio dominio:
 
 ```text
 mxvi/
-├── mxvi.css          ← fuentes + tokens + base + componentes
+├── mxvi.css          ← fuentes + tokens + base + componentes + temas
 ├── tokens.css        ← solo variables
+├── themes.css        ← paletas por tema
+├── themes.js         ← selección y persistencia de tema
 ├── base.css          ← reset y estilos globales
 ├── components.css    ← índice de componentes (@import)
 ├── components/       ← un archivo por componente (≤ 100 líneas):

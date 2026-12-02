@@ -32,11 +32,16 @@ const srcdoc = computed(() => {
   const css = withBase('/mxvi/mxvi.css')
   const js = withBase('/mxvi/mxvi.js')
   const padding = props.flush ? '0' : '32px 24px'
+  const markup = decode(props.code)
+  const themeScript = markup.includes('data-mx-theme-select')
+    ? `<script src="${withBase('/mxvi/themes.js')}" data-mx-theme-key="mxvi.catalog.theme"><\/script>`
+    : ''
   return `<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${themeScript}
 <link rel="stylesheet" href="${css}">
 <style>
   html { scrollbar-gutter: auto; }
@@ -49,7 +54,7 @@ const srcdoc = computed(() => {
 </style>
 </head>
 <body>
-${decode(props.code)}
+${markup}
 <script src="${js}"><\/script>
 </body>
 </html>`

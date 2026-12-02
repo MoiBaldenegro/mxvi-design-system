@@ -6,6 +6,8 @@ title: Color
 
 Paleta real de [moisesbaldenegro.com](https://moisesbaldenegro.com). Los
 nombres son los tokens de [`mxvi/tokens.css`](/implementation/css-tokens).
+Esta página documenta la paleta base, Noche índigo. Para las variantes y sus
+roles de color, consulta el [sistema de temas](/implementation/themes).
 
 ## Base
 

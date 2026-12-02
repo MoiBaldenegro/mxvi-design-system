@@ -112,6 +112,7 @@ export default defineConfig({
           { text: 'Bloques de contenido', link: '/catalog/molecules/content' },
           { text: 'Fila de resultado', link: '/catalog/molecules/result-row' },
           { text: 'Comparador de imágenes', link: '/catalog/molecules/image-compare' },
+          { text: 'Configuración de tema', link: '/catalog/molecules/theme-settings' },
         ] },
         { text: 'Organismos', collapsed: false, items: [
           { text: 'Navbar', link: '/catalog/organisms/navbar' },
@@ -203,6 +204,7 @@ export default defineConfig({
         { text: 'Implementation', items: [
           { text: 'Overview', link: '/implementation/overview' },
           { text: 'CSS tokens', link: '/implementation/css-tokens' },
+          { text: 'Sistema de temas', link: '/implementation/themes' },
           { text: 'React integration', link: '/implementation/react' },
           { text: 'Versioning & contribution', link: '/implementation/versioning' },
         ] },

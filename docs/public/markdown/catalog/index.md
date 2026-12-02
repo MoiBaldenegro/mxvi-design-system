@@ -61,6 +61,7 @@ Combinaciones pequeñas de átomos con un propósito.
 | [Bloques de contenido](/catalog/molecules/content) | `.mx-callout`, `.mx-quote`, `.mx-notice`, `.mx-alert`, `.mx-status`, `.mx-table`, `.mx-code`, `.mx-timeline-item` |
 | [Fila de resultado](/catalog/molecules/result-row) | `.mx-result-row`, `.mx-result-list` |
 | [Comparador de imágenes](/catalog/molecules/image-compare) | `.mx-image-compare` |
+| [Configuración de tema](/catalog/molecules/theme-settings) | `.mx-card`, `.mx-field`, `.mx-input.mx-select[data-mx-theme-select]` |
 
 ### Organismos
 

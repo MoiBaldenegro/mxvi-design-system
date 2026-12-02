@@ -14,6 +14,8 @@ const required = [
   'components/overview.md',
   'guidelines/thumbnails.md',
   'implementation/css-tokens.md',
+  'implementation/themes.md',
+  'catalog/molecules/theme-settings.md',
   'ai/agent-instructions.md',
   'platforms/index.md',
   'catalog/index.md',

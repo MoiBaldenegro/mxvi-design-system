@@ -30,7 +30,7 @@ build must look **identical to moisesbaldenegro.com**, in any technology.
 
 A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
 
-## Look (non-negotiable)
+## Look (Indigo night reference)
 
 - Page background `#070716` (indigo night). Surfaces `#101018`. Never pure
   black or neutral grey backgrounds.
@@ -66,10 +66,21 @@ A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
   addition.
 - Do not replace real content with decorative placeholders.
 
+## Theme settings prompt
+
+> In every application built with MXVI, add a reachable Settings → Appearance
+> view with the [theme selector](/catalog/molecules/theme-settings). Offer
+> System, Indigo night, Light, Inverted and Pantone 2027. Apply the selected
+> theme across the application, persist the stable preference ID and honor OS
+> light/dark changes when System is selected. Reuse the existing color roles,
+> give the selector a visible label and verify keyboard focus and contrast in
+> each theme. Implement it using the [integration guide](/implementation/themes)
+> and the native controls and conventions of the target platform.
+
 ## Accessibility
 
 Target WCAG 2.2 AA: semantic HTML, keyboard navigation, visible focus (2px
-`#B37AC2` ring, 2px offset), reduced motion, accessible names, non-color
+`--color-accent` ring, 2px offset), reduced motion, accessible names, non-color
 status cues.
 
 ## Platforms
@@ -106,6 +117,10 @@ title: ADN visual
 ---
 
 # ADN visual
+
+Los valores de color de esta página corresponden a Noche índigo. Las variantes
+del [sistema de temas](/implementation/themes) reasignan esos roles y conservan
+la geometría, tipografía, composición y distribución del acento de MXVI.
 
 Estos son los rasgos que hacen que una interfaz se vea MXVI. Si un producto
 cumple todos, se ve como [moisesbaldenegro.com](https://moisesbaldenegro.com)
@@ -447,7 +462,7 @@ Diseña siguiendo el design system MXVI. El resultado debe verse idéntico a
 moisesbaldenegro.com. Referencia completa:
 https://moibaldenegro.github.io/mxvi-design-system/llms-web.txt
 
-LOOK (obligatorio)
+LOOK (valores de Noche índigo)
 - Fondo #070716 (noche índigo). Superficies #101018. Nunca negro puro ni grises.
 - Texto #ffffff; secundario #b8b8c5.
 - Bordes 1px rgba(255,255,255,.08); bordes fuertes 1px rgba(255,255,255,.15).
@@ -489,6 +504,12 @@ IMPLEMENTACIÓN
   y las clases .mx-* del catálogo:
   https://moibaldenegro.github.io/mxvi-design-system/catalog/
 - En otras tecnologías, reproduce los valores exactos de arriba.
+- En toda aplicación MXVI, agrega una vista accesible desde Configuración →
+  Apariencia. Usa el selector del catálogo, ofrece Sistema y las cuatro
+  paletas, guarda el ID elegido y aplícalo a toda la app. Con Sistema, sigue
+  los cambios de modo claro/oscuro del SO. Aplica los mismos roles de color
+  en cada tema. Sigue la guía de integración:
+  https://moibaldenegro.github.io/mxvi-design-system/implementation/themes
 - Accesibilidad WCAG 2.2 AA: HTML semántico, teclado, foco visible, alt en
   imágenes, el color nunca es la única señal.
 - Al terminar reporta: componentes del catálogo usados, tokens usados y
@@ -591,6 +612,7 @@ Combinaciones pequeñas de átomos con un propósito.
 | [Bloques de contenido](/catalog/molecules/content) | `.mx-callout`, `.mx-quote`, `.mx-notice`, `.mx-alert`, `.mx-status`, `.mx-table`, `.mx-code`, `.mx-timeline-item` |
 | [Fila de resultado](/catalog/molecules/result-row) | `.mx-result-row`, `.mx-result-list` |
 | [Comparador de imágenes](/catalog/molecules/image-compare) | `.mx-image-compare` |
+| [Configuración de tema](/catalog/molecules/theme-settings) | `.mx-card`, `.mx-field`, `.mx-input.mx-select[data-mx-theme-select]` |
 
 ### Organismos
 
@@ -667,14 +689,18 @@ En CLI y TUI aplica la [extensión MXVI Terminal](/platforms/terminal/) con pale
 
 Puedes importar solo lo que uses, por ejemplo
 `@import './mxvi/components/atoms/buttons.css';` después de `tokens.css`.
+Para añadir Configuración → Apariencia a una aplicación, sigue la
+[guía del sistema de temas](/implementation/themes).
 
 Para producción, descarga el paquete de la plataforma (incluye la carpeta
 `mxvi/` con CSS, JS, fuentes y assets) y sírvelo desde tu propio dominio:
 
 ```text
 mxvi/
-├── mxvi.css          ← fuentes + tokens + base + componentes
+├── mxvi.css          ← fuentes + tokens + base + componentes + temas
 ├── tokens.css        ← solo variables
+├── themes.css        ← paletas por tema
+├── themes.js         ← selección y persistencia de tema
 ├── base.css          ← reset y estilos globales
 ├── components.css    ← índice de componentes (@import)
 ├── components/       ← un archivo por componente (≤ 100 líneas):
@@ -2105,6 +2131,49 @@ Referencias de interacción · [Aceternity Compare](https://ui.aceternity.com/co
 
 ---
 
+<!-- SOURCE: catalog/molecules/theme-settings.md -->
+
+---
+title: Configuración de tema
+---
+
+# Configuración de tema
+
+**Nivel:** molécula · **Patrones:** [tarjeta](/catalog/molecules/cards) y
+[campo con etiqueta y selector nativo](/catalog/atoms/inputs).
+
+Coloca este bloque en Configuración → Apariencia. La selección se aplica en
+el momento y el control muestra por nombre la preferencia activa.
+
+```html preview
+<section class="mx-card" aria-labelledby="appearance-title">
+  <h2 class="mx-heading" id="appearance-title">Apariencia</h2>
+  <div class="mx-field">
+    <label class="mx-field__label" for="appearance-theme">Tema</label>
+    <select class="mx-input mx-select" id="appearance-theme" data-mx-theme-select disabled>
+      <option value="system">Sistema</option>
+      <option value="dark">Noche índigo</option>
+      <option value="light">Claro</option>
+      <option value="inverted">Invertido · Naranja del logotipo</option>
+      <option value="pantone-2027">Pantone 2027 · Aqua Splash</option>
+    </select>
+  </div>
+</section>
+```
+
+- Carga `themes.js` en el `<head>` siguiendo la [guía de integración](/implementation/themes#web-y-webviews).
+  El script habilita el selector y añade opciones del registro cuando faltan.
+  Las etiquetas del ejemplo se pueden traducir manteniendo sus `value`.
+- El campo ocupa el ancho disponible, mide al menos `44px` de alto con la
+  fuente raíz de `16px` y conserva el teclado y el nombre accesible nativos.
+- Usa `--color-surface` y `--color-text` como base, `--color-text-secondary`
+  para distinguir el control y `--color-accent` para el foco. Conserva
+  `--gap-card`, `--radius-square`, Geist Pixel y Geist Sans del catálogo.
+
+
+
+---
+
 <!-- SOURCE: catalog/organisms/navbar.md -->
 
 ---
@@ -3288,6 +3357,8 @@ title: Color
 
 Paleta real de [moisesbaldenegro.com](https://moisesbaldenegro.com). Los
 nombres son los tokens de [`mxvi/tokens.css`](/implementation/css-tokens).
+Esta página documenta la paleta base, Noche índigo. Para las variantes y sus
+roles de color, consulta el [sistema de temas](/implementation/themes).
 
 ## Base
 
@@ -4340,6 +4411,8 @@ title: CSS tokens
 La fuente de verdad es [`/mxvi/tokens.css`](/mxvi/tokens.css). Sus nombres y
 valores son **idénticos** a `src/styles/tokens.css` de moisesbaldenegro.com,
 para que ambos se puedan comparar y sincronizar 1:1.
+El [sistema de temas](/implementation/themes) asigna nuevos valores a los
+mismos roles mediante `themes.css`.
 
 ```html
 <link rel="stylesheet" href="/mxvi/mxvi.css">   <!-- incluye los tokens -->
@@ -4399,4 +4472,111 @@ para que ambos se puedan comparar y sincronizar 1:1.
   documéntalo; no cambies el valor de un token existente en un solo producto.
 - Para mapear los tokens a plataformas nativas, ver
   [Usar en cualquier tecnología](/catalog/install#otras-tecnologias-mapa-de-tokens).
+
+
+
+---
+
+<!-- SOURCE: implementation/themes.md -->
+
+---
+title: Sistema de temas
+---
+
+# Sistema de temas
+
+MXVI incluye cuatro paletas con los mismos roles de color. Noche índigo es la
+referencia de moisesbaldenegro.com. Las variantes conservan las esquinas
+rectas, las líneas finas, la tipografía Geist y un solo acento por paleta.
+
+| ID estable | Paleta | Fondo · superficie · acento |
+|---|---|---|
+| `dark` | Noche índigo | `#070716` · `#101018` · `#B37AC2` |
+| `light` | Claro | `#F8F5FC` · `#FFFCFF` · `#6C387A` |
+| `inverted` | Invertido | `#F7941D` (`--color-logo-orange`) · `#FFC17B` · `#53205D` |
+| `pantone-2027` | Pantone 2027 · Aqua Splash | `#081D21` · `#102C31` · `#85CED1` |
+
+**Sistema** (`system`) sigue la preferencia de modo claro u oscuro del sistema
+operativo y usa Noche índigo cuando no hay preferencia clara. Es el valor inicial
+al integrar el selector y sirve para volver a seguir el sistema.
+
+Pantone anunció **PANTONE 14-4812 Aqua Splash** como su Color del Año 2027 el
+1 de diciembre de 2026. MXVI lo usa como acento sobre superficies azul verdoso
+profundo y adopta `#85CED1` como aproximación sRGB para pantalla. El fondo, la
+superficie y el acento de hover son valores de interfaz de MXVI.
+[Comunicado de Pantone](https://www.pantone.com/articles/press-releases/pantone-announces-color-of-the-year-2027-aqua-splash) ·
+[Paletas de Pantone](https://www.pantone.com/articles/color-of-the-year/pantone-color-of-the-year-2027-aqua-splash-color-palettes) ·
+[Referencia de la aproximación sRGB](https://pantonecolors.net/pantone/aqua-splash-14-4812-tcx/).
+
+## Web y WebViews
+
+Carga el script clásico antes del CSS para aplicar la preferencia antes de
+pintar. El bundle ya incluye las paletas, y `themes.js` funciona también sin
+`mxvi.js`. Incluye la [vista de Configuración → Apariencia](/catalog/molecules/theme-settings)
+en la navegación de la app y copia el marcado del selector.
+
+```html
+<head>
+  <script src="/mxvi/themes.js"></script>
+  <link rel="stylesheet" href="/mxvi/mxvi.css">
+</head>
+```
+
+- El script escribe `data-mx-theme` en `<html>` con la paleta resuelta. El CSS
+  usa Noche índigo si el atributo falta. Para fijar una paleta sin JavaScript,
+  escribe el ID de la paleta en el atributo de `<html>`.
+- Para consumir los roles sin el bundle, carga [`tokens.css`](/mxvi/tokens.css)
+  seguido de [`themes.css`](/mxvi/themes.css). Carga `themes.css` después de
+  los componentes si importas sus hojas por separado.
+- La preferencia se guarda en `localStorage` (`mxvi.theme`) y se sincroniza
+  entre pestañas del mismo origen. Usa `data-mx-theme-key="mi-app.theme"` en el
+  script cuando varias aplicaciones en el mismo origen requieran preferencias
+  independientes. Si el almacenamiento está deshabilitado, la elección
+  permanece en memoria mientras la página esté abierta.
+- Si el framework monta la vista después de cargar el documento, llama a
+  `MXVITheme.init(contenedor)` después de montar. El contenedor incluye el
+  selector como descendiente. En una app con renderizado en servidor, monta
+  el selector después de hidratar si el framework controla sus opciones.
+
+| API web | Contrato |
+|---|---|
+| `MXVITheme.options` | Mapa de ID a etiqueta predeterminada, en el orden del selector. |
+| `MXVITheme.get()` | Devuelve `{ preference, theme }`. En modo Sistema, `preference` es `system` y `theme` es `light` o `dark`. |
+| `MXVITheme.set(id)` | Valida, guarda y aplica el ID. Lanza `RangeError` para un ID desconocido. |
+| `MXVITheme.init(contenedor)` | Inicializa los selectores descendientes. Sin argumento, recorre el documento. Los `<option>` declarados personalizan las etiquetas de los ID correspondientes. |
+| `mxvi:themechange` | Evento de `document` con `{ preference, theme }` en `detail`. Lee el estado inicial con `get()`. |
+
+Usa `--color-background`, `--color-surface`, `--color-text`,
+`--color-text-secondary`, `--color-border` y `--color-accent` en componentes
+propios. Usa `--color-danger` y `--color-success` con texto o ícono que indique
+el estado. Las tarjetas de marca y promo tienen fondos propios. Si el logotipo
+de color va directamente sobre el fondo invertido, usa una superficie que lo
+distinga o el recurso monocromo del [catálogo de marca](/brand/logo).
+
+## Aplicaciones nativas y terminal
+
+1. Toma [`tokens.css`](/mxvi/tokens.css) como mapa base. Genera o importa las
+   variantes con los bloques de `:root[data-mx-theme]` de
+   [`themes.css`](/mxvi/themes.css) y resuelve las referencias `var(...)` contra
+   la paleta activa. Adapta los roles a recursos de color de la plataforma.
+2. Crea Configuración → Apariencia (o el panel de preferencias de la TUI) con
+   el selector nativo o su equivalente operable con teclado. Usa los ID de la
+   tabla y persiste la preferencia con el almacenamiento de configuración de tu
+   app. Aplica la paleta antes de mostrar la primera pantalla.
+3. Observa la preferencia del sistema cuando el usuario elija `system`. Si la
+   plataforma no puede detectar el esquema, resuelve `system` a `dark`.
+4. En CLI/TUI, respeta el [contrato de color de Terminal](/platforms/terminal/foundations)
+   y aplica las paletas por rol al renderizador que admita esos colores. Mantén
+   la opción de texto sin color y las señales textuales para foco y selección.
+
+## Incorporar el próximo año
+
+1. Verifica el anuncio del Pantone Color Institute y registra fecha, nombre,
+   código, fuente primaria y referencia digital para la aproximación en pantalla.
+2. Añade un ID `pantone-AAAA` al final del registro de `themes.js` y un bloque
+   en `themes.css` con su `color-scheme`. Reutiliza los roles existentes y conserva
+   los ID de años anteriores para que las preferencias guardadas sigan válidas.
+3. Actualiza la tabla, las opciones traducidas de la vista y los casos de prueba.
+   Revisa contraste de texto y foco, estados, legibilidad de marca, navegación
+   por teclado, recarga, cambio de sistema y publicación en el bundle y ZIP.
 

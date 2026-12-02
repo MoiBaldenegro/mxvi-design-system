@@ -34,8 +34,8 @@ táctil, lector de pantalla o una combinación. Diseña para todos.
 
 ## Preferencias del usuario
 
-- MXVI es oscuro por defecto. Si el producto ofrece tema claro, guarda la
-  elección del usuario y respeta `prefers-color-scheme` como valor inicial.
+- MXVI incluye un [sistema de temas](/implementation/themes). Al integrarlo,
+  usa `prefers-color-scheme` al inicio y guarda la elección del usuario.
 - Respeta el zoom del navegador hasta 200 % sin perder contenido.
 - Soporta `forced-colors` (modo de alto contraste de Windows): los bordes y el
   foco deben seguir visibles.

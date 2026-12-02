@@ -4,6 +4,10 @@ title: ADN visual
 
 # ADN visual
 
+Los valores de color de esta página corresponden a Noche índigo. Las variantes
+del [sistema de temas](/implementation/themes) reasignan esos roles y conservan
+la geometría, tipografía, composición y distribución del acento de MXVI.
+
 Estos son los rasgos que hacen que una interfaz se vea MXVI. Si un producto
 cumple todos, se ve como [moisesbaldenegro.com](https://moisesbaldenegro.com)
 aunque esté hecho en otra tecnología. Si rompe uno, deja de verse MXVI.

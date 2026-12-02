@@ -81,6 +81,18 @@ test('docs:prepare distributes intact ZIPs and publishes the applicable notices'
   }
   const bundle = await readFile(path.join(publicRoot, 'mxvi/mxvi.css'), 'utf8')
   for (const extension of extensions) assert.ok(bundle.includes(expected.get(extension).toString()))
+  for (const file of ['themes.css', 'themes.js']) {
+    const relative = `mxvi/${file}`
+    const bytes = await readFile(path.join(root, relative))
+    assert.deepEqual(await readFile(path.join(publicRoot, relative)), bytes)
+    expected.set(relative, bytes)
+  }
+  assert.ok(bundle.includes(expected.get('mxvi/themes.css').toString()))
+  for (const file of ['implementation/themes.md', 'catalog/molecules/theme-settings.md']) {
+    const bytes = await readFile(path.join(root, 'docs', file))
+    assert.deepEqual(await readFile(path.join(publicRoot, 'markdown', file)), bytes)
+    expected.set(file, bytes)
+  }
   for (const file of ['picker.html', 'token-picker.mjs', 'theme.mjs']) {
     const relative = `terminal/${file}`
     assert.deepEqual(await readFile(path.join(publicRoot, relative)), await readFile(path.join(root, relative)))

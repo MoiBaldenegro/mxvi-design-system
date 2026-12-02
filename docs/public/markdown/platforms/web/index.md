@@ -24,13 +24,14 @@ un teléfono también sigue esta guía, usando su layout compacto.
 3. [Componentes en web](/platforms/web/components)
 4. [Interacción y accesibilidad](/platforms/web/interaction)
 5. [Checklist de revisión](/platforms/web/checklist)
+6. [Integración de temas](/implementation/themes)
 
 ## Contrato para agentes (web)
 
 Este bloque es suficiente para trabajos pequeños. Para trabajos grandes, lee la
 guía completa o `/llms-web.txt`.
 
-**Look (idéntico a moisesbaldenegro.com)**
+**Look de referencia (Noche índigo, idéntico a moisesbaldenegro.com)**
 
 - Fondo `#070716`, superficie `#101018`; bordes 1px blanco al 8 % y al 15 %.
 - Texto `#ffffff`, secundario `#b8b8c5`.
