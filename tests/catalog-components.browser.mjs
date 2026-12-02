@@ -54,8 +54,8 @@ async function checkCatalog(t, name, check) {
 
 function contrast(first, second) {
   function luminance(rgb) {
-    const [r, g, b] = rgb.match(/\d+/g).map(value => {
-      const channel = Number(value) / 255
+    const [r, g, b] = rgb.match(/[\d.]+/g).slice(0, 3).map(value => {
+      const channel = Number(value) / (rgb.startsWith('color(srgb ') ? 1 : 255)
       return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
     })
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
@@ -104,7 +104,7 @@ test('Configuración de tema aplica las paletas, guarda la selección y conserva
       dark: ['rgb(7, 7, 22)', 'dark'],
       light: ['rgb(248, 245, 252)', 'light'],
       inverted: ['rgb(247, 148, 29)', 'light'],
-      'pantone-2027': ['rgb(8, 29, 33)', 'dark'],
+      'pantone-2027': ['rgb(133, 206, 209)', 'light'],
     }
     for (const [id, [background, scheme]] of Object.entries(palettes)) {
       await select.selectOption(id)
@@ -129,6 +129,10 @@ test('Configuración de tema aplica las paletas, guarda la selección y conserva
       })
       assert.equal(colors.background, background, id)
       assert.equal(colors.scheme, scheme, id)
+      if (id === 'pantone-2027') {
+        assert.equal(colors.tokens['hero-top'], background, 'Aqua Splash protagoniza también el hero')
+        assert.equal(colors.tokens['hero-bottom'], background, 'El hero no vuelve a un fondo oscuro')
+      }
       for (const role of ['text', 'text-secondary', 'accent', 'accent-hover', 'danger', 'success']) {
         for (const surface of [colors.background, colors.surface]) {
           assert.ok(contrast(colors.tokens[role], surface) >= 4.5, `${id}: ${role} on ${surface}`)
@@ -256,7 +260,7 @@ test('Apariencia sincroniza el sitio y las vistas previas sin recrearlas', { tim
     for (const [id, background, dark] of [
       ['light', 'rgb(248, 245, 252)', false],
       ['inverted', 'rgb(247, 148, 29)', false],
-      ['pantone-2027', 'rgb(8, 29, 33)', true],
+      ['pantone-2027', 'rgb(133, 206, 209)', false],
       ['dark', 'rgb(7, 7, 22)', true],
     ]) {
       await theme.selectOption(id)
@@ -318,7 +322,8 @@ test('Apariencia sincroniza el sitio y las vistas previas sin recrearlas', { tim
         document.head.append(script)
       }
     }, siteHead)
-    await page.waitForFunction(() => document.documentElement.classList.contains('dark'))
+    await page.waitForFunction(() => document.documentElement.dataset.mxTheme === 'pantone-2027')
+    assert.equal(await page.locator('html').evaluate(el => el.classList.contains('dark')), false)
     assert.equal(await theme.inputValue(), 'pantone-2027')
     assert.equal(await theme.isEnabled(), true)
   } finally {

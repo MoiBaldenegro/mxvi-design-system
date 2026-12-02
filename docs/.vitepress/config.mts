@@ -44,7 +44,7 @@ export default defineConfig({
           const api = window.MXVITheme
           if (!api) return
           function syncScheme({ theme }) {
-            document.documentElement.classList.toggle('dark', theme === 'dark' || theme === 'pantone-2027')
+            document.documentElement.classList.toggle('dark', theme === 'dark')
           }
           syncScheme(api.get())
           document.addEventListener('mxvi:themechange', event => syncScheme(event.detail))

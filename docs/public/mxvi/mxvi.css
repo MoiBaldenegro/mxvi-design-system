@@ -2684,22 +2684,31 @@ a.mx-tag:hover { border-color: var(--color-accent); }
 }
 
 :root[data-mx-theme='pantone-2027'] {
-  color-scheme: dark;
-  --color-background: #081D21;
-  --color-surface: #102C31;
-  --color-text: #F0FAFB;
-  --color-text-secondary: #B6CFD1;
-  --color-border: rgb(240 250 251 / 10%);
-  --color-border-strong: rgb(240 250 251 / 20%);
-  --color-accent: #85CED1;
-  --color-accent-hover: #A7E2E4;
-  --color-hero-top: #1C4A50;
-  --color-hero-mid: #102E34;
+  /* PANTONE 14-4812 TCX Aqua Splash. Screen reference and provenance:
+     docs/implementation/themes.md. Supporting mixtures are MXVI roles,
+     not additional official Pantone colors. Keep the annual hue dominant. */
+  color-scheme: light;
+  --color-pantone-year: #85CED1;
+  --color-background: var(--color-pantone-year);
+  --color-surface: color-mix(in srgb, var(--color-pantone-year) 78%, white);
+  --color-text: color-mix(in srgb, var(--color-pantone-year) 12%, black);
+  --color-text-secondary: color-mix(in srgb, var(--color-pantone-year) 28%, black);
+  --color-border: color-mix(in srgb, var(--color-text) 16%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--color-text) 32%, transparent);
+  --color-accent: color-mix(in srgb, var(--color-pantone-year) 24%, black);
+  --color-accent-hover: color-mix(in srgb, var(--color-pantone-year) 16%, black);
+  --color-hero-top: var(--color-pantone-year);
+  --color-hero-mid: color-mix(in srgb, var(--color-pantone-year) 96%, white);
   --color-hero-bottom: var(--color-background);
-  --color-glow: rgb(133 206 209 / 18%);
-  --color-navbar: rgb(8 29 33 / 85%);
+  --color-glow: color-mix(in srgb, var(--color-text) 10%, transparent);
+  --color-navbar: color-mix(in srgb, var(--color-pantone-year) 92%, transparent);
   --color-scrollbar-thumb: var(--color-accent);
   --color-scrollbar-track: var(--color-surface);
+  --color-danger: #7D1230;
+  --color-success: #103B26;
+  --shadow-card: 0 25px 80px color-mix(in srgb, var(--color-text) 14%, transparent);
+  --shadow-card-rest: 0 18px 40px color-mix(in srgb, var(--color-text) 9%, transparent);
+  --shadow-card-hover: 0 25px 60px color-mix(in srgb, var(--color-text) 17%, transparent);
 }
 
 :root[data-mx-theme] {
@@ -2713,7 +2722,7 @@ a.mx-tag:hover { border-color: var(--color-accent); }
   color: #FFFFFF;
 }
 
-:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) {
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted'], [data-mx-theme='pantone-2027']) {
   --color-promo-link: #003C78;
 }
 
@@ -2722,7 +2731,7 @@ a.mx-tag:hover { border-color: var(--color-accent); }
 }
 
 /* Brand and promo tiles retain their dark brand surfaces. */
-:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) :is(.mx-brand-tile[data-brand], .mx-promo-tile) {
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted'], [data-mx-theme='pantone-2027']) :is(.mx-brand-tile[data-brand], .mx-promo-tile) {
   --color-text: #FFFFFF;
   --color-text-secondary: #B8B8C5;
   --color-border: rgb(255 255 255 / 8%);
@@ -2736,11 +2745,11 @@ a.mx-tag:hover { border-color: var(--color-accent); }
   color-scheme: dark;
 }
 
-:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) .mx-logo-band__logo {
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted'], [data-mx-theme='pantone-2027']) .mx-logo-band__logo {
   filter: brightness(0);
 }
 
-:root:is([data-mx-theme='light'], [data-mx-theme='inverted']) .mx-logo-band__link:is(:hover, :focus-visible) .mx-logo-band__logo {
+:root:is([data-mx-theme='light'], [data-mx-theme='inverted'], [data-mx-theme='pantone-2027']) .mx-logo-band__link:is(:hover, :focus-visible) .mx-logo-band__logo {
   filter: brightness(0) drop-shadow(0 0 calc(var(--gap-card) / 2) var(--color-accent));
 }
 

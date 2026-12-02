@@ -64,6 +64,11 @@ IMPLEMENTACIÓN
   https://moibaldenegro.github.io/mxvi-design-system/implementation/themes
 - Accesibilidad WCAG 2.2 AA: HTML semántico, teclado, foco visible, alt en
   imágenes, el color nunca es la única señal.
+- En temas Pantone, conserva los principios MXVI de tipografía, geometría,
+  ritmo y componentes, pero delega el color a la referencia Pantone del año.
+  El tono anual protagoniza el fondo y el hero; deriva de él los apoyos y
+  adapta la tinta para mantener contraste. Documenta biblioteca y fuente de
+  los códigos: no presentes conversiones de terceros como oficiales.
 - Al terminar reporta: componentes del catálogo usados, tokens usados y
   cualquier desviación.
 

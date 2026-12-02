@@ -68,6 +68,13 @@ A ready-to-paste prompt is in [Master prompt](/catalog/master-prompt).
 
 ## Accessibility
 
+For annual Pantone themes, follow the [Pantone color policy](/implementation/themes).
+Keep the verified annual hue prominent on page and hero surfaces; derive
+supporting roles from it. Preserve MXVI components, geometry, Geist typography
+and 14px rhythm. Do not force Indigo night's dark background or small-accent
+distribution onto the Pantone theme. Record the Pantone library and source for
+numeric colors; never present an unverified third-party screen value as official.
+
 Target WCAG 2.2 AA: semantic HTML, keyboard navigation, visible focus (2px
 `--color-accent` ring, 2px offset), reduced motion, accessible names, non-color
 status cues.

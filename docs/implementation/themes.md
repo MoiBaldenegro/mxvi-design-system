@@ -13,19 +13,55 @@ rectas, las líneas finas, la tipografía Geist y un solo acento por paleta.
 | `dark` | Noche índigo | `#070716` · `#101018` · `#B37AC2` |
 | `light` | Claro | `#F8F5FC` · `#FFFCFF` · `#6C387A` |
 | `inverted` | Invertido | `#F7941D` (`--color-logo-orange`) · `#FFC17B` · `#53205D` |
-| `pantone-2027` | Pantone 2027 · Aqua Splash | `#081D21` · `#102C31` · `#85CED1` |
+| `pantone-2027` | Pantone 2027 · Aqua Splash | `#85CED1` · mezcla de Aqua Splash al 78 % con blanco · mezcla al 24 % con negro |
 
 **Sistema** (`system`) sigue la preferencia de modo claro u oscuro del sistema
 operativo y usa Noche índigo cuando no hay preferencia clara. Es el valor inicial
 al integrar el selector y sirve para volver a seguir el sistema.
 
 Pantone anunció **PANTONE 14-4812 Aqua Splash** como su Color del Año 2027 el
-1 de diciembre de 2026. MXVI lo usa como acento sobre superficies azul verdoso
-profundo y adopta `#85CED1` como aproximación sRGB para pantalla. El fondo, la
-superficie y el acento de hover son valores de interfaz de MXVI.
+1 de diciembre de 2026. Aqua Splash ocupa el fondo de página y el hero completos,
+con superficies claras derivadas y tinta oscura para la lectura. No es una
+paleta nocturna con un detalle aqua. El identificador `pantone-2027` se conserva
+para aplicar la corrección también a las preferencias ya guardadas.
 [Comunicado de Pantone](https://www.pantone.com/articles/press-releases/pantone-announces-color-of-the-year-2027-aqua-splash) ·
 [Paletas de Pantone](https://www.pantone.com/articles/color-of-the-year/pantone-color-of-the-year-2027-aqua-splash-color-palettes) ·
 [Referencia de la aproximación sRGB](https://pantonecolors.net/pantone/aqua-splash-14-4812-tcx/).
+
+## Política de color de los temas Pantone
+
+En estos temas, Pantone dirige el color; MXVI conserva la geometría, los
+componentes, las tres familias Geist, el ritmo de 14px y las líneas finas.
+La regla de un acento pequeño de Noche índigo no debe relegar el color anual.
+
+- Verifica el nombre, el número Pantone, la biblioteca y los valores digitales
+  contra la ficha de Pantone del año. Conserva el tono principal sin oscurecerlo,
+  desaturarlo ni sustituirlo por un color que solo se le parezca.
+- El color anual es la superficie dominante: página y hero. Las superficies
+  de apoyo derivan de ese mismo tono. El texto, los bordes, el foco y los
+  estados deben alcanzar el contraste necesario sin cambiar el color anual.
+- Distingue los códigos oficiales de Pantone de las mezclas de interfaz MXVI.
+  Una mezcla con blanco, negro o transparencia no es otro tono oficial Pantone.
+  Los colores propios de marcas y los estados semánticos conservan su función.
+- Documenta fuente, biblioteca, valor RGB/HEX y fecha antes de incorporar cada
+  nuevo año. No llames oficial a una conversión de terceros ni obtengas un HEX
+  de una captura. Si falta la ficha numérica, registra el pendiente.
+
+**Procedencia digital de 2027.** El nombre y número PANTONE 14-4812 están
+confirmados en el comunicado de Pantone. El valor web existente `#85CED1`
+(sRGB 133, 206, 209; referencia TCX) procede de la referencia secundaria
+enlazada arriba. La consulta pública de Pantone no permitió verificar su
+equivalencia RGB/HEX: presenta esos campos ocultos mediante Pantone Connect.
+Por tanto se conserva como referencia de pantalla, **no como HEX oficial
+verificado**. No se debe confundir con la biblioteca TPG. Cuando se disponga
+del valor digital de la ficha TCX de Pantone, contrástalo y actualiza únicamente
+`--color-pantone-year`; sus mezclas de apoyo se recalculan automáticamente.
+
+La implementación usa `color-scheme: light` y excluye este tema de la clase
+`dark` de VitePress. `--color-background`, `--color-hero-top` y
+`--color-hero-bottom` apuntan al color anual sin alterarlo; `--color-surface`
+mezcla 78 % del color anual con blanco. El texto, acento y hover usan
+respectivamente 12 %, 24 % y 16 % del color anual mezclado con negro.
 
 Puedes probar las cuatro paletas y la opción Sistema en
 [Apariencia](/catalog/molecules/theme-settings). La selección se aplica al
@@ -131,8 +167,10 @@ distinga o el recurso monocromo del [catálogo de marca](/brand/logo).
 
 ## Incorporar el próximo año
 
-1. Verifica el anuncio del Pantone Color Institute y registra fecha, nombre,
-   código, fuente primaria y referencia digital para la aproximación en pantalla.
+1. Verifica el anuncio y la ficha numérica del Pantone Color Institute. Registra
+   fecha, nombre, código, biblioteca, RGB/HEX y fuente primaria según la política
+   anterior. Si el valor digital no está disponible, registra la verificación
+   pendiente y no presentes una conversión secundaria como oficial.
 2. Añade un ID `pantone-AAAA` al final del registro de `themes.js` y un bloque
    en `themes.css` con su `color-scheme`. Reutiliza los roles existentes y conserva
    los ID de años anteriores para que las preferencias guardadas sigan válidas.

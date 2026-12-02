@@ -8,6 +8,11 @@ Los valores de color de esta página corresponden a Noche índigo. Las variantes
 del [sistema de temas](/implementation/themes) reasignan esos roles y conservan
 la geometría, tipografía, composición y distribución del acento de MXVI.
 
+En los temas anuales Pantone, el color del año dirige la paleta y protagoniza
+la página y el hero. La regla de acento pequeño de Noche índigo no se aplica
+al color anual. Se conservan componentes, geometría, Geist, ritmo y líneas
+finas. Consulta la [política de procedencia y roles](/implementation/themes).
+
 Estos son los rasgos que hacen que una interfaz se vea MXVI. Si un producto
 cumple todos, se ve como [moisesbaldenegro.com](https://moisesbaldenegro.com)
 aunque esté hecho en otra tecnología. Si rompe uno, deja de verse MXVI.
