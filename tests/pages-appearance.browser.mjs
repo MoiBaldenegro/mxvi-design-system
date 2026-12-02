@@ -34,7 +34,7 @@ async function serveArtifact(request, response) {
   }
 }
 
-test('Apariencia conserva Invertido en Botones y sus dos vistas previas tras recargar', { timeout: 75_000 }, async t => {
+test('Apariencia conserva Invertido y Pantone 2027 en Botones y sus dos vistas previas tras recargar', { timeout: 75_000 }, async t => {
   const publishedUrl = process.env.MXVI_PAGES_URL
   const expectedSha = process.env.GITHUB_SHA
   let site
@@ -81,24 +81,46 @@ test('Apariencia conserva Invertido en Botones y sus dos vistas previas tras rec
   const lastModified = await response.headerValue('last-modified')
   if (lastModified) t.diagnostic(`Last-Modified de Botones: ${lastModified}`)
   await checkSha()
-  await page.getByRole('link', { name: 'Apariencia', exact: true }).click()
-  await page.waitForURL(appearance.href)
-  await page.getByRole('heading', { name: 'Configuración de tema', level: 1 }).waitFor()
   const preview = '.mx-demo__frame'
-  const theme = page.frameLocator(preview).getByRole('combobox', { name: 'Tema' })
-  await theme.selectOption('inverted')
-  const inverted = 'html[data-mx-theme="inverted"]'
-  await page.locator(inverted).waitFor({ state: 'attached' })
+  const aquaSplash = { background: 'rgb(133, 206, 209)', scheme: 'light' }
 
-  await page.getByRole('link', { name: 'Botones', exact: true }).click()
-  await page.waitForURL(buttons.href)
-  assert.equal((await page.reload()).status(), 200)
-  await checkSha()
-  await page.locator(inverted).waitFor({ state: 'attached' })
-  const frames = page.locator(preview)
-  assert.equal(await frames.count(), 2)
-  for (const frame of await frames.all()) {
-    await frame.scrollIntoViewIfNeeded()
-    await frame.contentFrame().locator(inverted).waitFor({ state: 'attached' })
+  async function checkTheme(document, id, label) {
+    const root = document.locator(`html[data-mx-theme="${id}"]`)
+    await root.waitFor({ state: 'attached' })
+    if (id === 'pantone-2027') {
+      const colors = await root.evaluate(el => ({
+        background: getComputedStyle(el.ownerDocument.body).backgroundColor,
+        scheme: getComputedStyle(el).colorScheme,
+      }))
+      assert.deepEqual(colors, aquaSplash, label)
+    }
   }
+
+  async function checkButtons(id) {
+    await page.getByRole('heading', { name: 'Botones', level: 1 }).waitFor()
+    await checkTheme(page, id, 'Documento de Botones')
+    const frames = page.locator(preview)
+    assert.equal(await frames.count(), 2)
+    for (const frame of await frames.all()) {
+      await frame.scrollIntoViewIfNeeded()
+      await checkTheme(frame.contentFrame(), id, 'Vista previa de Botones')
+    }
+  }
+
+  for (const id of ['inverted', 'pantone-2027']) {
+    await page.getByRole('link', { name: 'Apariencia', exact: true }).click()
+    await page.waitForURL(appearance.href)
+    await page.getByRole('heading', { name: 'Configuración de tema', level: 1 }).waitFor()
+    await page.frameLocator(preview).getByRole('combobox', { name: 'Tema' }).selectOption(id)
+    await checkTheme(page, id, 'Documento de Apariencia')
+
+    await page.getByRole('link', { name: 'Botones', exact: true }).click()
+    await page.waitForURL(buttons.href)
+    await checkButtons(id)
+    assert.equal((await page.reload()).status(), 200)
+    await checkSha()
+    await checkButtons(id)
+  }
+
+  t.diagnostic(`Pantone 2027 en Botones y sus vistas previas: ${aquaSplash.background}, color-scheme ${aquaSplash.scheme}`)
 })
